@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
   <title>Lina Mosrati — Software Engineering</title>
 
   <!-- Typography & Icons -->
@@ -23,7 +23,7 @@
       --text-muted: #8e929b;
       --text-faint: #545761;
 
-      --accent: #e8a87c; /* Warm golden champagne */
+      --accent: #e8a87c;
       --accent-soft: rgba(232, 168, 124, 0.12);
       --accent-glow: rgba(232, 168, 124, 0.25);
 
@@ -40,6 +40,7 @@
       box-sizing: border-box;
       margin: 0;
       padding: 0;
+      -webkit-tap-highlight-color: transparent;
     }
 
     html {
@@ -56,7 +57,7 @@
       position: relative;
     }
 
-    /* --- Scroll Progress Bar --- */
+    /* Scroll Progress Bar */
     #scroll-progress {
       position: fixed;
       top: 0;
@@ -69,7 +70,7 @@
       transition: width 0.1s ease-out;
     }
 
-    /* --- Interactive Canvas Background --- */
+    /* Background Canvas */
     #bg-canvas {
       position: fixed;
       top: 0;
@@ -119,28 +120,30 @@
       z-index: 1;
     }
 
-    /* --- Fluid Floating Navigation --- */
+    /* Floating Navigation */
     .nav-wrapper {
       position: sticky;
-      top: 1.5rem;
+      top: 1.25rem;
       z-index: 100;
       display: flex;
       justify-content: center;
       margin-bottom: 2rem;
       transition: transform 0.3s var(--ease);
+      padding: 0 0.75rem;
     }
 
     .nav-bar {
-      background: rgba(18, 20, 26, 0.75);
+      background: rgba(18, 20, 26, 0.78);
       backdrop-filter: blur(24px);
       -webkit-backdrop-filter: blur(24px);
       border: 1px solid var(--border);
       border-radius: 100px;
-      padding: 0.5rem 1.2rem;
+      padding: 0.45rem 1rem;
       display: flex;
       align-items: center;
-      gap: 1.5rem;
+      gap: 1.25rem;
       box-shadow: 0 12px 35px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255,255,255,0.03);
+      max-width: 100%;
     }
 
     .nav-logo {
@@ -148,7 +151,8 @@
       font-weight: 700;
       color: var(--text);
       text-decoration: none;
-      padding-left: 0.5rem;
+      padding-left: 0.4rem;
+      white-space: nowrap;
       transition: transform 0.2s;
     }
 
@@ -164,19 +168,21 @@
 
     .nav-links {
       display: flex;
-      gap: 0.4rem;
+      gap: 0.3rem;
       list-style: none;
+      align-items: center;
     }
 
     .nav-link {
       color: var(--text-muted);
       text-decoration: none;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       font-weight: 500;
-      padding: 0.5rem 1rem;
+      padding: 0.45rem 0.85rem;
       border-radius: 100px;
       transition: all 0.3s var(--ease);
-      position: relative;
+      white-space: nowrap;
+      display: inline-block;
     }
 
     .nav-link:hover, .nav-link.active {
@@ -189,10 +195,10 @@
       border: 1px solid rgba(232, 168, 124, 0.2);
     }
 
-    /* --- Smooth Hero Section --- */
+    /* Hero Section */
     .hero {
-      padding: 5rem 0 4rem;
-      min-height: 80vh;
+      padding: 4rem 0 3.5rem;
+      min-height: 75vh;
       display: flex;
       align-items: center;
     }
@@ -220,7 +226,6 @@
       box-shadow: 0 4px 15px rgba(0,0,0,0.2);
     }
 
-    /* Pulsing radar dot */
     .dot-radar {
       position: relative;
       width: 8px;
@@ -244,7 +249,7 @@
     }
 
     .hero-title {
-      font-size: clamp(2.4rem, 4.2vw, 3.8rem);
+      font-size: clamp(2.3rem, 4.2vw, 3.8rem);
       line-height: 1.15;
       font-weight: 700;
       letter-spacing: -0.03em;
@@ -271,7 +276,7 @@
     }
 
     .hero-desc {
-      font-size: 1.1rem;
+      font-size: 1.05rem;
       color: var(--text-muted);
       line-height: 1.7;
       max-width: 580px;
@@ -281,11 +286,13 @@
     .hero-buttons {
       display: flex;
       gap: 1rem;
+      flex-wrap: wrap;
     }
 
     .btn {
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 10px;
       padding: 0.85rem 1.6rem;
       border-radius: 100px;
@@ -295,7 +302,7 @@
       transition: all 0.35s var(--ease);
       cursor: pointer;
       position: relative;
-      overflow: hidden;
+      touch-action: manipulation;
     }
 
     .btn-solid {
@@ -324,10 +331,10 @@
       color: var(--accent);
     }
 
-    /* Glowing Floating Avatar */
+    /* Floating Hero Avatar */
     .hero-image-wrap {
-      width: 300px;
-      height: 300px;
+      width: 290px;
+      height: 290px;
       border-radius: 50%;
       position: relative;
       margin: 0 auto;
@@ -361,19 +368,19 @@
       transform: scale(1.06);
     }
 
-    /* --- Stats Section --- */
+    /* Stats Section */
     .stats-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
       gap: 1.25rem;
-      margin: 2rem 0 5rem;
+      margin: 2rem 0 4.5rem;
     }
 
     .stat-card {
       background: rgba(18, 20, 26, 0.6);
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
-      padding: 1.5rem;
+      padding: 1.5rem 1.25rem;
       text-align: center;
       backdrop-filter: blur(12px);
       transition: all 0.35s var(--ease);
@@ -399,13 +406,13 @@
       font-weight: 500;
     }
 
-    /* --- Section Structure & Animations --- */
+    /* Section Structure */
     .section-wrap {
-      padding: 5rem 0;
+      padding: 4.5rem 0;
     }
 
     .section-head {
-      margin-bottom: 3rem;
+      margin-bottom: 2.5rem;
     }
 
     .section-tag {
@@ -421,15 +428,15 @@
     }
 
     .section-heading {
-      font-size: 2.2rem;
+      font-size: clamp(1.85rem, 3.2vw, 2.3rem);
       font-weight: 700;
       letter-spacing: -0.02em;
     }
 
-    /* Scroll Reveal Helper Classes */
+    /* Scroll Reveal */
     .reveal {
       opacity: 0;
-      transform: translateY(30px);
+      transform: translateY(25px);
       transition: opacity 0.8s var(--ease), transform 0.8s var(--ease);
       will-change: opacity, transform;
     }
@@ -439,7 +446,7 @@
       transform: translateY(0);
     }
 
-    /* --- 3D Interactive Project Cards --- */
+    /* Projects Section */
     .project-stack {
       display: flex;
       flex-direction: column;
@@ -540,8 +547,8 @@
       background: var(--surface);
       border: 1px solid var(--border);
       color: var(--text-muted);
-      width: 28px;
-      height: 28px;
+      width: 32px;
+      height: 32px;
       border-radius: 50%;
       display: flex;
       align-items: center;
@@ -549,6 +556,7 @@
       font-size: 0.75rem;
       cursor: pointer;
       transition: all 0.25s var(--ease);
+      touch-action: manipulation;
     }
 
     .album-arrow:hover {
@@ -630,7 +638,7 @@
       gap: 12px;
     }
 
-    /* --- Education & Journey Cards --- */
+    /* Education & Journey */
     .edu-list {
       display: flex;
       flex-direction: column;
@@ -684,7 +692,7 @@
     }
 
     .edu-main h4 {
-      font-size: 1.1rem;
+      font-size: 1.05rem;
       font-weight: 600;
       margin-bottom: 0.2rem;
     }
@@ -696,6 +704,7 @@
 
     .edu-side {
       text-align: right;
+      flex-shrink: 0;
     }
 
     .edu-date {
@@ -709,10 +718,10 @@
       color: var(--text-faint);
     }
 
-    /* Milestone Interactive Cards */
+    /* Milestone Pills */
     .milestones-row {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
       gap: 1rem;
       margin-top: 2rem;
     }
@@ -726,6 +735,7 @@
       transition: all 0.35s var(--ease);
       text-align: center;
       backdrop-filter: blur(10px);
+      touch-action: manipulation;
     }
 
     .milestone-pill:hover {
@@ -755,10 +765,103 @@
       color: var(--text-muted);
     }
 
-    /* --- Dynamic Skills Grid --- */
+    /* Certifications Grid */
+    .certs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 1.35rem;
+    }
+
+    .cert-card {
+      background: rgba(18, 20, 26, 0.75);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      backdrop-filter: blur(12px);
+      cursor: pointer;
+      transition: all 0.35s var(--ease);
+      touch-action: manipulation;
+    }
+
+    .cert-card:hover {
+      border-color: var(--border-hover);
+      transform: translateY(-5px);
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5), 0 0 25px var(--accent-glow);
+    }
+
+    .cert-thumb-wrap {
+      width: 100%;
+      height: 165px;
+      position: relative;
+      overflow: hidden;
+      background: #0b0c10;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .cert-thumb-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s var(--ease);
+    }
+
+    .cert-card:hover .cert-thumb-wrap img {
+      transform: scale(1.06);
+    }
+
+    .cert-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(9, 10, 13, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.3s var(--ease);
+      color: var(--accent);
+      font-size: 1.3rem;
+    }
+
+    .cert-card:hover .cert-overlay {
+      opacity: 1;
+    }
+
+    .cert-info {
+      padding: 1.1rem 1.25rem;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+
+    .cert-badge {
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+      margin-bottom: 0.35rem;
+    }
+
+    .cert-title {
+      font-size: 0.95rem;
+      font-weight: 600;
+      line-height: 1.35;
+      color: var(--text);
+      margin-bottom: 0.35rem;
+    }
+
+    .cert-date {
+      font-size: 0.78rem;
+      color: var(--text-faint);
+      margin-top: auto;
+    }
+
+    /* Skills Grid */
     .skills-smooth {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
       gap: 1.5rem;
     }
 
@@ -830,7 +933,7 @@
       transform: translateY(-2px);
     }
 
-    /* --- Contact Pane --- */
+    /* Contact Pane */
     .contact-pane {
       background: radial-gradient(circle at 10% 20%, rgba(232, 168, 124, 0.08) 0%, rgba(18, 20, 26, 0.8) 80%);
       border: 1px solid var(--border);
@@ -866,6 +969,8 @@
       display: flex;
       flex-direction: column;
       gap: 0.85rem;
+      width: 100%;
+      max-width: 380px;
     }
 
     .contact-pill-link {
@@ -880,6 +985,9 @@
       text-decoration: none;
       font-size: 0.92rem;
       transition: all 0.3s var(--ease);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
     }
 
     .contact-pill-link:hover {
@@ -890,18 +998,18 @@
       box-shadow: 0 6px 20px rgba(232, 168, 124, 0.15);
     }
 
-    /* --- Modals & Lightbox --- */
+    /* Modals & Lightbox */
     .modal-overlay, .lightbox-modal {
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(9, 10, 13, 0.9);
+      background: rgba(9, 10, 13, 0.92);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
       z-index: 2000;
       align-items: center;
       justify-content: center;
-      padding: 1.5rem;
+      padding: 1.25rem;
       opacity: 0;
       transition: opacity 0.3s var(--ease);
     }
@@ -930,24 +1038,33 @@
 
     .modal-close-icon, .lightbox-close {
       position: absolute;
-      top: 1.25rem;
-      right: 1.25rem;
-      background: none;
-      border: none;
-      color: var(--text-muted);
-      font-size: 1.5rem;
+      top: 1.2rem;
+      right: 1.2rem;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
       cursor: pointer;
-      transition: color 0.2s;
+      transition: all 0.2s;
+      z-index: 20;
     }
 
     .modal-close-icon:hover, .lightbox-close:hover {
-      color: var(--text);
+      background: var(--accent);
+      color: var(--bg);
+      border-color: var(--accent);
     }
 
     .lightbox-content {
       position: relative;
-      max-width: 90vw;
-      max-height: 85vh;
+      max-width: 92vw;
+      max-height: 88vh;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -969,8 +1086,8 @@
       background: rgba(18, 20, 26, 0.85);
       border: 1px solid var(--border-hover);
       color: var(--text);
-      width: 48px;
-      height: 48px;
+      width: 44px;
+      height: 44px;
       border-radius: 50%;
       display: flex;
       align-items: center;
@@ -979,6 +1096,7 @@
       font-size: 1.1rem;
       transition: all 0.25s var(--ease);
       z-index: 10;
+      touch-action: manipulation;
     }
 
     .lightbox-btn:hover {
@@ -988,113 +1106,164 @@
       transform: translateY(-50%) scale(1.1);
     }
 
-    .lightbox-btn.prev-btn { left: -65px; }
-    .lightbox-btn.next-btn { right: -65px; }
+    .lightbox-btn.prev-btn { left: -60px; }
+    .lightbox-btn.next-btn { right: -60px; }
 
-    /* Responsive */
-    @media (max-width: 880px) {
-      .hero-layout { grid-template-columns: 1fr; text-align: center; gap: 2.5rem; }
+    /* =========================================================
+       RESPONSIVE & MOBILE POLISH (Optimized for Mobile/Tablets)
+       ========================================================= */
+    @media (max-width: 992px) {
+      .hero-layout {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 2.5rem;
+      }
       .hero-desc { margin: 0 auto 2rem; }
       .hero-buttons { justify-content: center; }
+      .hero-image-wrap { width: 240px; height: 240px; }
       .project-row { grid-template-columns: 1fr; }
-      .edu-card { flex-direction: column; align-items: flex-start; gap: 0.75rem; }
-      .edu-side { text-align: left; }
-      .contact-pane { flex-direction: column; align-items: flex-start; }
-      .lightbox-btn.prev-btn { left: 10px; }
-      .lightbox-btn.next-btn { right: 10px; }
-      .lightbox-close { top: 15px; right: 20px; position: fixed; }
+      .contact-pane { flex-direction: column; align-items: stretch; }
+      .contact-links-group { max-width: 100%; }
     }
-    /* --- Certifications Grid & Card Styling --- */
-.certs-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-  gap: 1.5rem;
-}
 
-.cert-card {
-  background: rgba(18, 20, 26, 0.75);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  backdrop-filter: blur(12px);
-  cursor: pointer;
-  transition: all 0.35s var(--ease);
-}
+    @media (max-width: 768px) {
+      .container {
+        padding: 0 1.25rem;
+      }
 
-.cert-card:hover {
-  border-color: var(--border-hover);
-  transform: translateY(-5px);
-  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5), 0 0 25px var(--accent-glow);
-}
+      /* Native App Bar Experience for Mobile */
+      .nav-wrapper {
+        top: 0.75rem;
+        padding: 0 0.5rem;
+        margin-bottom: 1.5rem;
+      }
+      .nav-bar {
+        width: 100%;
+        padding: 0.35rem 0.6rem;
+        gap: 0.5rem;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+      }
+      .nav-bar::-webkit-scrollbar {
+        display: none;
+      }
+      .nav-logo {
+        display: none; /* Keep links visible and centered on small screens */
+      }
+      .nav-links {
+        width: 100%;
+        justify-content: space-around;
+        gap: 0.2rem;
+      }
+      .nav-link {
+        font-size: 0.76rem;
+        padding: 0.4rem 0.65rem;
+      }
 
-.cert-thumb-wrap {
-  width: 100%;
-  height: 160px;
-  position: relative;
-  overflow: hidden;
-  background: #0d0f14;
-  border-bottom: 1px solid var(--border);
-}
+      /* Hero Mobile */
+      .hero {
+        padding: 2.5rem 0 2.5rem;
+        min-height: auto;
+      }
+      .hero-title {
+        font-size: 2.1rem;
+      }
+      .hero-buttons .btn {
+        width: 100%;
+      }
 
-.cert-thumb-wrap img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.5s var(--ease);
-}
+      /* Section headings */
+      .section-wrap {
+        padding: 3.5rem 0;
+      }
+      .section-heading {
+        font-size: 1.75rem;
+      }
 
-.cert-card:hover .cert-thumb-wrap img {
-  transform: scale(1.06);
-}
+      /* Education Mobile View */
+      .edu-card {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+        padding: 1.35rem 1.25rem;
+      }
+      .edu-side {
+        text-align: left;
+        border-top: 1px solid var(--border);
+        padding-top: 0.6rem;
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+      }
 
-.cert-overlay {
-  position: absolute;
-  inset: 0;
-  background: rgba(9, 10, 13, 0.45);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  opacity: 0;
-  transition: opacity 0.3s var(--ease);
-  color: var(--accent);
-  font-size: 1.3rem;
-}
+      /* Milestone Grid on Mobile */
+      .milestones-row {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.75rem;
+      }
+      .milestone-pill {
+        padding: 1.1rem 0.75rem;
+      }
 
-.cert-card:hover .cert-overlay {
-  opacity: 1;
-}
+      /* Certifications Grid on Mobile */
+      .certs-grid {
+        grid-template-columns: 1fr;
+        gap: 1.2rem;
+      }
+      .cert-thumb-wrap {
+        height: 190px;
+      }
+      .cert-overlay {
+        opacity: 1;
+        background: linear-gradient(0deg, rgba(9, 10, 13, 0.7) 0%, rgba(9, 10, 13, 0) 50%);
+        align-items: flex-end;
+        justify-content: flex-end;
+        padding: 12px;
+      }
+      .cert-overlay i {
+        font-size: 1.1rem;
+        background: rgba(18, 20, 26, 0.85);
+        border: 1px solid var(--border);
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
 
-.cert-info {
-  padding: 1.1rem 1.25rem;
-  display: flex;
-  flex-direction: column;
-  flex-grow: 1;
-}
+      /* Contact Mobile */
+      .contact-pane {
+        padding: 2.25rem 1.5rem;
+      }
+      .contact-desc h3 {
+        font-size: 1.6rem;
+      }
 
-.cert-badge {
-  font-size: 0.72rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: var(--accent);
-  margin-bottom: 0.35rem;
-}
+      /* Lightbox Mobile Adjustments */
+      .lightbox-btn.prev-btn { left: 8px; }
+      .lightbox-btn.next-btn { right: 8px; }
+      .lightbox-content img {
+        max-width: 95vw;
+        max-height: 75vh;
+      }
+      .modal-card {
+        padding: 2rem 1.5rem;
+      }
+    }
 
-.cert-title {
-  font-size: 0.95rem;
-  font-weight: 600;
-  line-height: 1.35;
-  color: var(--text);
-  margin-bottom: 0.35rem;
-}
-
-.cert-date {
-  font-size: 0.78rem;
-  color: var(--text-faint);
-  margin-top: auto;
-}
+    @media (max-width: 480px) {
+      .hero-title {
+        font-size: 1.85rem;
+      }
+      .stats-grid {
+        grid-template-columns: 1fr;
+      }
+      .milestones-row {
+        grid-template-columns: 1fr;
+      }
+    }
   </style>
 </head>
 <body>
@@ -1190,7 +1359,6 @@
                 <img src="assets/cococraft/3.png" alt="CoCraftSpace AI Recommendation Engine">
                 <img src="assets/cococraft/4.png" alt="CoCraftSpace Role Dashboard">
                 <img src="assets/cococraft/5.png" alt="CoCraftSpace AI Recommendation Engine">
-                  
                 <img src="assets/cococraft/6.png" alt="CoCraftSpace Role Dashboard">
                 <img src="assets/cococraft/7.png" alt="CoCraftSpace AI Recommendation Engine">
                 <img src="assets/cococraft/8.png" alt="CoCraftSpace Role Dashboard">
@@ -1202,9 +1370,8 @@
                 <img src="assets/cococraft/14.png" alt="CoCraftSpace Role Dashboard">
                 <img src="assets/cococraft/15.png" alt="CoCraftSpace AI Recommendation Engine">
                 <img src="assets/cococraft/16.png" alt="CoCraftSpace Role Dashboard">
-                
               </div>
-              <div class="album-badge"><i class="far fa-images"></i> <span class="badge-count">1/5</span></div>
+              <div class="album-badge"><i class="far fa-images"></i> <span class="badge-count">1/16</span></div>
             </div>
             <div class="album-controls">
               <button class="album-arrow prev" onclick="shiftAlbum('cocraft', -1, event)" aria-label="Previous image"><i class="fas fa-chevron-left"></i></button>
@@ -1238,55 +1405,36 @@
               <div class="album-slides">
                 <img src="assets/zeteam/1.png" alt="AI SaaS Dashboard" class="active">
                 <img src="assets/zeteam/2.png" alt="AI SaaS Tickets">
-
-        <img src="assets/zeteam/3.png" alt="AI SaaS Metrics">
-
-         <img src="assets/zeteam/4.png" alt="AI SaaS Tickets">
-
-        <img src="assets/zeteam/5.png" alt="AI SaaS Metrics">
-
-         <img src="assets/zeteam/6.png" alt="AI SaaS Tickets">
-
-        <img src="assets/zeteam/7.png" alt="AI SaaS Metrics">
-
-         <img src="assets/zeteam/8.png" alt="AI SaaS Tickets">
-
-        <img src="assets/zeteam/9.png" alt="AI SaaS Metrics">
-
-         <img src="assets/zeteam/10.png" alt="AI SaaS Tickets">
-
-        <img src="assets/zeteam/11.png" alt="AI SaaS Metrics">
-
-         <img src="assets/zeteam/12.png" alt="AI SaaS Tickets">
-
-        <img src="assets/zeteam/13.png" alt="AI SaaS Metrics">
-
-         <img src="assets/zeteam/14.png" alt="AI SaaS Tickets">
-
-        <img src="assets/zeteam/15.png" alt="AI SaaS Metrics">
-
-         <img src="assets/zeteam/16.png" alt="AI SaaS Tickets">
-
-        <img src="assets/zeteam/17.png" alt="AI SaaS Metrics">
-
-         <img src="assets/zeteam/18.png" alt="AI SaaS Tickets">
-
-        <img src="assets/zeteam/19.png" alt="AI SaaS Metrics">
-
-         <img src="assets/zeteam/20.png" alt="AI SaaS Tickets">
-
-        <img src="assets/zeteam/21.png" alt="AI SaaS Metrics">
+                <img src="assets/zeteam/3.png" alt="AI SaaS Metrics">
+                <img src="assets/zeteam/4.png" alt="AI SaaS Tickets">
+                <img src="assets/zeteam/5.png" alt="AI SaaS Metrics">
+                <img src="assets/zeteam/6.png" alt="AI SaaS Tickets">
+                <img src="assets/zeteam/7.png" alt="AI SaaS Metrics">
+                <img src="assets/zeteam/8.png" alt="AI SaaS Tickets">
+                <img src="assets/zeteam/9.png" alt="AI SaaS Metrics">
+                <img src="assets/zeteam/10.png" alt="AI SaaS Tickets">
+                <img src="assets/zeteam/11.png" alt="AI SaaS Metrics">
+                <img src="assets/zeteam/12.png" alt="AI SaaS Tickets">
+                <img src="assets/zeteam/13.png" alt="AI SaaS Metrics">
+                <img src="assets/zeteam/14.png" alt="AI SaaS Tickets">
+                <img src="assets/zeteam/15.png" alt="AI SaaS Metrics">
+                <img src="assets/zeteam/16.png" alt="AI SaaS Tickets">
+                <img src="assets/zeteam/17.png" alt="AI SaaS Metrics">
+                <img src="assets/zeteam/18.png" alt="AI SaaS Tickets">
+                <img src="assets/zeteam/19.png" alt="AI SaaS Metrics">
+                <img src="assets/zeteam/20.png" alt="AI SaaS Tickets">
+                <img src="assets/zeteam/21.png" alt="AI SaaS Metrics">
               </div>
-              <div class="album-badge"><i class="far fa-images"></i> <span class="badge-count">1/3</span></div>
+              <div class="album-badge"><i class="far fa-images"></i> <span class="badge-count">1/21</span></div>
             </div>
             <div class="album-controls">
-              <button class="album-arrow prev" onclick="shiftAlbum('saas', -1, event)"><i class="fas fa-chevron-left"></i></button>
+              <button class="album-arrow prev" onclick="shiftAlbum('saas', -1, event)" aria-label="Previous image"><i class="fas fa-chevron-left"></i></button>
               <div class="album-dots">
                 <span class="dot active" onclick="jumpAlbum('saas', 0, event)"></span>
                 <span class="dot" onclick="jumpAlbum('saas', 1, event)"></span>
                 <span class="dot" onclick="jumpAlbum('saas', 2, event)"></span>
               </div>
-              <button class="album-arrow next" onclick="shiftAlbum('saas', 1, event)"><i class="fas fa-chevron-right"></i></button>
+              <button class="album-arrow next" onclick="shiftAlbum('saas', 1, event)" aria-label="Next image"><i class="fas fa-chevron-right"></i></button>
             </div>
           </div>
 
@@ -1309,38 +1457,28 @@
           <div class="project-album" data-album="strategy-game">
             <div class="album-viewport" onclick="openAlbumZoom('strategy-game')">
               <div class="album-slides">
-               <img src="assets/game/Capture%20d'%C3%A9cran%202026-08-18%20224933.png" alt="Strategy Game Map & Units" class="active">
-
-        <img src="assets/game/1782652335433.jpg" alt="Game Board Layout">
-
-        <img src="assets/game/1782652335470.jpg" alt="Battle Mechanics & Logic">
-
-        <img src="assets/game/1782652335549.jpg" alt="Unit Selection & Movement">
-
-        <img src="assets/game/1782652335591.jpg" alt="Combat Calculation View">
-
-        <img src="assets/game/1782652335608.jpg" alt="Tactical HUD & Actions">
-
-        <img src="assets/game/1782652335633.jpg" alt="Turn Sequence Flow">
-
-        <img src="assets/game/1782652335805.jpg" alt="Resource Management UI">
-
-        <img src="assets/game/1782652335833.jpg" alt="State Transition View">
-
-        <img src="assets/game/1782652336223.jpg" alt="Victory & Defeat Dialogs">
-
-        <img src="assets/game/1782652335097.jpg" alt="Full Battlefield Overview">
+                <img src="assets/game/Capture%20d'%C3%A9cran%202026-08-18%20224933.png" alt="Strategy Game Map & Units" class="active">
+                <img src="assets/game/1782652335433.jpg" alt="Game Board Layout">
+                <img src="assets/game/1782652335470.jpg" alt="Battle Mechanics & Logic">
+                <img src="assets/game/1782652335549.jpg" alt="Unit Selection & Movement">
+                <img src="assets/game/1782652335591.jpg" alt="Combat Calculation View">
+                <img src="assets/game/1782652335608.jpg" alt="Tactical HUD & Actions">
+                <img src="assets/game/1782652335633.jpg" alt="Turn Sequence Flow">
+                <img src="assets/game/1782652335805.jpg" alt="Resource Management UI">
+                <img src="assets/game/1782652335833.jpg" alt="State Transition View">
+                <img src="assets/game/1782652336223.jpg" alt="Victory & Defeat Dialogs">
+                <img src="assets/game/1782652335097.jpg" alt="Full Battlefield Overview">
               </div>
-              <div class="album-badge"><i class="far fa-images"></i> <span class="badge-count">1/3</span></div>
+              <div class="album-badge"><i class="far fa-images"></i> <span class="badge-count">1/11</span></div>
             </div>
             <div class="album-controls">
-              <button class="album-arrow prev" onclick="shiftAlbum('strategy-game', -1, event)"><i class="fas fa-chevron-left"></i></button>
+              <button class="album-arrow prev" onclick="shiftAlbum('strategy-game', -1, event)" aria-label="Previous image"><i class="fas fa-chevron-left"></i></button>
               <div class="album-dots">
                 <span class="dot active" onclick="jumpAlbum('strategy-game', 0, event)"></span>
                 <span class="dot" onclick="jumpAlbum('strategy-game', 1, event)"></span>
                 <span class="dot" onclick="jumpAlbum('strategy-game', 2, event)"></span>
               </div>
-              <button class="album-arrow next" onclick="shiftAlbum('strategy-game', 1, event)"><i class="fas fa-chevron-right"></i></button>
+              <button class="album-arrow next" onclick="shiftAlbum('strategy-game', 1, event)" aria-label="Next image"><i class="fas fa-chevron-right"></i></button>
             </div>
           </div>
 
@@ -1356,164 +1494,165 @@
             <span style="font-size: 0.8rem; color: var(--accent);"><i class="fas fa-lock"></i> Confidential Project</span>
           </div>
         </article>
-<!-- OmniClub Project Card -->
-<article class="project-row reveal tilt-card">
-  <div class="project-album" data-album="omniclub">
-    <div class="album-viewport" onclick="openAlbumZoom('omniclub')">
-      <div class="album-slides">
-        <img src="assets/omni/1.png" alt="OmniClub Dashboard & Analytics" class="active">
-        <img src="assets/omni/2.png" alt="Session Booking System">
-        <img src="assets/omni/3.png" alt="Member Management Interface">
-        <img src="assets/omni/4.png" alt="Member Management Interface">
-        <img src="assets/omni/5.png" alt="Session Booking System">
-        <img src="assets/omni/6.png" alt="Member Management Interface">
-        <img src="assets/omni/7.png" alt="Member Management Interface">
-        <img src="assets/omni/8.png" alt="Member Management Interface">
-        <img src="assets/omni/9.png" alt="Session Booking System">
-        <img src="assets/omni/10.png" alt="Member Management Interface">
-        <img src="assets/omni/11.png" alt="Member Management Interface">
-      </div>
-      <div class="album-badge"><i class="far fa-images"></i> <span class="badge-count">1/11</span></div>
-    </div>
-    <div class="album-controls">
-      <button class="album-arrow prev" onclick="shiftAlbum('omniclub', -1, event)" aria-label="Previous image"><i class="fas fa-chevron-left"></i></button>
-      <div class="album-dots">
-        <span class="dot active" onclick="jumpAlbum('omniclub', 0, event)"></span>
-        <span class="dot" onclick="jumpAlbum('omniclub', 1, event)"></span>
-        <span class="dot" onclick="jumpAlbum('omniclub', 2, event)"></span>
-      </div>
-      <button class="album-arrow next" onclick="shiftAlbum('omniclub', 1, event)" aria-label="Next image"><i class="fas fa-chevron-right"></i></button>
-    </div>
-  </div>
 
-  <div class="project-info">
-    <h3>OmniClub — Fitness Management System</h3>
-    <p>A desktop management application built for fitness centers to streamline member registrations, schedule and reserve training sessions, track subscriptions, and visualize gym attendance and revenue statistics.</p>
-    <div class="tags">
-      <span class="tag">Java</span>
-      <span class="tag">JavaFX</span>
-      <span class="tag">MySQL</span>
-      <span class="tag">JDBC</span>
-      <span class="tag">OOP Architecture</span>
-    </div>
-    <span style="font-size: 0.8rem; color: var(--accent);"><i class="fas fa-lock"></i> Confidential Project</span>
-  </div>
-</article>
+        <!-- OmniClub Project Card -->
+        <article class="project-row reveal tilt-card">
+          <div class="project-album" data-album="omniclub">
+            <div class="album-viewport" onclick="openAlbumZoom('omniclub')">
+              <div class="album-slides">
+                <img src="assets/omni/1.png" alt="OmniClub Dashboard & Analytics" class="active">
+                <img src="assets/omni/2.png" alt="Session Booking System">
+                <img src="assets/omni/3.png" alt="Member Management Interface">
+                <img src="assets/omni/4.png" alt="Member Management Interface">
+                <img src="assets/omni/5.png" alt="Session Booking System">
+                <img src="assets/omni/6.png" alt="Member Management Interface">
+                <img src="assets/omni/7.png" alt="Member Management Interface">
+                <img src="assets/omni/8.png" alt="Member Management Interface">
+                <img src="assets/omni/9.png" alt="Session Booking System">
+                <img src="assets/omni/10.png" alt="Member Management Interface">
+                <img src="assets/omni/11.png" alt="Member Management Interface">
+              </div>
+              <div class="album-badge"><i class="far fa-images"></i> <span class="badge-count">1/11</span></div>
+            </div>
+            <div class="album-controls">
+              <button class="album-arrow prev" onclick="shiftAlbum('omniclub', -1, event)" aria-label="Previous image"><i class="fas fa-chevron-left"></i></button>
+              <div class="album-dots">
+                <span class="dot active" onclick="jumpAlbum('omniclub', 0, event)"></span>
+                <span class="dot" onclick="jumpAlbum('omniclub', 1, event)"></span>
+                <span class="dot" onclick="jumpAlbum('omniclub', 2, event)"></span>
+              </div>
+              <button class="album-arrow next" onclick="shiftAlbum('omniclub', 1, event)" aria-label="Next image"><i class="fas fa-chevron-right"></i></button>
+            </div>
+          </div>
 
-<!-- Training Management System (Amen Bank) -->
-<article class="project-row reveal tilt-card">
-  <div class="project-album" data-album="amen">
-    <div class="album-viewport" onclick="openAlbumZoom('amen')">
-      <div class="album-slides">
-        <img src="assets/src/train.jpeg" alt="Training Management UI" class="active">
-        <img src="assets/amen/1728228872740.jpg" alt="Training Calendar Overview">
-        <img src="assets/amen/1728228872806.jpg" alt="Training Calendar Overview">
-        <img src="assets/amen/1728228872866.jpg" alt="Training Calendar Overview">
-        <img src="assets/amen/1728228872927.jpg" alt="Training Calendar Overview">
-      </div>
-      <div class="album-badge"><i class="far fa-images"></i> <span class="badge-count">1/5</span></div>
-    </div>
-    <div class="album-controls">
-      <button class="album-arrow prev" onclick="shiftAlbum('amen', -1, event)" aria-label="Previous image"><i class="fas fa-chevron-left"></i></button>
-      <div class="album-dots">
-        <span class="dot active" onclick="jumpAlbum('amen', 0, event)"></span>
-        <span class="dot" onclick="jumpAlbum('amen', 1, event)"></span>
-        <span class="dot" onclick="jumpAlbum('amen', 2, event)"></span>
-      </div>
-      <button class="album-arrow next" onclick="shiftAlbum('amen', 1, event)" aria-label="Next image"><i class="fas fa-chevron-right"></i></button>
-    </div>
-  </div>
+          <div class="project-info">
+            <h3>OmniClub — Fitness Management System</h3>
+            <p>A desktop management application built for fitness centers to streamline member registrations, schedule and reserve training sessions, track subscriptions, and visualize gym attendance and revenue statistics.</p>
+            <div class="tags">
+              <span class="tag">Java</span>
+              <span class="tag">JavaFX</span>
+              <span class="tag">MySQL</span>
+              <span class="tag">JDBC</span>
+              <span class="tag">OOP Architecture</span>
+            </div>
+            <span style="font-size: 0.8rem; color: var(--accent);"><i class="fas fa-lock"></i> Confidential Project</span>
+          </div>
+        </article>
 
-  <div class="project-info">
-    <h3>Training Management System</h3>
-    <p>Designed for financial institutions (AMEN BANK) to coordinate resource planning, instructor scheduling, and session tracking.</p>
-    <div class="tags">
-      <span class="tag">Angular</span>
-      <span class="tag">Node.js</span>
-      <span class="tag">Express</span>
-      <span class="tag">MySQL</span>
-    </div>
-    <a href="https://github.com/LinaMesrati/PlateformeFormations_AmenBank" target="_blank" class="project-link-subtle">
-      View Repository <i class="fas fa-arrow-right"></i>
-    </a>
-  </div>
-</article>
+        <!-- Training Management System (Amen Bank) -->
+        <article class="project-row reveal tilt-card">
+          <div class="project-album" data-album="amen">
+            <div class="album-viewport" onclick="openAlbumZoom('amen')">
+              <div class="album-slides">
+                <img src="assets/src/train.jpeg" alt="Training Management UI" class="active">
+                <img src="assets/amen/1728228872740.jpg" alt="Training Calendar Overview">
+                <img src="assets/amen/1728228872806.jpg" alt="Training Calendar Overview">
+                <img src="assets/amen/1728228872866.jpg" alt="Training Calendar Overview">
+                <img src="assets/amen/1728228872927.jpg" alt="Training Calendar Overview">
+              </div>
+              <div class="album-badge"><i class="far fa-images"></i> <span class="badge-count">1/5</span></div>
+            </div>
+            <div class="album-controls">
+              <button class="album-arrow prev" onclick="shiftAlbum('amen', -1, event)" aria-label="Previous image"><i class="fas fa-chevron-left"></i></button>
+              <div class="album-dots">
+                <span class="dot active" onclick="jumpAlbum('amen', 0, event)"></span>
+                <span class="dot" onclick="jumpAlbum('amen', 1, event)"></span>
+                <span class="dot" onclick="jumpAlbum('amen', 2, event)"></span>
+              </div>
+              <button class="album-arrow next" onclick="shiftAlbum('amen', 1, event)" aria-label="Next image"><i class="fas fa-chevron-right"></i></button>
+            </div>
+          </div>
 
-<!-- SymBook -->
-<article class="project-row reveal tilt-card">
-  <div class="project-album" data-album="book">
-    <div class="album-viewport" onclick="openAlbumZoom('book')">
-      <div class="album-slides">
-        <img src="assets/src/book.jpeg" alt="SymBook Homepage" class="active">
-        <img src="assets/book/1728299985659.jpg" alt="Bookstore Modules">
-        <img src="assets/book/1728299985822.jpg" alt="Bookstore Modules">
-        <img src="assets/book/1728299985943.jpg" alt="Bookstore Modules">
-        <img src="assets/book/1728299986140.jpg" alt="Bookstore Modules">
-        <img src="assets/book/1728299986200.jpg" alt="Bookstore Modules">
-        <img src="assets/book/1728299986265.jpg" alt="Bookstore Modules">
-        <img src="assets/book/1728299986289.jpg" alt="Bookstore Modules">
-        <img src="assets/book/1728299986404.jpg" alt="Bookstore Modules">
-        <img src="assets/book/1728299986525.jpg" alt="Bookstore Modules">
-      </div>
-      <div class="album-badge"><i class="far fa-images"></i> <span class="badge-count">1/10</span></div>
-    </div>
-    <div class="album-controls">
-      <button class="album-arrow prev" onclick="shiftAlbum('book', -1, event)" aria-label="Previous image"><i class="fas fa-chevron-left"></i></button>
-      <div class="album-dots">
-        <span class="dot active" onclick="jumpAlbum('book', 0, event)"></span>
-        <span class="dot" onclick="jumpAlbum('book', 1, event)"></span>
-        <span class="dot" onclick="jumpAlbum('book', 2, event)"></span>
-      </div>
-      <button class="album-arrow next" onclick="shiftAlbum('book', 1, event)" aria-label="Next image"><i class="fas fa-chevron-right"></i></button>
-    </div>
-  </div>
+          <div class="project-info">
+            <h3>Training Management System</h3>
+            <p>Designed for financial institutions (AMEN BANK) to coordinate resource planning, instructor scheduling, and session tracking.</p>
+            <div class="tags">
+              <span class="tag">Angular</span>
+              <span class="tag">Node.js</span>
+              <span class="tag">Express</span>
+              <span class="tag">MySQL</span>
+            </div>
+            <a href="https://github.com/LinaMesrati/PlateformeFormations_AmenBank" target="_blank" class="project-link-subtle">
+              View Repository <i class="fas fa-arrow-right"></i>
+            </a>
+          </div>
+        </article>
 
-  <div class="project-info">
-    <h3>SymBook — Bookstore Platform</h3>
-    <p>A community library marketplace enabling users to discover, buy, and list second-hand and new books seamlessly.</p>
-    <div class="tags">
-      <span class="tag">Symfony 7</span>
-      <span class="tag">PHP 8</span>
-      <span class="tag">MySQL</span>
-    </div>
-    <a href="https://github.com/LinaMesrati/Symbook" target="_blank" class="project-link-subtle">
-      View Repository <i class="fas fa-arrow-right"></i>
-    </a>
-  </div>
-</article>
+        <!-- SymBook -->
+        <article class="project-row reveal tilt-card">
+          <div class="project-album" data-album="book">
+            <div class="album-viewport" onclick="openAlbumZoom('book')">
+              <div class="album-slides">
+                <img src="assets/src/book.jpeg" alt="SymBook Homepage" class="active">
+                <img src="assets/book/1728299985659.jpg" alt="Bookstore Modules">
+                <img src="assets/book/1728299985822.jpg" alt="Bookstore Modules">
+                <img src="assets/book/1728299985943.jpg" alt="Bookstore Modules">
+                <img src="assets/book/1728299986140.jpg" alt="Bookstore Modules">
+                <img src="assets/book/1728299986200.jpg" alt="Bookstore Modules">
+                <img src="assets/book/1728299986265.jpg" alt="Bookstore Modules">
+                <img src="assets/book/1728299986289.jpg" alt="Bookstore Modules">
+                <img src="assets/book/1728299986404.jpg" alt="Bookstore Modules">
+                <img src="assets/book/1728299986525.jpg" alt="Bookstore Modules">
+              </div>
+              <div class="album-badge"><i class="far fa-images"></i> <span class="badge-count">1/10</span></div>
+            </div>
+            <div class="album-controls">
+              <button class="album-arrow prev" onclick="shiftAlbum('book', -1, event)" aria-label="Previous image"><i class="fas fa-chevron-left"></i></button>
+              <div class="album-dots">
+                <span class="dot active" onclick="jumpAlbum('book', 0, event)"></span>
+                <span class="dot" onclick="jumpAlbum('book', 1, event)"></span>
+                <span class="dot" onclick="jumpAlbum('book', 2, event)"></span>
+              </div>
+              <button class="album-arrow next" onclick="shiftAlbum('book', 1, event)" aria-label="Next image"><i class="fas fa-chevron-right"></i></button>
+            </div>
+          </div>
 
-<!-- StudyStack -->
-<article class="project-row reveal tilt-card">
-  <div class="project-album" data-album="studystack">
-    <div class="album-viewport" onclick="openAlbumZoom('studystack')">
-      <div class="album-slides">
-        <img src="assets/src/s1.png" alt="StudyStack Portal" class="active">
-      </div>
-      <div class="album-badge"><i class="far fa-images"></i> <span class="badge-count">1/1</span></div>
-    </div>
-    <div class="album-controls">
-      <button class="album-arrow prev" onclick="shiftAlbum('studystack', -1, event)" aria-label="Previous image"><i class="fas fa-chevron-left"></i></button>
-      <div class="album-dots">
-        <span class="dot active" onclick="jumpAlbum('studystack', 0, event)"></span>
-      </div>
-      <button class="album-arrow next" onclick="shiftAlbum('studystack', 1, event)" aria-label="Next image"><i class="fas fa-chevron-right"></i></button>
-    </div>
-  </div>
+          <div class="project-info">
+            <h3>SymBook — Bookstore Platform</h3>
+            <p>A community library marketplace enabling users to discover, buy, and list second-hand and new books seamlessly.</p>
+            <div class="tags">
+              <span class="tag">Symfony 7</span>
+              <span class="tag">PHP 8</span>
+              <span class="tag">MySQL</span>
+            </div>
+            <a href="https://github.com/LinaMesrati/Symbook" target="_blank" class="project-link-subtle">
+              View Repository <i class="fas fa-arrow-right"></i>
+            </a>
+          </div>
+        </article>
 
-  <div class="project-info">
-    <h3>StudyStack Course Portal</h3>
-    <p>A unified educational workspace for sharing academic material, course notes, and facilitating faculty-student collaboration.</p>
-    <div class="tags">
-      <span class="tag">Angular</span>
-      <span class="tag">Node.js</span>
-      <span class="tag">Express</span>
-      <span class="tag">MySQL</span>
-    </div>
-    <a href="https://github.com/LinaMesrati/StudyStack" target="_blank" class="project-link-subtle">
-      View Repository <i class="fas fa-arrow-right"></i>
-    </a>
-  </div>
-</article>
+        <!-- StudyStack -->
+        <article class="project-row reveal tilt-card">
+          <div class="project-album" data-album="studystack">
+            <div class="album-viewport" onclick="openAlbumZoom('studystack')">
+              <div class="album-slides">
+                <img src="assets/src/s1.png" alt="StudyStack Portal" class="active">
+              </div>
+              <div class="album-badge"><i class="far fa-images"></i> <span class="badge-count">1/1</span></div>
+            </div>
+            <div class="album-controls">
+              <button class="album-arrow prev" onclick="shiftAlbum('studystack', -1, event)" aria-label="Previous image"><i class="fas fa-chevron-left"></i></button>
+              <div class="album-dots">
+                <span class="dot active" onclick="jumpAlbum('studystack', 0, event)"></span>
+              </div>
+              <button class="album-arrow next" onclick="shiftAlbum('studystack', 1, event)" aria-label="Next image"><i class="fas fa-chevron-right"></i></button>
+            </div>
+          </div>
+
+          <div class="project-info">
+            <h3>StudyStack Course Portal</h3>
+            <p>A unified educational workspace for sharing academic material, course notes, and facilitating faculty-student collaboration.</p>
+            <div class="tags">
+              <span class="tag">Angular</span>
+              <span class="tag">Node.js</span>
+              <span class="tag">Express</span>
+              <span class="tag">MySQL</span>
+            </div>
+            <a href="https://github.com/LinaMesrati/StudyStack" target="_blank" class="project-link-subtle">
+              View Repository <i class="fas fa-arrow-right"></i>
+            </a>
+          </div>
+        </article>
       </div>
     </section>
 
@@ -1606,225 +1745,227 @@
         </div>
       </div>
     </section>
-<!-- Certifications Section -->
-<section id="certifications" class="section-wrap">
-  <div class="section-head reveal">
-    <span class="section-tag"><i class="fas fa-award"></i> Credentials</span>
-    <h2 class="section-heading">Certifications & Memberships</h2>
-  </div>
 
-  <div class="certs-grid reveal">
-    
-    <!-- Cisco CCNA -->
-    <div class="cert-card" onclick="openCertZoom('assets/certs/CCNA_Introduction_to_Networks.png')">
-      <div class="cert-thumb-wrap">
-        <img src="assets/certifs/ccna.png" alt="CCNA: Introduction to Networks">
-        <div class="cert-overlay"><i class="fas fa-expand"></i></div>
+    <!-- Certifications Section -->
+    <section id="certifications" class="section-wrap">
+      <div class="section-head reveal">
+        <span class="section-tag"><i class="fas fa-award"></i> Credentials</span>
+        <h2 class="section-heading">Certifications & Memberships</h2>
       </div>
-      <div class="cert-info">
-        <span class="cert-badge">Cisco Academy</span>
-        <h4 class="cert-title">CCNA: Présentation des Réseaux</h4>
-        <span class="cert-date">Apr 2026</span>
-      </div>
-    </div>
 
-    <!-- Cisco Python Essentials -->
-    <div class="cert-card" onclick="openCertZoom('assets/certs/Python_Essentials_1.png')">
-      <div class="cert-thumb-wrap">
-        <img src="assets/certifs/pyth.png" alt="Python Essentials 1">
-        <div class="cert-overlay"><i class="fas fa-expand"></i></div>
-      </div>
-      <div class="cert-info">
-        <span class="cert-badge">Cisco & Python Institute</span>
-        <h4 class="cert-title">Python Essentials 1</h4>
-        <span class="cert-date">Nov 2023</span>
-      </div>
-    </div>
+      <div class="certs-grid reveal">
+        
+        <!-- Cisco CCNA -->
+        <div class="cert-card" onclick="openCertZoom('assets/certifs/ccna.png')">
+          <div class="cert-thumb-wrap">
+            <img src="assets/certifs/ccna.png" alt="CCNA: Introduction to Networks" loading="lazy">
+            <div class="cert-overlay"><i class="fas fa-expand"></i></div>
+          </div>
+          <div class="cert-info">
+            <span class="cert-badge">Cisco Academy</span>
+            <h4 class="cert-title">CCNA: Présentation des Réseaux[cite: 1]</h4>
+            <span class="cert-date">Apr 2026[cite: 1]</span>
+          </div>
+        </div>
 
-    <!-- LinkedIn Learning: Programming Foundations -->
-    <div class="cert-card" onclick="openCertZoom('assets/certs/Programming_Foundations_Fundamentals.png')">
-      <div class="cert-thumb-wrap">
-        <img src="assets/certifs/linke.png" alt="Programming Foundations: Fundamentals">
-        <div class="cert-overlay"><i class="fas fa-expand"></i></div>
-      </div>
-      <div class="cert-info">
-        <span class="cert-badge">LinkedIn Learning</span>
-        <h4 class="cert-title">Programming Foundations: Fundamentals</h4>
-        <span class="cert-date">Jan 2023</span>
-      </div>
-    </div>
+        <!-- Cisco Python Essentials -->
+        <div class="cert-card" onclick="openCertZoom('assets/certifs/pyth.png')">
+          <div class="cert-thumb-wrap">
+            <img src="assets/certifs/pyth.png" alt="Python Essentials 1" loading="lazy">
+            <div class="cert-overlay"><i class="fas fa-expand"></i></div>
+          </div>
+          <div class="cert-info">
+            <span class="cert-badge">Cisco & Python Institute</span>
+            <h4 class="cert-title">Python Essentials 1[cite: 3]</h4>
+            <span class="cert-date">Nov 2023[cite: 3]</span>
+          </div>
+        </div>
 
-    <!-- Cursa HTML & CSS -->
-    <div class="cert-card" onclick="openCertZoom('assets/certs/HTML_CSS.png')">
-      <div class="cert-thumb-wrap">
-        <img src="assets/certifs/html.png" alt="HTML et CSS Complet">
-        <div class="cert-overlay"><i class="fas fa-expand"></i></div>
-      </div>
-      <div class="cert-info">
-        <span class="cert-badge">Cursa</span>
-        <h4 class="cert-title">HTML et CSS Complet</h4>
-        <span class="cert-date">Jan 2023</span>
-      </div>
-    </div>
+        <!-- LinkedIn Learning -->
+        <div class="cert-card" onclick="openCertZoom('assets/certifs/linke.png')">
+          <div class="cert-thumb-wrap">
+            <img src="assets/certifs/linke.png" alt="Programming Foundations: Fundamentals" loading="lazy">
+            <div class="cert-overlay"><i class="fas fa-expand"></i></div>
+          </div>
+          <div class="cert-info">
+            <span class="cert-badge">LinkedIn Learning</span>
+            <h4 class="cert-title">Programming Foundations: Fundamentals[cite: 2]</h4>
+            <span class="cert-date">Jan 2023[cite: 2]</span>
+          </div>
+        </div>
 
-    <!-- Eco-C Soft Skills -->
-    <div class="cert-card" onclick="openCertZoom('assets/certs/EcoC_Communication.jpeg')">
-      <div class="cert-thumb-wrap">
-        <img src="assets/Formations/WhatsApp Image 2026-08-19 at 3.10.48 PM.jpeg" alt="Eco-C Techniques de Communication">
-        <div class="cert-overlay"><i class="fas fa-expand"></i></div>
-      </div>
-      <div class="cert-info">
-        <span class="cert-badge">Centre 4C & ISET Rades</span>
-        <h4 class="cert-title">Techniques de Communication (Eco-C)</h4>
-        <span class="cert-date">Mar 2025</span>
-      </div>
-    </div>
+        <!-- Cursa HTML & CSS -->
+        <div class="cert-card" onclick="openCertZoom('assets/certifs/html.png')">
+          <div class="cert-thumb-wrap">
+            <img src="assets/certifs/html.png" alt="HTML et CSS Complet" loading="lazy">
+            <div class="cert-overlay"><i class="fas fa-expand"></i></div>
+          </div>
+          <div class="cert-info">
+            <span class="cert-badge">Cursa</span>
+            <h4 class="cert-title">HTML et CSS Complet[cite: 4]</h4>
+            <span class="cert-date">Jan 2023[cite: 4]</span>
+          </div>
+        </div>
 
-    <!-- British Council EnglishScore -->
-    <div class="cert-card" onclick="openCertZoom('assets/certs/BritishCouncil_EnglishScore.png')">
-      <div class="cert-thumb-wrap">
-        <img src="assets/certifs/britsh.png" alt="British Council EnglishScore B2">
-        <div class="cert-overlay"><i class="fas fa-expand"></i></div>
-      </div>
-      <div class="cert-info">
-        <span class="cert-badge">British Council</span>
-        <h4 class="cert-title">Core Skills Test — CEFR B2</h4>
-        <span class="cert-date">Feb 2023</span>
-      </div>
-    </div>
+        <!-- Eco-C Soft Skills -->
+        <div class="cert-card" onclick="openCertZoom('assets/Formations/WhatsApp Image 2026-08-19 at 3.10.48 PM.jpeg')">
+          <div class="cert-thumb-wrap">
+            <img src="assets/Formations/WhatsApp Image 2026-08-19 at 3.10.48 PM.jpeg" alt="Eco-C Techniques de Communication" loading="lazy">
+            <div class="cert-overlay"><i class="fas fa-expand"></i></div>
+          </div>
+          <div class="cert-info">
+            <span class="cert-badge">Centre 4C & ISET Rades</span>
+            <h4 class="cert-title">Techniques de Communication (Eco-C)</h4>
+            <span class="cert-date">Mar 2025</span>
+          </div>
+        </div>
 
-    <!-- Saylor Academy -->
-    <div class="cert-card" onclick="openCertZoom('assets/certs/Saylor_ESL003.png')">
-      <div class="cert-thumb-wrap">
-        <img src="assets/certifs/saylor.png" alt="Saylor ESL003">
-        <div class="cert-overlay"><i class="fas fa-expand"></i></div>
-      </div>
-      <div class="cert-info">
-        <span class="cert-badge">Saylor Academy</span>
-        <h4 class="cert-title">ESL003: Upper-Intermediate English</h4>
-        <span class="cert-date">Mar 2024</span>
-      </div>
-    </div>
+        <!-- British Council EnglishScore -->
+        <div class="cert-card" onclick="openCertZoom('assets/certifs/britsh.png')">
+          <div class="cert-thumb-wrap">
+            <img src="assets/certifs/britsh.png" alt="British Council EnglishScore B2" loading="lazy">
+            <div class="cert-overlay"><i class="fas fa-expand"></i></div>
+          </div>
+          <div class="cert-info">
+            <span class="cert-badge">British Council</span>
+            <h4 class="cert-title">Core Skills Test — CEFR B2[cite: 5]</h4>
+            <span class="cert-date">Feb 2023[cite: 5]</span>
+          </div>
+        </div>
 
-    <!-- ISET Organizing Committee (2025-2026) -->
-    <div class="cert-card" onclick="openCertZoom('assets/certs/ISET_Organisation_2026.jpeg')">
-      <div class="cert-thumb-wrap">
-        <img src="assets/Formations/WhatsApp Image 2026-08-19 at 3.10.55 PM.jpeg" alt="Comité d'organisation ISET Rades">
-        <div class="cert-overlay"><i class="fas fa-expand"></i></div>
-      </div>
-      <div class="cert-info">
-        <span class="cert-badge">ISET Rades</span>
-        <h4 class="cert-title">Comité d'Organisation Remise des Diplômes</h4>
-        <span class="cert-date">Jun 2026</span>
-      </div>
-    </div>
+        <!-- Saylor Academy -->
+        <div class="cert-card" onclick="openCertZoom('assets/certifs/saylor.png')">
+          <div class="cert-thumb-wrap">
+            <img src="assets/certifs/saylor.png" alt="Saylor ESL003" loading="lazy">
+            <div class="cert-overlay"><i class="fas fa-expand"></i></div>
+          </div>
+          <div class="cert-info">
+            <span class="cert-badge">Saylor Academy</span>
+            <h4 class="cert-title">ESL003: Upper-Intermediate English[cite: 6]</h4>
+            <span class="cert-date">Mar 2024[cite: 6]</span>
+          </div>
+        </div>
 
-    <!-- ISET Organizing Committee (2024-2025) -->
-    <div class="cert-card" onclick="openCertZoom('assets/certs/ISET_Organisation_2025.jpeg')">
-      <div class="cert-thumb-wrap">
-        <img src="assets/Formations/WhatsApp Image 2026-08-19 at 3.10.56 PM.jpeg" alt="Comité d'organisation ISET Rades">
-        <div class="cert-overlay"><i class="fas fa-expand"></i></div>
-      </div>
-      <div class="cert-info">
-        <span class="cert-badge">ISET Rades</span>
-        <h4 class="cert-title">Comité d'Organisation Remise des Diplômes</h4>
-        <span class="cert-date">Oct 2025</span>
-      </div>
-    </div>
+        <!-- ISET Organizing Committee (2025-2026) -->
+        <div class="cert-card" onclick="openCertZoom('assets/Formations/WhatsApp Image 2026-08-19 at 3.10.55 PM.jpeg')">
+          <div class="cert-thumb-wrap">
+            <img src="assets/Formations/WhatsApp Image 2026-08-19 at 3.10.55 PM.jpeg" alt="Comité d'organisation ISET Rades" loading="lazy">
+            <div class="cert-overlay"><i class="fas fa-expand"></i></div>
+          </div>
+          <div class="cert-info">
+            <span class="cert-badge">ISET Rades</span>
+            <h4 class="cert-title">Comité d'Organisation Remise des Diplômes</h4>
+            <span class="cert-date">Jun 2026</span>
+          </div>
+        </div>
 
-    <!-- IEEE Communications Society -->
-    <div class="cert-card" onclick="openCertZoom('assets/certs/IEEE_Communications_Society.png')">
-      <div class="cert-thumb-wrap">
-        <img src="assets/certifs/ieeesociety.png" alt="IEEE Communications Society">
-        <div class="cert-overlay"><i class="fas fa-expand"></i></div>
-      </div>
-      <div class="cert-info">
-        <span class="cert-badge">IEEE ComSoc</span>
-        <h4 class="cert-title">IEEE Communications Society Member</h4>
-        <span class="cert-date">2024</span>
-      </div>
-    </div>
+        <!-- ISET Organizing Committee (2024-2025) -->
+        <div class="cert-card" onclick="openCertZoom('assets/Formations/WhatsApp Image 2026-08-19 at 3.10.56 PM.jpeg')">
+          <div class="cert-thumb-wrap">
+            <img src="assets/Formations/WhatsApp Image 2026-08-19 at 3.10.56 PM.jpeg" alt="Comité d'organisation ISET Rades" loading="lazy">
+            <div class="cert-overlay"><i class="fas fa-expand"></i></div>
+          </div>
+          <div class="cert-info">
+            <span class="cert-badge">ISET Rades</span>
+            <h4 class="cert-title">Comité d'Organisation Remise des Diplômes</h4>
+            <span class="cert-date">Oct 2025</span>
+          </div>
+        </div>
 
-    <!-- IEEE Computer Society -->
-    <div class="cert-card" onclick="openCertZoom('assets/certs/IEEE_Computer_Society.png')">
-      <div class="cert-thumb-wrap">
-        <img src="assets/certifs/ieeecomp.png" alt="IEEE Computer Society">
-        <div class="cert-overlay"><i class="fas fa-expand"></i></div>
-      </div>
-      <div class="cert-info">
-        <span class="cert-badge">IEEE Computer Society</span>
-        <h4 class="cert-title">IEEE Computer Society Member</h4>
-        <span class="cert-date">2024</span>
-      </div>
-    </div>
+        <!-- IEEE Communications Society -->
+        <div class="cert-card" onclick="openCertZoom('assets/certifs/ieeesociety.png')">
+          <div class="cert-thumb-wrap">
+            <img src="assets/certifs/ieeesociety.png" alt="IEEE Communications Society" loading="lazy">
+            <div class="cert-overlay"><i class="fas fa-expand"></i></div>
+          </div>
+          <div class="cert-info">
+            <span class="cert-badge">IEEE ComSoc</span>
+            <h4 class="cert-title">IEEE Communications Society Member[cite: 7]</h4>
+            <span class="cert-date">2024[cite: 7]</span>
+          </div>
+        </div>
 
-    <!-- IEEE Membership -->
-    <div class="cert-card" onclick="openCertZoom('assets/certs/IEEE_Membership.png')">
-      <div class="cert-thumb-wrap">
-        <img src="assets/certifs/ieemember.png" alt="IEEE Student Membership">
-        <div class="cert-overlay"><i class="fas fa-expand"></i></div>
-      </div>
-      <div class="cert-info">
-        <span class="cert-badge">IEEE</span>
-        <h4 class="cert-title">IEEE Student Membership</h4>
-        <span class="cert-date">2024</span>
-      </div>
-    </div>
+        <!-- IEEE Computer Society -->
+        <div class="cert-card" onclick="openCertZoom('assets/certifs/ieeecomp.png')">
+          <div class="cert-thumb-wrap">
+            <img src="assets/certifs/ieeecomp.png" alt="IEEE Computer Society" loading="lazy">
+            <div class="cert-overlay"><i class="fas fa-expand"></i></div>
+          </div>
+          <div class="cert-info">
+            <span class="cert-badge">IEEE Computer Society</span>
+            <h4 class="cert-title">IEEE Computer Society Member</h4>
+            <span class="cert-date">2024</span>
+          </div>
+        </div>
 
-    <!-- IEEE Women in Engineering -->
-    <div class="cert-card" onclick="openCertZoom('assets/certs/IEEE_WIE.png')">
-      <div class="cert-thumb-wrap">
-        <img src="assets/certifs/ieeewomen.png" alt="IEEE Women in Engineering">
-        <div class="cert-overlay"><i class="fas fa-expand"></i></div>
-      </div>
-      <div class="cert-info">
-        <span class="cert-badge">IEEE WIE</span>
-        <h4 class="cert-title">IEEE Women in Engineering Member</h4>
-        <span class="cert-date">2024</span>
-      </div>
-    </div>
+        <!-- IEEE Membership -->
+        <div class="cert-card" onclick="openCertZoom('assets/certifs/ieemember.png')">
+          <div class="cert-thumb-wrap">
+            <img src="assets/certifs/ieemember.png" alt="IEEE Student Membership" loading="lazy">
+            <div class="cert-overlay"><i class="fas fa-expand"></i></div>
+          </div>
+          <div class="cert-info">
+            <span class="cert-badge">IEEE</span>
+            <h4 class="cert-title">IEEE Student Membership</h4>
+            <span class="cert-date">2024</span>
+          </div>
+        </div>
 
-    <!-- IEEEXtreme -->
-    <div class="cert-card" onclick="openCertZoom('assets/certs/IEEEXtreme.png')">
-      <div class="cert-thumb-wrap">
-        <img src="assets/Club_IEEE/IeeeXtreme.png" alt="IEEEXtreme 17.0">
-        <div class="cert-overlay"><i class="fas fa-expand"></i></div>
-      </div>
-      <div class="cert-info">
-        <span class="cert-badge">IEEE</span>
-        <h4 class="cert-title">IEEEXtreme 17.0 Programming Competition</h4>
-        <span class="cert-date">Oct 2023</span>
-      </div>
-    </div>
+        <!-- IEEE Women in Engineering -->
+        <div class="cert-card" onclick="openCertZoom('assets/certifs/ieeewomen.png')">
+          <div class="cert-thumb-wrap">
+            <img src="assets/certifs/ieeewomen.png" alt="IEEE Women in Engineering" loading="lazy">
+            <div class="cert-overlay"><i class="fas fa-expand"></i></div>
+          </div>
+          <div class="cert-info">
+            <span class="cert-badge">IEEE WIE</span>
+            <h4 class="cert-title">IEEE Women in Engineering Member</h4>
+            <span class="cert-date">2024</span>
+          </div>
+        </div>
 
-    <!-- Crisis Management -->
-    <div class="cert-card" onclick="openCertZoom('assets/certs/Crisis_Management.png')">
-      <div class="cert-thumb-wrap">
-        <img src="assets/certifs/crisis.png" alt="Crisis Management">
-        <div class="cert-overlay"><i class="fas fa-expand"></i></div>
-      </div>
-      <div class="cert-info">
-        <span class="cert-badge">Training</span>
-        <h4 class="cert-title">Crisis Management & Resolution</h4>
-        <span class="cert-date">Verified</span>
-      </div>
-    </div>
+        <!-- IEEEXtreme -->
+        <div class="cert-card" onclick="openCertZoom('assets/Club_IEEE/IeeeXtreme.png')">
+          <div class="cert-thumb-wrap">
+            <img src="assets/Club_IEEE/IeeeXtreme.png" alt="IEEEXtreme 17.0" loading="lazy">
+            <div class="cert-overlay"><i class="fas fa-expand"></i></div>
+          </div>
+          <div class="cert-info">
+            <span class="cert-badge">IEEE</span>
+            <h4 class="cert-title">IEEEXtreme 17.0 Programming Competition</h4>
+            <span class="cert-date">Oct 2023</span>
+          </div>
+        </div>
 
-    <!-- First Aid for Adults -->
-    <div class="cert-card" onclick="openCertZoom('assets/certs/First_Aid_Adults.png')">
-      <div class="cert-thumb-wrap">
-        <img src="assets/certifs/firstaid.png" alt="First Aid for Adults">
-        <div class="cert-overlay"><i class="fas fa-expand"></i></div>
-      </div>
-      <div class="cert-info">
-        <span class="cert-badge">Health & Safety</span>
-        <h4 class="cert-title">First Aid for Adults</h4>
-        <span class="cert-date">Certified</span>
-      </div>
-    </div>
+        <!-- Crisis Management -->
+        <div class="cert-card" onclick="openCertZoom('assets/certifs/crisis.png')">
+          <div class="cert-thumb-wrap">
+            <img src="assets/certifs/crisis.png" alt="Crisis Management" loading="lazy">
+            <div class="cert-overlay"><i class="fas fa-expand"></i></div>
+          </div>
+          <div class="cert-info">
+            <span class="cert-badge">Training</span>
+            <h4 class="cert-title">Crisis Management & Resolution</h4>
+            <span class="cert-date">Verified</span>
+          </div>
+        </div>
 
-  </div>
-</section>
+        <!-- First Aid for Adults -->
+        <div class="cert-card" onclick="openCertZoom('assets/certifs/firstaid.png')">
+          <div class="cert-thumb-wrap">
+            <img src="assets/certifs/firstaid.png" alt="First Aid for Adults" loading="lazy">
+            <div class="cert-overlay"><i class="fas fa-expand"></i></div>
+          </div>
+          <div class="cert-info">
+            <span class="cert-badge">Health & Safety</span>
+            <h4 class="cert-title">First Aid for Adults</h4>
+            <span class="cert-date">Certified</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
     <!-- Skills -->
     <section id="skills" class="section-wrap">
       <div class="section-head reveal">
@@ -1936,9 +2077,9 @@
   <div id="modal-album-zoom" class="lightbox-modal" onclick="closeAlbumZoom(event)">
     <div class="lightbox-content">
       <button class="lightbox-close" onclick="closeAlbumZoomDirect()">&times;</button>
-      <button class="lightbox-btn prev-btn" onclick="shiftLightbox(-1)"><i class="fas fa-chevron-left"></i></button>
-      <img id="lightbox-main-img" src="" alt="Zoomed album preview">
-      <button class="lightbox-btn next-btn" onclick="shiftLightbox(1)"><i class="fas fa-chevron-right"></i></button>
+      <button class="lightbox-btn prev-btn" id="lightbox-prev-btn" onclick="shiftLightbox(-1)"><i class="fas fa-chevron-left"></i></button>
+      <img id="lightbox-main-img" src="" alt="Zoomed preview">
+      <button class="lightbox-btn next-btn" id="lightbox-next-btn" onclick="shiftLightbox(1)"><i class="fas fa-chevron-right"></i></button>
     </div>
   </div>
 
@@ -2000,7 +2141,8 @@
       }
     }
 
-    for (let i = 0; i < 45; i++) particles.push(new Particle());
+    const particleCount = window.innerWidth < 768 ? 25 : 45;
+    for (let i = 0; i < particleCount; i++) particles.push(new Particle());
 
     function animateParticles() {
       ctx.clearRect(0, 0, width, height);
@@ -2059,7 +2201,6 @@
       entries.forEach(entry => {
         if (entry.isIntersecting) {
           entry.target.classList.add('active');
-          // Trigger stat counters
           const counters = entry.target.querySelectorAll('.stat-number');
           counters.forEach(counter => {
             const target = +counter.getAttribute('data-target');
@@ -2081,18 +2222,20 @@
 
     reveals.forEach(el => observer.observe(el));
 
-    /* 5. 3D Tilt Card Effect */
-    document.querySelectorAll('.tilt-card').forEach(card => {
-      card.addEventListener('mousemove', (e) => {
-        const rect = card.getBoundingClientRect();
-        const x = e.clientX - rect.left - rect.width / 2;
-        const y = e.clientY - rect.top - rect.height / 2;
-        card.style.transform = `perspective(1000px) rotateX(${-y * 0.03}deg) rotateY(${x * 0.03}deg) translateY(-4px)`;
+    /* 5. 3D Tilt Card Effect (Desktop Only) */
+    if (window.matchMedia("(min-width: 992px)").matches) {
+      document.querySelectorAll('.tilt-card').forEach(card => {
+        card.addEventListener('mousemove', (e) => {
+          const rect = card.getBoundingClientRect();
+          const x = e.clientX - rect.left - rect.width / 2;
+          const y = e.clientY - rect.top - rect.height / 2;
+          card.style.transform = `perspective(1000px) rotateX(${-y * 0.03}deg) rotateY(${x * 0.03}deg) translateY(-4px)`;
+        });
+        card.addEventListener('mouseleave', () => {
+          card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0px)';
+        });
       });
-      card.addEventListener('mouseleave', () => {
-        card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0px)';
-      });
-    });
+    }
 
     /* 6. Albums & Lightbox Logic */
     const albumState = {};
@@ -2135,6 +2278,8 @@
     function openAlbumZoom(albumId) {
       currentLightboxAlbum = albumId;
       const state = albumState[albumId];
+      document.getElementById('lightbox-prev-btn').style.display = 'flex';
+      document.getElementById('lightbox-next-btn').style.display = 'flex';
       document.getElementById('lightbox-main-img').src = state.images[state.index];
       document.getElementById('modal-album-zoom').classList.add('active');
     }
@@ -2146,6 +2291,14 @@
       state.index = (state.index + step + total) % total;
       document.getElementById('lightbox-main-img').src = state.images[state.index];
       updateAlbumView(currentLightboxAlbum);
+    }
+
+    function openCertZoom(imageSrc) {
+      currentLightboxAlbum = null; 
+      document.getElementById('lightbox-prev-btn').style.display = 'none';
+      document.getElementById('lightbox-next-btn').style.display = 'none';
+      document.getElementById('lightbox-main-img').src = imageSrc;
+      document.getElementById('modal-album-zoom').classList.add('active');
     }
 
     function closeAlbumZoom(event) {
@@ -2192,12 +2345,6 @@
       if (e.key === 'ArrowLeft') shiftLightbox(-1);
       if (e.key === 'ArrowRight') shiftLightbox(1);
     });
-
-    function openCertZoom(imageSrc) {
-  currentLightboxAlbum = null; // Detach album cycling for single cert view
-  document.getElementById('lightbox-main-img').src = imageSrc;
-  document.getElementById('modal-album-zoom').classList.add('active');
-}
   </script>
 </body>
 </html>
