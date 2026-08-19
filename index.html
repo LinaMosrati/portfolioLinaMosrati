@@ -70,7 +70,7 @@
       transition: width 0.1s ease-out;
     }
 
-    /* Background Canvas */
+    /* Interactive Canvas Background */
     #bg-canvas {
       position: fixed;
       top: 0;
@@ -120,7 +120,7 @@
       z-index: 1;
     }
 
-    /* Floating Navigation */
+    /* Navigation */
     .nav-wrapper {
       position: sticky;
       top: 1.25rem;
@@ -331,7 +331,6 @@
       color: var(--accent);
     }
 
-    /* Floating Hero Avatar */
     .hero-image-wrap {
       width: 290px;
       height: 290px;
@@ -437,7 +436,7 @@
     .reveal {
       opacity: 0;
       transform: translateY(25px);
-      transition: opacity 0.8s var(--ease), transform 0.8s var(--ease);
+      transition: opacity 0.5s var(--ease), transform 0.5s var(--ease);
       will-change: opacity, transform;
     }
 
@@ -781,7 +780,7 @@
       flex-direction: column;
       backdrop-filter: blur(12px);
       cursor: pointer;
-      transition: all 0.35s var(--ease);
+      transition: transform 0.25s var(--ease), border-color 0.25s var(--ease), box-shadow 0.25s var(--ease);
       touch-action: manipulation;
     }
 
@@ -804,7 +803,7 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      transition: transform 0.5s var(--ease);
+      transition: transform 0.4s var(--ease);
     }
 
     .cert-card:hover .cert-thumb-wrap img {
@@ -819,7 +818,7 @@
       align-items: center;
       justify-content: center;
       opacity: 0;
-      transition: opacity 0.3s var(--ease);
+      transition: opacity 0.2s var(--ease);
       color: var(--accent);
       font-size: 1.3rem;
     }
@@ -1011,7 +1010,8 @@
       justify-content: center;
       padding: 1.25rem;
       opacity: 0;
-      transition: opacity 0.3s var(--ease);
+      transition: opacity 0.2s var(--ease);
+      will-change: opacity;
     }
 
     .modal-overlay.active, .lightbox-modal.active {
@@ -1028,11 +1028,11 @@
       width: 100%;
       position: relative;
       box-shadow: 0 30px 60px rgba(0, 0, 0, 0.7);
-      animation: modalSlideUp 0.35s var(--ease);
+      animation: modalSlideUp 0.25s var(--ease);
     }
 
     @keyframes modalSlideUp {
-      from { transform: translateY(20px) scale(0.96); opacity: 0; }
+      from { transform: translateY(15px) scale(0.97); opacity: 0; }
       to { transform: translateY(0) scale(1); opacity: 1; }
     }
 
@@ -1077,6 +1077,12 @@
       border-radius: var(--radius-md);
       border: 1px solid var(--border-hover);
       box-shadow: 0 30px 70px rgba(0, 0, 0, 0.8);
+      transform: scale(0.98);
+      transition: transform 0.2s var(--ease);
+    }
+
+    .lightbox-modal.active .lightbox-content img {
+      transform: scale(1);
     }
 
     .lightbox-btn {
@@ -1109,9 +1115,7 @@
     .lightbox-btn.prev-btn { left: -60px; }
     .lightbox-btn.next-btn { right: -60px; }
 
-    /* =========================================================
-       RESPONSIVE & MOBILE POLISH (Optimized for Mobile/Tablets)
-       ========================================================= */
+    /* Responsive Mobile */
     @media (max-width: 992px) {
       .hero-layout {
         grid-template-columns: 1fr;
@@ -1131,7 +1135,6 @@
         padding: 0 1.25rem;
       }
 
-      /* Native App Bar Experience for Mobile */
       .nav-wrapper {
         top: 0.75rem;
         padding: 0 0.5rem;
@@ -1149,7 +1152,7 @@
         display: none;
       }
       .nav-logo {
-        display: none; /* Keep links visible and centered on small screens */
+        display: none;
       }
       .nav-links {
         width: 100%;
@@ -1161,7 +1164,6 @@
         padding: 0.4rem 0.65rem;
       }
 
-      /* Hero Mobile */
       .hero {
         padding: 2.5rem 0 2.5rem;
         min-height: auto;
@@ -1173,7 +1175,6 @@
         width: 100%;
       }
 
-      /* Section headings */
       .section-wrap {
         padding: 3.5rem 0;
       }
@@ -1181,7 +1182,6 @@
         font-size: 1.75rem;
       }
 
-      /* Education Mobile View */
       .edu-card {
         flex-direction: column;
         align-items: flex-start;
@@ -1197,7 +1197,6 @@
         justify-content: space-between;
       }
 
-      /* Milestone Grid on Mobile */
       .milestones-row {
         grid-template-columns: repeat(2, 1fr);
         gap: 0.75rem;
@@ -1206,7 +1205,6 @@
         padding: 1.1rem 0.75rem;
       }
 
-      /* Certifications Grid on Mobile */
       .certs-grid {
         grid-template-columns: 1fr;
         gap: 1.2rem;
@@ -1233,7 +1231,6 @@
         justify-content: center;
       }
 
-      /* Contact Mobile */
       .contact-pane {
         padding: 2.25rem 1.5rem;
       }
@@ -1241,7 +1238,6 @@
         font-size: 1.6rem;
       }
 
-      /* Lightbox Mobile Adjustments */
       .lightbox-btn.prev-btn { left: 8px; }
       .lightbox-btn.next-btn { right: 8px; }
       .lightbox-content img {
@@ -1452,7 +1448,6 @@
           </div>
         </article>
 
-       
         <!-- OmniClub Project Card -->
         <article class="project-row reveal tilt-card">
           <div class="project-album" data-album="omniclub">
@@ -1716,59 +1711,59 @@
         <!-- Cisco CCNA -->
         <div class="cert-card" onclick="openCertZoom('assets/certifs/ccna.png')">
           <div class="cert-thumb-wrap">
-            <img src="assets/certifs/ccna.png" alt="CCNA: Introduction to Networks" loading="lazy">
+            <img src="assets/certifs/ccna.png" alt="CCNA: Introduction to Networks" decoding="async">
             <div class="cert-overlay"><i class="fas fa-expand"></i></div>
           </div>
           <div class="cert-info">
             <span class="cert-badge">Cisco Academy</span>
-            <h4 class="cert-title">CCNA: Présentation des Réseaux</h4>
-            <span class="cert-date">Apr 2026</span>
+            <h4 class="cert-title">CCNA: Présentation des Réseaux[cite: 1]</h4>
+            <span class="cert-date">Apr 2026[cite: 1]</span>
           </div>
         </div>
 
         <!-- Cisco Python Essentials -->
         <div class="cert-card" onclick="openCertZoom('assets/certifs/pyth.png')">
           <div class="cert-thumb-wrap">
-            <img src="assets/certifs/pyth.png" alt="Python Essentials 1" loading="lazy">
+            <img src="assets/certifs/pyth.png" alt="Python Essentials 1" decoding="async">
             <div class="cert-overlay"><i class="fas fa-expand"></i></div>
           </div>
           <div class="cert-info">
             <span class="cert-badge">Cisco & Python Institute</span>
-            <h4 class="cert-title">Python Essentials 1</h4>
-            <span class="cert-date">Nov 2023</span>
+            <h4 class="cert-title">Python Essentials 1[cite: 3]</h4>
+            <span class="cert-date">Nov 2023[cite: 3]</span>
           </div>
         </div>
 
         <!-- LinkedIn Learning -->
         <div class="cert-card" onclick="openCertZoom('assets/certifs/linke.png')">
           <div class="cert-thumb-wrap">
-            <img src="assets/certifs/linke.png" alt="Programming Foundations: Fundamentals" loading="lazy">
+            <img src="assets/certifs/linke.png" alt="Programming Foundations: Fundamentals" decoding="async">
             <div class="cert-overlay"><i class="fas fa-expand"></i></div>
           </div>
           <div class="cert-info">
             <span class="cert-badge">LinkedIn Learning</span>
-            <h4 class="cert-title">Programming Foundations: Fundamentals</h4>
-            <span class="cert-date">Jan 2023</span>
+            <h4 class="cert-title">Programming Foundations: Fundamentals[cite: 2]</h4>
+            <span class="cert-date">Jan 2023[cite: 2]</span>
           </div>
         </div>
 
         <!-- Cursa HTML & CSS -->
         <div class="cert-card" onclick="openCertZoom('assets/certifs/html.png')">
           <div class="cert-thumb-wrap">
-            <img src="assets/certifs/html.png" alt="HTML et CSS Complet" loading="lazy">
+            <img src="assets/certifs/html.png" alt="HTML et CSS Complet" decoding="async">
             <div class="cert-overlay"><i class="fas fa-expand"></i></div>
           </div>
           <div class="cert-info">
             <span class="cert-badge">Cursa</span>
-            <h4 class="cert-title">HTML et CSS Complet</h4>
-            <span class="cert-date">Jan 2023</span>
+            <h4 class="cert-title">HTML et CSS Complet[cite: 4]</h4>
+            <span class="cert-date">Jan 2023[cite: 4]</span>
           </div>
         </div>
 
         <!-- Eco-C Soft Skills -->
         <div class="cert-card" onclick="openCertZoom('assets/Formations/WhatsApp Image 2026-08-19 at 3.10.48 PM.jpeg')">
           <div class="cert-thumb-wrap">
-            <img src="assets/Formations/WhatsApp Image 2026-08-19 at 3.10.48 PM.jpeg" alt="Eco-C Techniques de Communication" loading="lazy">
+            <img src="assets/Formations/WhatsApp Image 2026-08-19 at 3.10.48 PM.jpeg" alt="Eco-C Techniques de Communication" decoding="async">
             <div class="cert-overlay"><i class="fas fa-expand"></i></div>
           </div>
           <div class="cert-info">
@@ -1781,33 +1776,33 @@
         <!-- British Council EnglishScore -->
         <div class="cert-card" onclick="openCertZoom('assets/certifs/britsh.png')">
           <div class="cert-thumb-wrap">
-            <img src="assets/certifs/britsh.png" alt="British Council EnglishScore B2" loading="lazy">
+            <img src="assets/certifs/britsh.png" alt="British Council EnglishScore B2" decoding="async">
             <div class="cert-overlay"><i class="fas fa-expand"></i></div>
           </div>
           <div class="cert-info">
             <span class="cert-badge">British Council</span>
-            <h4 class="cert-title">Core Skills Test — CEFR B2</h4>
-            <span class="cert-date">Feb 2023</span>
+            <h4 class="cert-title">Core Skills Test — CEFR B2[cite: 5]</h4>
+            <span class="cert-date">Feb 2023[cite: 5]</span>
           </div>
         </div>
 
         <!-- Saylor Academy -->
         <div class="cert-card" onclick="openCertZoom('assets/certifs/saylor.png')">
           <div class="cert-thumb-wrap">
-            <img src="assets/certifs/saylor.png" alt="Saylor ESL003" loading="lazy">
+            <img src="assets/certifs/saylor.png" alt="Saylor ESL003" decoding="async">
             <div class="cert-overlay"><i class="fas fa-expand"></i></div>
           </div>
           <div class="cert-info">
             <span class="cert-badge">Saylor Academy</span>
-            <h4 class="cert-title">ESL003: Upper-Intermediate English</h4>
-            <span class="cert-date">Mar 2024</span>
+            <h4 class="cert-title">ESL003: Upper-Intermediate English[cite: 6]</h4>
+            <span class="cert-date">Mar 2024[cite: 6]</span>
           </div>
         </div>
 
         <!-- ISET Organizing Committee (2025-2026) -->
         <div class="cert-card" onclick="openCertZoom('assets/Formations/WhatsApp Image 2026-08-19 at 3.10.55 PM.jpeg')">
           <div class="cert-thumb-wrap">
-            <img src="assets/Formations/WhatsApp Image 2026-08-19 at 3.10.55 PM.jpeg" alt="Comité d'organisation ISET Rades" loading="lazy">
+            <img src="assets/Formations/WhatsApp Image 2026-08-19 at 3.10.55 PM.jpeg" alt="Comité d'organisation ISET Rades" decoding="async">
             <div class="cert-overlay"><i class="fas fa-expand"></i></div>
           </div>
           <div class="cert-info">
@@ -1820,7 +1815,7 @@
         <!-- ISET Organizing Committee (2024-2025) -->
         <div class="cert-card" onclick="openCertZoom('assets/Formations/WhatsApp Image 2026-08-19 at 3.10.56 PM.jpeg')">
           <div class="cert-thumb-wrap">
-            <img src="assets/Formations/WhatsApp Image 2026-08-19 at 3.10.56 PM.jpeg" alt="Comité d'organisation ISET Rades" loading="lazy">
+            <img src="assets/Formations/WhatsApp Image 2026-08-19 at 3.10.56 PM.jpeg" alt="Comité d'organisation ISET Rades" decoding="async">
             <div class="cert-overlay"><i class="fas fa-expand"></i></div>
           </div>
           <div class="cert-info">
@@ -1833,20 +1828,20 @@
         <!-- IEEE Communications Society -->
         <div class="cert-card" onclick="openCertZoom('assets/certifs/ieeesociety.png')">
           <div class="cert-thumb-wrap">
-            <img src="assets/certifs/ieeesociety.png" alt="IEEE Communications Society" loading="lazy">
+            <img src="assets/certifs/ieeesociety.png" alt="IEEE Communications Society" decoding="async">
             <div class="cert-overlay"><i class="fas fa-expand"></i></div>
           </div>
           <div class="cert-info">
             <span class="cert-badge">IEEE ComSoc</span>
-            <h4 class="cert-title">IEEE Communications Society Member</h4>
-            <span class="cert-date">2024</span>
+            <h4 class="cert-title">IEEE Communications Society Member[cite: 7]</h4>
+            <span class="cert-date">2024[cite: 7]</span>
           </div>
         </div>
 
         <!-- IEEE Computer Society -->
         <div class="cert-card" onclick="openCertZoom('assets/certifs/ieeecomp.png')">
           <div class="cert-thumb-wrap">
-            <img src="assets/certifs/ieeecomp.png" alt="IEEE Computer Society" loading="lazy">
+            <img src="assets/certifs/ieeecomp.png" alt="IEEE Computer Society" decoding="async">
             <div class="cert-overlay"><i class="fas fa-expand"></i></div>
           </div>
           <div class="cert-info">
@@ -1859,7 +1854,7 @@
         <!-- IEEE Membership -->
         <div class="cert-card" onclick="openCertZoom('assets/certifs/ieemember.png')">
           <div class="cert-thumb-wrap">
-            <img src="assets/certifs/ieemember.png" alt="IEEE Student Membership" loading="lazy">
+            <img src="assets/certifs/ieemember.png" alt="IEEE Student Membership" decoding="async">
             <div class="cert-overlay"><i class="fas fa-expand"></i></div>
           </div>
           <div class="cert-info">
@@ -1872,7 +1867,7 @@
         <!-- IEEE Women in Engineering -->
         <div class="cert-card" onclick="openCertZoom('assets/certifs/ieeewomen.png')">
           <div class="cert-thumb-wrap">
-            <img src="assets/certifs/ieeewomen.png" alt="IEEE Women in Engineering" loading="lazy">
+            <img src="assets/certifs/ieeewomen.png" alt="IEEE Women in Engineering" decoding="async">
             <div class="cert-overlay"><i class="fas fa-expand"></i></div>
           </div>
           <div class="cert-info">
@@ -1885,7 +1880,7 @@
         <!-- IEEEXtreme -->
         <div class="cert-card" onclick="openCertZoom('assets/Club_IEEE/IeeeXtreme.png')">
           <div class="cert-thumb-wrap">
-            <img src="assets/Club_IEEE/IeeeXtreme.png" alt="IEEEXtreme 17.0" loading="lazy">
+            <img src="assets/Club_IEEE/IeeeXtreme.png" alt="IEEEXtreme 17.0" decoding="async">
             <div class="cert-overlay"><i class="fas fa-expand"></i></div>
           </div>
           <div class="cert-info">
@@ -1898,7 +1893,7 @@
         <!-- Crisis Management -->
         <div class="cert-card" onclick="openCertZoom('assets/certifs/crisis.png')">
           <div class="cert-thumb-wrap">
-            <img src="assets/certifs/crisis.png" alt="Crisis Management" loading="lazy">
+            <img src="assets/certifs/crisis.png" alt="Crisis Management" decoding="async">
             <div class="cert-overlay"><i class="fas fa-expand"></i></div>
           </div>
           <div class="cert-info">
@@ -1911,7 +1906,7 @@
         <!-- First Aid for Adults -->
         <div class="cert-card" onclick="openCertZoom('assets/certifs/firstaid.png')">
           <div class="cert-thumb-wrap">
-            <img src="assets/certifs/firstaid.png" alt="First Aid for Adults" loading="lazy">
+            <img src="assets/certifs/firstaid.png" alt="First Aid for Adults" decoding="async">
             <div class="cert-overlay"><i class="fas fa-expand"></i></div>
           </div>
           <div class="cert-info">
@@ -2049,7 +2044,7 @@
       const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
       const scrolled = (winScroll / height) * 100;
       document.getElementById('scroll-progress').style.width = scrolled + '%';
-    });
+    }, { passive: true });
 
     /* 2. Interactive Constellation Canvas */
     const canvas = document.getElementById('bg-canvas');
@@ -2064,7 +2059,7 @@
     resizeCanvas();
 
     const mouse = { x: null, y: null, maxDist: 120 };
-    window.addEventListener('mousemove', (e) => { mouse.x = e.x; mouse.y = e.y; });
+    window.addEventListener('mousemove', (e) => { mouse.x = e.x; mouse.y = e.y; }, { passive: true });
     window.addEventListener('mouseleave', () => { mouse.x = null; mouse.y = null; });
 
     class Particle {
@@ -2099,7 +2094,7 @@
       }
     }
 
-    const particleCount = window.innerWidth < 768 ? 25 : 45;
+    const particleCount = window.innerWidth < 768 ? 20 : 40;
     for (let i = 0; i < particleCount; i++) particles.push(new Particle());
 
     function animateParticles() {
@@ -2153,17 +2148,19 @@
     }
     typeEffect();
 
-    /* 4. Scroll Reveal & Number Counter */
+    /* 4. Optimized Scroll Reveal */
     const reveals = document.querySelectorAll('.reveal');
-    const observer = new IntersectionObserver((entries) => {
+    const observer = new IntersectionObserver((entries, obs) => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
           entry.target.classList.add('active');
+          obs.unobserve(entry.target); // Unobserve to free CPU cycles
+          
           const counters = entry.target.querySelectorAll('.stat-number');
           counters.forEach(counter => {
             const target = +counter.getAttribute('data-target');
             let count = 0;
-            const step = Math.ceil(target / 40) || 1;
+            const step = Math.ceil(target / 30) || 1;
             const timer = setInterval(() => {
               count += step;
               if (count >= target) {
@@ -2172,11 +2169,11 @@
               } else {
                 counter.innerText = count;
               }
-            }, 30);
+            }, 25);
           });
         }
       });
-    }, { threshold: 0.15 });
+    }, { threshold: 0.05, rootMargin: "0px 0px 50px 0px" });
 
     reveals.forEach(el => observer.observe(el));
 
@@ -2195,7 +2192,7 @@
       });
     }
 
-    /* 6. Albums & Lightbox Logic */
+    /* 6. Instant Lightbox & Albums Logic */
     const albumState = {};
     document.querySelectorAll('.project-album').forEach(album => {
       const id = album.getAttribute('data-album');
@@ -2233,13 +2230,18 @@
     }
 
     let currentLightboxAlbum = null;
+    const lightboxModal = document.getElementById('modal-album-zoom');
+    const lightboxImg = document.getElementById('lightbox-main-img');
+    const prevBtn = document.getElementById('lightbox-prev-btn');
+    const nextBtn = document.getElementById('lightbox-next-btn');
+
     function openAlbumZoom(albumId) {
       currentLightboxAlbum = albumId;
       const state = albumState[albumId];
-      document.getElementById('lightbox-prev-btn').style.display = 'flex';
-      document.getElementById('lightbox-next-btn').style.display = 'flex';
-      document.getElementById('lightbox-main-img').src = state.images[state.index];
-      document.getElementById('modal-album-zoom').classList.add('active');
+      prevBtn.style.display = 'flex';
+      nextBtn.style.display = 'flex';
+      lightboxImg.src = state.images[state.index];
+      lightboxModal.classList.add('active');
     }
 
     function shiftLightbox(step) {
@@ -2247,16 +2249,19 @@
       const state = albumState[currentLightboxAlbum];
       const total = state.images.length;
       state.index = (state.index + step + total) % total;
-      document.getElementById('lightbox-main-img').src = state.images[state.index];
+      lightboxImg.src = state.images[state.index];
       updateAlbumView(currentLightboxAlbum);
     }
 
+    /* Instant Single Cert Lightbox */
     function openCertZoom(imageSrc) {
       currentLightboxAlbum = null; 
-      document.getElementById('lightbox-prev-btn').style.display = 'none';
-      document.getElementById('lightbox-next-btn').style.display = 'none';
-      document.getElementById('lightbox-main-img').src = imageSrc;
-      document.getElementById('modal-album-zoom').classList.add('active');
+      prevBtn.style.display = 'none';
+      nextBtn.style.display = 'none';
+      
+      // Immédiate display without waiting
+      lightboxImg.src = imageSrc;
+      lightboxModal.classList.add('active');
     }
 
     function closeAlbumZoom(event) {
@@ -2264,7 +2269,7 @@
     }
 
     function closeAlbumZoomDirect() {
-      document.getElementById('modal-album-zoom').classList.remove('active');
+      lightboxModal.classList.remove('active');
       currentLightboxAlbum = null;
     }
 
