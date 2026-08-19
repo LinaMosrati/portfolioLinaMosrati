@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="styles.css">
+  <title>Home</title>
+</head>
+<body>
+   <nav class="navbar">
+    <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+      <div class="bar"></div>
+      <div class="bar"></div>
+      <div class="bar"></div>
+    </div>
+
+    <div class="nav-links" id="nav-links">
+      <a href="index.html" class="nav-link">Home</a>
+      <a href="about.html" class="nav-link">Education</a>
+      <a href="projects.html" class="nav-link">Projects</a>
+      <a href="experience.html" class="nav-link">Experience</a>
+      <a href="skills.html" class="nav-link">Skills</a>
+      <a href="contact.html" class="nav-link">Contact</a>
+    </div>
+  </nav>
+
+
+  <section class="skills">
+
+    <div class="skills-container">
+      <div class="skills-category">
+        <h3>Technical Skills</h3>
+        <ul>
+          <li>HTML5, CSS3, JavaScript</li>
+          <li>TypeScript, Angular</li>
+          <li>Java, Spring Boot</li>
+          <li>PHP 8, Symfony 7</li>
+          <li>C, Arduino IDE</li>
+          <li>Python</li>
+          <li>Oracle Database (SGBD)</li>
+          <li>MongoDB</li>
+          <li>Express.js, Node.js</li>
+          <li>REACT</li>
+        </ul>
+      </div>
+  
+      <div class="skills-category">
+        <h3>Soft Skills</h3>
+        <ul>
+          <li>Creativity</li>
+          <li>Communication</li>
+          <li>Teamwork</li>
+          <li>Attention to Detail</li>
+          <li>Problem-solving</li>
+          <li>Mathematical Aptitude</li>
+          <li>Learning Agility</li>
+        </ul>
+      </div>
+  
+      <div class="skills-category">
+        <h3>Languages</h3>
+        <ul>
+          <li>English - Fluent</li>
+          <li>French - Fluent</li>
+          <li>Arabic - Fluent</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+  
+  <script>
+    function toggleMenu() {
+      const navLinks = document.getElementById("nav-links");
+      navLinks.classList.toggle("active");
+    }
+  </script>
+</body>
+</html>

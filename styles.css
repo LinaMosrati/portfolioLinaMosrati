@@ -1,0 +1,2954 @@
+/* Global Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  
+  body {
+    font-family: 'Arial', sans-serif;
+    background-color: #f4f7f6;
+  }
+  .hero {
+    background: linear-gradient(to bottom right, #005f91, #003b5c); /* Professional deep blue gradient */
+    height: 100vh; /* Full viewport height */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white; /* Text color */
+    text-align: center; /* Center the text */
+    padding: 0 20px;
+    animation: fadeIn 1.5s ease-in-out; /* Fade-in animation */
+  }
+  
+  .hero-content {
+    max-width: 600px; /* Limit the width of content */
+    margin: 0 auto;
+    animation: slideUp 1.5s ease-out; /* Slide-in animation for the content */
+  }
+  
+  .hero h1 {
+    font-size: 3.5rem; /* Larger size for the name */
+    margin-bottom: 20px;
+    font-weight: 700;
+    opacity: 0;
+    animation: fadeInUp 1s 0.5s forwards; /* Fade-in and slide-up animation for the heading */
+  }
+  
+  .hero p {
+    font-size: 1.25rem; /* Slightly larger than normal text */
+    margin-bottom: 30px;
+    font-weight: 300;
+    opacity: 0;
+    animation: fadeInUp 1s 1s forwards; /* Fade-in and slide-up animation for the paragraph */
+  }
+  
+  .btn {
+    background-color: #007bff; /* Blue button */
+    color: white; /* Button text color */
+    padding: 12px 30px; /* Button padding */
+    font-size: 1rem;
+    text-decoration: none;
+    border-radius: 30px; /* Rounded button edges */
+    display: inline-block;
+    transition: background-color 0.3s ease, transform 0.3s ease; /* Smooth hover effects */
+    opacity: 0;
+    animation: fadeInUp 1s 1.5s forwards; /* Fade-in animation for the button */
+  }
+  
+  .btn:hover {
+    background-color: #0056b3; /* Darker blue on hover */
+    transform: scale(1.1); /* Slight scale effect on hover */
+  }
+  
+  @keyframes fadeIn {
+    0% {
+      opacity: 0;
+    }
+    100% {
+      opacity: 1;
+    }
+  }
+  
+  @keyframes fadeInUp {
+    0% {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  @keyframes slideUp {
+    0% {
+      transform: translateY(20px);
+      opacity: 0;
+    }
+    100% {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+  
+  @media screen and (max-width: 768px) {
+    .hero h1 {
+      font-size: 2.5rem; /* Adjust heading size for smaller screens */
+    }
+  
+    .hero p {
+      font-size: 1rem; /* Adjust paragraph size for smaller screens */
+    }
+  }
+  /* Navbar Styles */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #2c3e50;
+  padding: 20px 30px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.nav-link {
+  color: #ecf0f1;
+  text-decoration: none;
+  margin: 0 15px;
+  font-size: 18px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  transition: color 0.3s, transform 0.3s;
+}
+
+.nav-link:hover {
+  color: #3498db;
+  transform: scale(1.05);
+}
+
+/* Hamburger Menu Styles */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  cursor: pointer;
+}
+
+.hamburger .bar {
+  width: 25px;
+  height: 4px;
+  margin: 5px;
+  background-color: #ecf0f1;
+}
+
+.nav-links {
+  display: flex;
+}
+
+.nav-links a {
+  display: inline-block;
+}
+
+.nav-links.active {
+  display: block;
+}
+
+@media (max-width: 768px) {
+  .navbar {
+    flex-direction: column;
+    padding: 10px;
+  }
+
+  .nav-links {
+    display: none;
+    width: 100%;
+    text-align: center;
+    margin-top: 20px;
+    justify-content: center; /* Center the links */
+  align-items: center;
+  }
+
+  .nav-links a {
+    margin: 10px 0;
+  }
+
+  .hamburger {
+    display: flex;
+    justify-content: center; /* Center the hamburger icon */
+  }
+
+  .nav-links.active {
+    display: block;
+  }
+}
+
+  
+.about {
+  background-color: #f9f9f9;
+  padding: 60px 20px;
+  text-align: center;
+}
+
+.about-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  max-width: 1200px;
+  margin: 0 auto;
+  flex-wrap: wrap;
+  gap: 30px;
+}
+
+.about-image {
+  flex: 1;
+  max-width: 350px;  
+  padding: 20px;
+}
+
+.about-image img {
+  width: 100%;
+  height: auto;
+  border-radius: 50%;  
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.about-content {
+  flex: 2;
+  max-width: 700px;
+  color: #333;
+}
+
+.about-content h2 {
+  font-size: 32px;
+  color: #2c3e50;
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+
+.about-content p {
+  font-size: 18px;
+  line-height: 1.6;
+  color: #555;
+  margin-bottom: 20px;
+  max-width: 800px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.contact-btn {
+  display: inline-block;
+  padding: 12px 30px;
+  background-color: #3498db;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: 30px;
+  margin-top: 20px;
+  transition: background-color 0.3s;
+}
+
+.contact-btn:hover {
+  background-color: #2980b9;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .about-container {
+    flex-direction: column;
+  }
+}
+
+.education {
+  background-color: #f4f4f4;
+  padding: 50px 20px;
+  text-align: center;
+}
+
+.education-container {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.education h2 {
+  font-size: 36px;
+  font-weight: 700;
+  color: #333;
+  margin-bottom: 30px;
+}
+
+.timeline {
+  position: relative;
+  max-width: 900px;
+  margin: 0 auto;
+  padding-left: 30px;
+  padding-right: 30px;
+  margin-top: 40px;
+}
+
+.timeline-item {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  margin-bottom: 40px;
+  position: relative;
+  padding-left: 20px;
+}
+
+.timeline-dot {
+  width: 20px;
+  height: 20px;
+  background-color: #3498db;
+  border-radius: 50%;
+  position: absolute;
+  left: 0;
+}
+
+.timeline-content {
+  background-color: #fff;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  width: calc(100% - 30px);
+}
+
+.timeline-content h3 {
+  font-size: 24px;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 10px;
+}
+
+.timeline-content .location,
+.timeline-content .dates {
+  font-size: 16px;
+  color: #777;
+  margin-top: 5px;
+}
+
+.timeline::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 2px;
+  height: 100%;
+  background-color: #ddd;
+  transform: translateX(-50%);
+  z-index: -1;
+}
+
+@media (max-width: 768px) {
+  .education h2 {
+    font-size: 28px;
+  }
+
+  .timeline-item {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .timeline-content h3 {
+    font-size: 20px;
+  }
+
+  .timeline-content .location,
+  .timeline-content .dates {
+    font-size: 14px;
+  }
+
+  .timeline {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+}
+
+.bubbles-container {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  margin-bottom: 30px;
+}
+
+.bubble {
+  background-color: #ffffff;
+  border-radius: 30px;
+  padding: 30px;
+  width: 200px; /* Make bubbles wider */
+  height: 180px; /* Increase the height of the bubbles */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease;
+}
+
+.bubble img {
+  border-radius: 20%;
+  width: 100px; /* Increase image size */
+  height: 200px; /* Increase image size */
+  object-fit: contain;
+  margin-bottom: 10px; /* Space between image and text */
+}
+
+.bubble h3 {
+  font-size: 18px;
+  font-weight: 600;
+  color: #34495e;
+}
+
+.bubble:hover {
+  transform: scale(1.1); /* Slightly larger hover effect */
+}
+
+.left {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.right {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.experience {
+  background-color: #f9fafb;
+  padding: 60px 20px;
+  font-family: 'Roboto', sans-serif;
+  text-align: center;
+}
+
+.experience h2 {
+  font-size: 36px;
+  font-weight: 700;
+  color: #2c3e50;
+  margin-bottom: 40px;
+}
+
+.experience-container {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.experience-item {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  background-color: #ffffff;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.experience-item:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
+
+.experience-img {
+  width: 120px;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 50%;
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+}
+
+.experience-details {
+  max-width: 800px;
+  text-align: left;
+}
+
+.experience-details h3 {
+  font-size: 24px;
+  font-weight: 600;
+  color: #34495e;
+  margin-bottom: 15px;
+}
+
+.experience-details h4 {
+  font-size: 20px;
+  color: #2980b9;
+  margin-bottom: 10px;
+}
+
+.experience-details p {
+  font-size: 16px;
+  color: #7f8c8d;
+}
+
+/* Responsive Design for smaller screens */
+@media (max-width: 768px) {
+  .experience-container {
+      flex-direction: column;
+      align-items: center;
+  }
+
+  .experience-item {
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+  }
+
+  .experience-img {
+      width: 100px;
+      height: 100px;
+  }
+}
+.projects {
+  padding: 100px 20px;
+  text-align: center;
+  background-color: #f0f0f0;
+}
+
+.projects h2 {
+  font-size: 40px;
+  font-weight: 700;
+  color: #444;
+  margin-bottom: 50px;
+}
+
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.project {
+  background-color: #fff;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.1);
+  text-align: center;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+  cursor: pointer;
+}
+
+.project:hover {
+  transform: translateY(-15px);
+  box-shadow: 0 16px 45px rgba(0, 0, 0, 0.2);
+}
+
+.project-details h3 {
+  font-size: 24px;
+  font-weight: 600;
+  color: #333;
+  margin-top: 20px;
+}
+
+.project-details p {
+  font-size: 18px;
+  color: #777;
+  margin: 15px 0;
+}
+
+.view-project {
+  padding: 12px 25px;
+  background-color: #3498db;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: 30px;
+  transition: background-color 0.3s ease;
+}
+
+.view-project:hover {
+  background-color: #2980b9;
+}
+
+.tech-button {
+  background-color: #3498db;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 30px;
+  cursor: pointer;
+  margin-top: 15px;
+}
+
+.tech-button:hover {
+  background-color: #2980b9;
+}
+
+
+
+.thumbnail {
+  width: 100%; /* Let the thumbnails stretch to fill the available space */
+  cursor: pointer;
+}
+
+
+.image-gallery {
+  display: flex;
+  justify-content: center; /* Centers the image */
+  align-items: center;
+  margin-top: 15px;
+}
+
+.gallery-thumbnail {
+  width: 80%; /* Adjust the size */
+  max-width: 400px; /* Ensures it's not too large */
+  height: auto;
+  cursor: pointer;
+  border-radius: 8px;
+  box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
+  transition: transform 0.3s ease;
+}
+
+.gallery-thumbnail:hover {
+  transform: scale(1.05);
+}
+
+/* Modal for Zoomed Image */
+.modal {
+  display: none; /* Ensure the modal is hidden by default */
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.7);
+  justify-content: center;
+  align-items: center;
+}
+
+.modal-content {
+  position: relative;
+  background-color: #fff;
+  padding: 20px;
+  border-radius: 10px;
+  max-width: 80%;
+  max-height: 80%;
+  overflow: auto;
+}
+
+.close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  font-size: 30px;
+  color: #333;
+  cursor: pointer;
+}
+
+.modal-image {
+  width: 100%;
+  height: auto;
+  max-height: 80vh;
+  object-fit: contain;
+}
+
+.modal-navigation {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.modal-nav-button {
+  background-color: rgba(0, 0, 0, 0.5);
+  color: #fff;
+  font-size: 30px;
+  border: none;
+  cursor: pointer;
+  padding: 10px;
+}
+
+.modal-nav-button:hover {
+  background-color: rgba(0, 0, 0, 0.7);
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+  .project-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .project-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .view-project {
+    padding: 10px 20px;
+  }
+
+  .modal-content {
+    max-width: 90%;
+  }
+}
+
+/* Technologies Styling */
+.technologies {
+  display: flex;
+  justify-content: center;
+  margin-top: 15px;
+  flex-wrap: wrap;
+}
+
+.tech-badge {
+  background-color: #3498db9d;
+  color: #fff;
+  padding: 6px 12px;
+  border-radius: 20px;
+  margin: 5px;
+  font-size: 14px;
+  font-weight: 600;
+  text-transform: capitalize;
+  transition: background-color 0.3s ease;
+}
+
+.tech-badge:hover {
+  background-color: #2980b9;
+}
+.skills {
+  background-color: #f9fafb;
+  padding: 60px 20px;
+  text-align: center;
+  font-family: 'Roboto', sans-serif;
+}
+
+.skills h2 {
+  font-size: 36px;
+  font-weight: 700;
+  color: #2c3e50;
+  margin-bottom: 40px;
+}
+
+.skills-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.skills-category {
+  background-color: #ffffff;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+  width: calc(33% - 20px);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.skills-category:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
+
+.skills-category h3 {
+  font-size: 28px;
+  font-weight: 600;
+  color: #34495e;
+  margin-bottom: 20px;
+  border-bottom: 2px solid #e74c3c;
+  display: inline-block;
+  padding-bottom: 5px;
+}
+
+.skills-category ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.skills-category ul li {
+  font-size: 18px;
+  color: #7f8c8d;
+  margin-bottom: 12px;
+  line-height: 1.5;
+}
+
+.skills-category ul li:before {
+  content: "✔";
+  color: #27ae60;
+  margin-right: 10px;
+  font-weight: bold;
+}
+
+@media (max-width: 768px) {
+  .skills-container {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .skills-category {
+    width: 80%;
+  }
+
+  .skills-category h3 {
+    font-size: 24px;
+  }
+
+  .skills-category ul li {
+    font-size: 16px;
+  }
+}
+.contact {
+  background-color: #f9fafb;
+  padding: 60px 20px;
+  font-family: 'Roboto', sans-serif;
+  text-align: center;
+}
+
+.contact h2 {
+  font-size: 36px;
+  font-weight: 700;
+  color: #2c3e50;
+  margin-bottom: 40px;
+}
+
+.contact-container {
+  max-width: 1200px;
+  margin:  auto;
+  display: flex;
+  justify-content: space-between;
+  gap: 30px;
+  flex-wrap: wrap;
+}
+
+.contact-info,
+.contact-form {
+  background-color: #ffffff;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+  width: calc(50% - 15px);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.contact-info:hover,
+.contact-form:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
+
+.contact-info h3,
+.contact-form h3 {
+  font-size: 28px;
+  font-weight: 600;
+  color: #34495e;
+  margin-bottom: 20px;
+}
+
+.contact-info ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  text-align: left;
+}
+
+.contact-info ul li {
+  font-size: 18px;
+  color: #7f8c8d;
+  margin-bottom: 12px;
+}
+
+.contact-info ul li a {
+  color: #2980b9;
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+.contact-info ul li a:hover {
+  color: #e74c3c;
+}
+
+.contact-form form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  padding: 12px 15px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 16px;
+  color: #2c3e50;
+  font-family: 'Roboto', sans-serif;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+  outline: none;
+  border-color: #2980b9;
+  box-shadow: 0 0 5px rgba(41, 128, 185, 0.5);
+}
+
+.contact-form button {
+  background-color: #27ae60;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  padding: 12px 15px;
+  font-size: 18px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.contact-form button:hover {
+  background-color: #219150;
+}
+
+@media (max-width: 768px) {
+  .contact-container {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .contact-info,
+  .contact-form {
+    width: 100%;
+    margin-bottom: 30px;
+  }
+}
+.timeline-logo {
+  width: 50px;   /* adjust size */
+  height: auto;
+  margin-bottom: 10px;
+}
+.hero-content {
+  display: flex;
+  justify-content: center; /* centers content horizontally */
+  align-items: center;     /* aligns image + text vertically */
+  gap: 40px;               /* space between image and text */
+}
+
+.about-image img {
+  width: 200px;   /* adjust size */
+  height: auto;
+  border-radius: 10px; /* optional rounded corners */
+}
+
+.about-text {
+  text-align: left; /* keeps text aligned to left */
+}
+.bubbles-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: center;
+}
+
+.bubble {
+  width: 160px;
+  text-align: center;
+  cursor: pointer;
+  border-radius: 15px;
+  background: #fff;
+  padding: 10px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.bubble:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+}
+
+.bubble img {
+  width: 100%;
+  height: 100px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.bubble h3 {
+  font-size: 14px;
+  margin: 10px 0 5px;
+  font-weight: 600;
+}
+
+.bubble-date {
+  font-size: 12px;
+  color: #555;
+}
+
+/* Modal */
+.modal {
+  display: none; 
+  position: fixed; 
+  z-index: 1000;
+  left: 0;
+  top: 0;
+  width: 100%; 
+  height: 100%; 
+  background-color: rgba(0,0,0,0.7); 
+  animation: fadeIn 0.3s;
+}
+
+.modal-content {
+  background-color: #fff;
+  margin: 10% auto; 
+  padding: 30px;
+  border-radius: 15px;
+  width: 80%;
+  max-width: 600px;
+  text-align: left;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+  position: relative;
+  animation: slideUp 0.3s;
+}
+
+.modal-content h2 {
+  color: #007BFF;
+  margin-bottom: 5px;
+}
+
+.modal-content h4 {
+  color: #555;
+  margin-bottom: 15px;
+}
+
+.modal-date {
+  font-size: 14px;
+  font-style: italic;
+  color: #777;
+  margin-bottom: 15px;
+}
+
+.close {
+  position: absolute;
+  top: 10px;
+  right: 20px;
+  font-size: 28px;
+  cursor: pointer;
+}
+
+@keyframes fadeIn {
+  from {opacity: 0;}
+  to {opacity: 1;}
+}
+
+@keyframes slideUp {
+  from {transform: translateY(50px); opacity: 0;}
+  to {transform: translateY(0); opacity: 1;}
+}
+/* Variables for easy color management (retained from previous design) */
+:root {
+  --primary-color: #3498db; /* Blue accent */
+  --secondary-color: #2c3e50; /* Dark text/background */
+  --text-color: #333;
+  --light-bg: #f4f4f9; 
+  --white: #ffffff;
+  --border-radius: 8px;
+}
+
+
+
+
+
+
+/* --- Education Section Styles (Two-Column Grid) --- */
+.education {
+  padding: 80px 20px;
+  background-color: var(--light-bg);
+}
+
+.education-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.timeline {
+  display: grid; /* Key change: Use CSS Grid */
+  grid-template-columns: 1fr 1fr; /* Two equal columns */
+  gap: 30px; /* Space between the grid items */
+  padding: 20px 0;
+}
+
+.timeline-item {
+  /* No need for complex positioning, the grid handles the layout */
+  position: relative;
+  transition: transform 0.3s ease-in-out;
+}
+
+.timeline-content {
+  padding: 25px;
+  background-color: var(--white);
+  border-radius: var(--border-radius);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  border-left: 5px solid var(--primary-color); /* Stronger accent border */
+  height: 100%; /* Ensure content boxes are the same height */
+  display: flex; /* Use flex for internal content alignment */
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+/* Optional: Add a subtle hover effect */
+.timeline-item:hover {
+    transform: translateY(-5px); /* Lift the card slightly */
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.15);
+}
+
+.timeline-logo {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 10px;
+    border: 2px solid var(--primary-color);
+    float: right; /* Position logo on the right within the card */
+}
+
+.timeline-content h3 {
+    margin-top: 0;
+    margin-bottom: 5px;
+    color: var(--secondary-color);
+    font-size: 1.3em;
+}
+
+.timeline-content .location {
+    font-style: italic;
+    color: #666;
+    margin-bottom: 10px;
+}
+
+.timeline-content .dates {
+    font-weight: bold;
+    color: var(--primary-color);
+    /* Push dates to the bottom */
+    margin-top: 15px; 
+    padding-top: 10px;
+    border-top: 1px dashed #ddd; /* Separator for clarity */
+}
+
+/* Remove all dot/line styling as they are only relevant for chronological timelines */
+.timeline::before, .timeline-dot,
+.timeline-item .timeline-content::after,
+.timeline-item:nth-child(even) .timeline-content::after {
+    display: none;
+}
+
+
+/* --- Responsive Adjustments (Switch to Single Column on Mobile) --- */
+@media screen and (max-width: 768px) {
+  /* Navigation for Mobile */
+
+
+
+  /* Timeline for Mobile: Single Column */
+  .timeline {
+    grid-template-columns: 1fr; /* Change to one column */
+    gap: 20px;
+  }
+}
+
+
+/* --- Global Reset and Base Styles --- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Arial', sans-serif;
+  line-height: 1.6;
+  color: var(--text-color);
+  background-color: var(--white);
+}
+
+/* --- Navigation Bar Styles (Retained for consistency) --- */
+.navbar {
+  background-color: var(--secondary-color);
+  color: var(--white);
+  padding: 15px 30px;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+}
+
+.nav-link {
+  text-decoration: none;
+  color: var(--white);
+  padding: 10px 15px;
+  transition: background-color 0.3s, color 0.3s;
+  font-weight: bold;
+  border-radius: 5px;
+}
+
+.nav-link:hover {
+  background-color: var(--primary-color);
+  color: var(--white);
+}
+
+/* Hamburger menu styles (for mobile) */
+.hamburger { 
+  display: none; 
+  cursor: pointer;
+}
+
+.bar {
+  display: block;
+  width: 25px;
+  height: 3px;
+  margin: 5px auto;
+  transition: all 0.3s ease-in-out;
+  background-color: var(--white);
+}
+
+/* --- Hero/About Section Styles --- */
+.hero {
+  /* Full viewport height, centered content */
+  min-height: calc(100vh - 60px); /* Account for navbar height */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  background: var(--light-bg); /* Use a subtle background */
+}
+
+.hero-content {
+  max-width: 1000px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 50px; /* Space between image and text */
+  padding: 40px;
+  background: var(--white);
+  border-radius: var(--border-radius);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08); /* Soft, professional shadow */
+}
+
+/* Image container styling */
+.about-image {
+  flex-shrink: 0; /* Prevents image from getting squished */
+}
+
+
+
+.about-image img:hover {
+    transform: scale(1.03); /* Subtle hover effect */
+}
+
+/* Text content styling */
+.about-text {
+  flex-grow: 1;
+  text-align: left;
+}
+
+.about-text h1 {
+  font-size: 3.5em;
+  margin-bottom: 10px;
+  color: var(--secondary-color);
+  line-height: 1.1;
+}
+
+.about-text h1::after {
+    content: " .";
+    color: var(--primary-color);
+}
+
+.about-text p {
+  font-size: 1.3em;
+  color: #666;
+  margin-bottom: 30px;
+}
+
+/* Download CV Button styling */
+.btn {
+  display: inline-block;
+  padding: 12px 25px;
+  background-color: var(--primary-color);
+  color: var(--white);
+  text-decoration: none;
+  font-weight: bold;
+  border-radius: 5px;
+  border: 2px solid var(--primary-color);
+  transition: all 0.3s ease-in-out;
+  letter-spacing: 0.5px;
+}
+
+.btn:hover {
+  background-color: var(--white);
+  color: var(--primary-color);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* --- Responsive Adjustments --- */
+@media screen and (max-width: 900px) {
+    .hero-content {
+        flex-direction: column; /* Stack image and text vertically */
+        text-align: center;
+        padding: 30px;
+    }
+    
+    .about-image img {
+        width: 200px;
+        height: 200px;
+        margin-bottom: 20px;
+    }
+
+    .about-text {
+        text-align: center;
+    }
+
+    .about-text h1 {
+        font-size: 2.5em;
+    }
+}
+
+@media screen and (max-width: 768px) {
+  /* Navigation for Mobile */
+  .hamburger {
+    display: block;
+  }
+
+  .nav-links {
+    display: none;
+    flex-direction: column;
+    width: 100%;
+    position: absolute;
+    top: 60px;
+    left: 0;
+    background-color: var(--secondary-color);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  }
+
+  .nav-links.active {
+    display: flex;
+  }
+}
+
+/* Variables for easy color management (Unchanged) */
+:root {
+  --primary-color: #3498db; 
+  --secondary-color: #2c3e50;
+  --text-color: #333;
+  --light-bg: #f4f4f9; 
+  --white: #ffffff;
+  --border-radius: 6px; /* Slightly smaller radius */
+}
+
+/* --- Global & Base Styles (Unchanged) --- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Arial', sans-serif;
+  line-height: 1.4; /* Tighter line height for compactness */
+  color: var(--text-color);
+  background-color: var(--white);
+}
+
+/* --- Projects Section Container --- */
+.projects {
+  padding: 50px 10px; /* Reduced vertical padding */
+  background-color: var(--light-bg);
+}
+
+h2 {
+    font-size: 2em; /* Reduced heading size */
+    margin-bottom: 30px; /* Reduced margin */
+    color: var(--secondary-color);
+    text-align: center;
+}
+
+/* --- Project Grid Layout (Tighter Spacing) --- */
+.project-grid {
+  max-width: 1100px; /* Slightly smaller max width */
+  margin: 0 auto;
+  display: grid;
+  /* Reduced minimum card width and uses a 3-column default */
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); 
+  gap: 20px; /* Reduced gap between cards */
+}
+
+/* --- Individual Project Card Styling (More Compact) --- */
+.project {
+  background-color: var(--white);
+  border-radius: var(--border-radius);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08); /* Lighter shadow */
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.2s;
+}
+
+.project:hover {
+  transform: translateY(-4px); /* Smaller lift on hover */
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+}
+
+.project-details {
+  padding: 15px; /* Significantly reduced inner padding */
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.project-details h3 {
+  color: var(--secondary-color);
+  font-size: 1.3em; /* Reduced title size */
+  margin-bottom: 8px; /* Reduced margin */
+}
+
+.project-details p {
+  color: #666;
+  font-size: 0.95em; /* Reduced paragraph size */
+  margin-bottom: 10px;
+  flex-grow: 1;
+}
+
+/* Confidential Badge */
+.project-details b {
+  color: var(--primary-color);
+  font-size: 1em; 
+  margin-bottom: 10px;
+  display: block;
+}
+
+/* View Project Link */
+.view-project {
+  display: block; /* Make link full width of padding area */
+  color: var(--white);
+  background-color: var(--primary-color);
+  text-decoration: none;
+  font-weight: bold;
+  padding: 8px; /* Tighter button padding */
+  border-radius: 4px;
+  text-align: center;
+  margin-top: 10px;
+  transition: background-color 0.3s;
+}
+
+.view-project:hover {
+  background-color: #2980b9; /* Slightly darker blue on hover */
+}
+
+
+/* --- Technologies/Badges Styling (More compact) --- */
+.technologies {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px; /* Reduced gap */
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid #eee;
+}
+
+.tech-badge {
+  background-color: var(--secondary-color); /* Switched badge background for contrast */
+  color: var(--white);
+  padding: 4px 8px; /* Reduced badge padding */
+  border-radius: 3px;
+  font-size: 0.8em; /* Smaller badge font */
+}
+
+
+/* --- Image Gallery Styling (Smaller image area) --- */
+.image-gallery {
+  padding: 0 15px 15px 15px; /* Reduced padding */
+}
+
+.thumbnail img {
+  width: 100%;
+  height: auto;
+  min-height: 100px;
+  max-height: 140px; /* Significantly reduced max image height */
+  object-fit: cover;
+  border-radius: 4px;
+  cursor: pointer;
+  display: block;
+  border: 2px solid var(--light-bg);
+}
+
+
+/* --- Responsive Adjustments --- */
+@media screen and (max-width: 900px) {
+  /* Switch to 2 columns on medium screens */
+  .project-grid {
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  }
+}
+
+@media screen and (max-width: 600px) {
+  /* Switch to 1 column on small screens */
+  .project-grid {
+    grid-template-columns: 1fr;
+  }
+}
+@media screen and (max-width: 600px) {
+  .bubble {
+    flex-direction: column; /* Stack logo and text on small screens */
+    text-align: center;
+    gap: 10px;
+    align-items: center;
+  }
+}
+/* --- High-Contrast Unified Teal Color Palette --- */
+:root {
+  --primary-color: #00bcd4; /* Neon Teal/Cyan - Primary Accent */
+  --secondary-color: #00bcd4; /* Unified Teal Accent (Replaces Orange) */
+  --bg-dark: #121212; /* Deep Charcoal/Jet Black Background */
+  --text-light: #eceff1; /* Off-White/Light Gray Text */
+  --card-bg: #1e1e1e; /* Darker card background for depth */
+  --border-radius: 12px;
+}
+
+/* --- Global Reset and Base Styles (Unchanged) --- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  line-height: 1.6;
+  color: var(--text-light); 
+  background-color: var(--bg-dark); 
+}
+
+/* --- Navigation Bar Styles (Unchanged, uses primary color on hover) --- */
+.navbar {
+  background-color: var(--card-bg);
+  color: var(--text-light);
+  padding: 15px 30px;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+}
+
+.nav-link {
+  text-decoration: none;
+  color: var(--text-light);
+  padding: 10px 15px;
+  transition: color 0.3s, border-bottom 0.3s;
+  font-weight: 500;
+  border-bottom: 2px solid transparent;
+}
+
+.nav-link:hover {
+  color: var(--primary-color);
+  border-bottom: 2px solid var(--primary-color);
+}
+
+/* --- Hero/About Section Styles --- */
+.hero {
+  min-height: calc(100vh - 60px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 80px 20px;
+  background: var(--bg-dark);
+}
+
+.hero-content {
+  max-width: 1100px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 60px; 
+  padding: 60px;
+  background: var(--card-bg);
+  border-radius: var(--border-radius);
+  /* Unified Teal Glow on the Card */
+  box-shadow: 0 0 30px rgba(0, 188, 212, 0.5); 
+  border: 1px solid var(--primary-color); 
+}
+
+/* Image container styling */
+.about-image {
+  flex-shrink: 0;
+}
+
+.about-image img {
+  width: 300px; 
+  height: 300px;
+  object-fit: cover;
+  border-radius: 50%;
+  /* Border is now Primary Teal */
+  border: 6px solid var(--primary-color); 
+  /* High Intensity Teal Glow (Your requested shadow) */
+  box-shadow: 0 0 25px rgba(0, 188, 212, 0.9); 
+  transition: box-shadow 0.3s, transform 0.3s;
+}
+
+.about-image img:hover {
+    transform: scale(1.03); 
+    box-shadow: 0 0 40px var(--primary-color); /* More intense glow on hover */
+}
+
+/* Text content styling */
+.about-text {
+  flex-grow: 1;
+  text-align: left;
+}
+
+.about-text h1 {
+  font-size: 3.8em;
+  margin-bottom: 10px;
+  color: var(--text-light); 
+  line-height: 1.1;
+  text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+}
+
+/* Accent color for the name is Primary Teal */
+.about-text h1 span {
+    color: var(--primary-color); 
+}
+
+.about-text p {
+  font-size: 1.3em;
+  color: #b0bec5; 
+  margin-bottom: 40px;
+}
+
+/* Download CV Button styling (The Call to Action) */
+.btn {
+  display: inline-block;
+  padding: 16px 32px;
+  background-color: var(--primary-color); /* Teal button */
+  color: var(--card-bg); /* Dark text for contrast */
+  text-decoration: none;
+  font-weight: 700;
+  border-radius: 5px;
+  border: 2px solid var(--primary-color);
+  transition: all 0.3s ease-in-out;
+  letter-spacing: 1px;
+}
+
+.btn:hover {
+  /* Hover effect deepens the color and adds intense glow */
+  background-color: #0097a7; /* Darker Teal on hover */
+  border-color: #0097a7;
+  color: var(--text-light);
+  box-shadow: 0 0 20px var(--primary-color);
+}
+
+/* --- Responsive Adjustments (Unchanged) --- */
+@media screen and (max-width: 900px) {
+    .hero-content {
+        flex-direction: column; 
+        text-align: center;
+        padding: 40px;
+    }
+    
+    .about-image img {
+        width: 250px;
+        height: 250px;
+        margin-bottom: 30px;
+    }
+
+    .about-text h1 {
+        font-size: 3em;
+    }
+}
+/* --- High-Contrast Unified Teal Color Palette --- */
+:root {
+  --primary-color: #00bcd4; /* Neon Teal/Cyan - Primary Accent */
+  --secondary-color: #00bcd4; /* Unified Teal Accent */
+  --bg-dark: #121212; /* Deep Charcoal/Jet Black Background */
+  --text-light: #eceff1; /* Off-White/Light Gray Text */
+  --card-bg: #1e1e1e; /* Darker card background for depth */
+  --border-radius: 12px;
+}
+
+/* --- Global Reset and Base Styles --- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  line-height: 1.6;
+  color: var(--text-light); 
+  background-color: var(--bg-dark); 
+}
+
+/* --- Navigation Bar Styles (Retained for consistency) --- */
+.navbar {
+  background-color: var(--card-bg);
+  color: var(--text-light);
+  padding: 15px 30px;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+}
+
+.nav-link {
+  text-decoration: none;
+  color: var(--text-light);
+  padding: 10px 15px;
+  transition: color 0.3s, border-bottom 0.3s;
+  font-weight: 500;
+  border-bottom: 2px solid transparent;
+}
+
+.nav-link:hover {
+  color: var(--primary-color);
+  border-bottom: 2px solid var(--primary-color);
+}
+
+
+/* --- Projects Section Container --- */
+.projects {
+  padding: 80px 20px;
+  background-color: var(--bg-dark);
+}
+
+.projects h2 {
+  font-size: 2.5em;
+  color: var(--primary-color); /* Teal color for section heading */
+  font-weight: 700;
+  text-shadow: 0 0 5px rgba(0, 188, 212, 0.5);
+  margin-bottom: 50px !important; 
+}
+
+/* --- Project Grid Layout --- */
+.project-grid {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); 
+  gap: 30px;
+}
+
+/* --- Individual Project Card Styling --- */
+.project {
+  background-color: var(--card-bg);
+  border-radius: var(--border-radius);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+  overflow: hidden; 
+  display: flex; 
+  flex-direction: column;
+  transition: transform 0.3s, box-shadow 0.3s;
+  border: 1px solid rgba(0, 188, 212, 0.3); /* Subtle teal line border */
+}
+
+.project:hover {
+  transform: translateY(-8px); 
+  /* Subtle glow lift on hover */
+  box-shadow: 0 0 30px rgba(0, 188, 212, 0.6);
+}
+
+.project-details {
+  padding: 25px;
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.project-details h3 {
+  color: var(--primary-color);
+  font-size: 1.5em;
+  margin-bottom: 15px; /* Space above tech badges */
+}
+
+.project-details p {
+  color: #b0bec5; /* Muted light gray for body text */
+  font-size: 0.95em;
+  margin-bottom: 15px;
+  flex-grow: 1; 
+}
+
+/* Confidential Status Text */
+.project-details b {
+  color: var(--primary-color); 
+  font-size: 1em;
+  margin-top: 10px;
+  margin-bottom: 15px;
+  display: block;
+}
+
+/* --- Technologies/Badges Styling --- */
+.technologies {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 15px; /* Space below tech badges before paragraph */
+  padding-bottom: 15px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1); /* Subtle divider */
+}
+
+.tech-badge {
+  background-color: var(--primary-color);
+  color: var(--card-bg); /* Dark text on bright badge */
+  padding: 5px 10px;
+  border-radius: 4px;
+  font-size: 0.85em;
+  font-weight: 600;
+  box-shadow: 0 0 5px rgba(0, 188, 212, 0.5); /* Subtle badge glow */
+}
+
+/* View Project Link/Button */
+.view-project {
+  display: inline-block;
+  color: var(--card-bg); 
+  background-color: var(--secondary-color);
+  text-decoration: none;
+  font-weight: bold;
+  padding: 10px 15px;
+  border-radius: 5px;
+  text-align: center;
+  margin-top: 20px;
+  border: 2px solid var(--secondary-color);
+  transition: all 0.3s ease-in-out;
+  letter-spacing: 0.5px;
+}
+
+.view-project:hover {
+  background-color: transparent;
+  color: var(--secondary-color); /* Teal text on dark hover */
+  box-shadow: 0 0 10px var(--secondary-color);
+}
+
+
+/* --- Image Gallery Styling --- */
+.image-gallery {
+  padding: 0 0 25px 0; 
+}
+
+.thumbnail img {
+  width: 100%;
+  height: auto;
+  min-height: 150px;
+  max-height: 200px;
+  object-fit: cover;
+  border-radius: var(--border-radius);
+  cursor: pointer;
+  display: block;
+  border: 3px solid var(--primary-color); /* Teal image border */
+  box-shadow: 0 0 10px rgba(0, 188, 212, 0.3);
+}
+
+/* --- Modal/Zoom styles --- */
+.modal {
+  display: none; 
+  position: fixed;
+  z-index: 2000; 
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  background-color: rgba(0, 0, 0, 0.8); 
+  backdrop-filter: blur(5px); 
+}
+
+.modal-content {
+  background-color: var(--card-bg);
+  margin: 10% auto;
+  padding: 30px;
+  border-radius: var(--border-radius);
+  max-width: 80%;
+  box-shadow: 0 0 30px rgba(0, 188, 212, 0.7);
+  border: 1px solid var(--primary-color);
+  position: relative;
+}
+
+.modal-image {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 8px;
+}
+
+.close {
+  color: var(--text-light);
+  font-size: 30px;
+  font-weight: bold;
+  position: absolute;
+  top: 10px;
+  right: 20px;
+  cursor: pointer;
+}
+
+.close:hover,
+.close:focus {
+  color: var(--primary-color);
+  text-decoration: none;
+}
+
+
+/* --- Responsive Adjustments --- */
+@media screen and (max-width: 1024px) {
+  .project-grid {
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  }
+}
+
+@media screen and (max-width: 650px) {
+  .project-grid {
+    grid-template-columns: 1fr;
+  }
+}
+/* --- Updated Work Grid Layout --- */
+.work-grid {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    /* Two-column layout where each grid cell holds a work-group */
+    grid-template-columns: repeat(auto-fit, minmax(450px, 1fr)); 
+    gap: 30px;
+}
+
+/* --- New: Work Group Container --- */
+.work-group {
+    display: flex;
+    flex-direction: column;
+    gap: 20px; /* Space between the Experience card and its Project card */
+    padding: 0;
+}
+
+/* --- Base Work Item Style --- */
+.work-item {
+    background-color: var(--card-bg);
+    border-radius: var(--border-radius);
+    padding: 30px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+    display: flex;
+    transition: transform 0.3s, box-shadow 0.3s;
+    border: 1px solid rgba(0, 188, 212, 0.3);
+}
+
+/* Specific styling for the linked project */
+.linked-project {
+    background-color: #2a2a2a; /* Slightly lighter dark background to differentiate it */
+    border-left: 5px solid #005f73; /* Darker teal/cyan bar */
+    padding-top: 20px; 
+}
+
+/* Adjust heading size for nested projects */
+.linked-project h4 {
+    color: var(--primary-color);
+    font-size: 1.3em;
+    margin-bottom: 10px;
+}
+
+/* Project cards that aren't linked should still be column layout */
+.project-card:not(.linked-project) {
+    flex-direction: column;
+}
+
+/* --- Responsive Adjustments --- */
+@media screen and (max-width: 992px) {
+    .work-grid {
+        grid-template-columns: 1fr;
+    }
+    .experience-card {
+        /* Keep experience cards row layout for better visual separation */
+        flex-direction: row; 
+        align-items: flex-start;
+        text-align: left;
+    }
+}/* --- High-Contrast Unified Teal Color Palette --- */
+:root {
+  --primary-color: #00bcd4; /* Neon Teal/Cyan - Primary Accent */
+  --secondary-color: #00bcd4; /* Unified Teal Accent */
+  --bg-dark: #121212; /* Deep Charcoal/Jet Black Background */
+  --text-light: #eceff1; /* Off-White/Light Gray Text */
+  --card-bg: #1e1e1e; /* Darker card background for depth */
+  --border-radius: 12px;
+}
+
+/* --- Global Reset and Base Styles --- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  line-height: 1.6;
+  color: var(--text-light); 
+  background-color: var(--bg-dark); 
+}
+
+/* --- Navigation Bar Styles (Retained for consistency) --- */
+.navbar {
+  background-color: var(--card-bg);
+  color: var(--text-light);
+  padding: 15px 30px;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+}
+
+.nav-link {
+  text-decoration: none;
+  color: var(--text-light);
+  padding: 10px 15px;
+  transition: color 0.3s, border-bottom 0.3s;
+  font-weight: 500;
+  border-bottom: 2px solid transparent;
+}
+
+.nav-link:hover {
+  color: var(--primary-color);
+  border-bottom: 2px solid var(--primary-color);
+}
+
+
+/* --- Experience Section --- */
+.experience {
+  padding: 80px 20px;
+  background-color: var(--bg-dark); 
+}
+
+.experience h2 {
+  font-size: 2.5em;
+  text-align: center;
+  margin-bottom: 50px;
+  color: var(--primary-color);
+  font-weight: 700;
+  text-shadow: 0 0 5px rgba(0, 188, 212, 0.5);
+}
+
+/* --- Experience List Container (Centering the list) --- */
+.bubbles-container {
+  max-width: 950px; 
+  margin: 0 auto;
+  padding-top: 20px;
+}
+
+/* --- Individual List Item Styling (Larger Card Size & Dark Theme) --- */
+.bubble {
+  background-color: var(--card-bg);
+  padding: 30px; /* Increased padding for larger size */
+  margin-bottom: 20px; /* Spacing between cards */
+  cursor: pointer;
+  display: flex; 
+  align-items: center; 
+  gap: 35px; /* Increased gap */
+  border-left: 4px solid var(--primary-color); /* Teal accent bar */
+  border-radius: var(--border-radius);
+  transition: background-color 0.3s, box-shadow 0.3s;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+}
+
+.bubble:hover {
+  background-color: #2a2a2a; 
+  box-shadow: 0 0 20px rgba(0, 188, 212, 0.5); /* Teal glow on hover */
+}
+
+/* Logo/Image Styling */
+.bubble img {
+  width: 80px; /* Increased logo size */
+  height: 80px;
+  object-fit: cover;
+  border-radius: 50%;
+  flex-shrink: 0; 
+  border: 3px solid var(--secondary-color); /* Teal border */
+}
+
+/* Text Content Area */
+.bubble h3 {
+  font-size: 1.4em; 
+  color: var(--text-light);
+  margin-bottom: 5px;
+  line-height: 1.2;
+}
+
+.bubble-date {
+  font-weight: bold;
+  color: var(--primary-color);
+  font-size: 1em;
+}
+
+/* --- Modal Styling (Dark Theme) --- */
+.modal {
+  display: none; 
+  position: fixed;
+  z-index: 2000; 
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  background-color: rgba(0, 0, 0, 0.8); 
+  backdrop-filter: blur(5px); 
+}
+
+.modal-content {
+  background-color: var(--card-bg);
+  margin: 10% auto; 
+  padding: 30px;
+  border-radius: var(--border-radius);
+  max-width: 600px;
+  box-shadow: 0 0 30px rgba(0, 188, 212, 0.7); /* Teal Glow */
+  border: 1px solid var(--primary-color);
+  position: relative;
+}
+
+.modal-content h2 {
+    color: var(--text-light);
+    font-size: 1.8em;
+    margin-bottom: 5px;
+    text-align: left;
+}
+
+.modal-content h4 {
+    color: var(--primary-color);
+    font-size: 1.1em;
+    font-weight: 500;
+    margin-bottom: 15px;
+}
+
+.modal-date {
+    font-style: italic;
+    color: #888;
+    margin-bottom: 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding-bottom: 10px;
+}
+
+.modal-description {
+    color: var(--text-light);
+}
+
+.close {
+  color: var(--text-light);
+  float: right;
+  font-size: 30px;
+  font-weight: bold;
+  position: absolute;
+  top: 10px;
+  right: 20px;
+  cursor: pointer;
+}
+
+.close:hover,
+.close:focus {
+  color: var(--primary-color);
+  text-decoration: none;
+}
+
+/* --- Responsive Adjustments --- */
+@media screen and (max-width: 600px) {
+  .bubble {
+    flex-direction: column; 
+    text-align: center;
+    gap: 15px;
+    padding: 25px 15px;
+  }
+  
+  .modal-content {
+    margin: 5% 10px;
+    padding: 20px;
+  }
+}/* --- Assuming :root variables are defined --- */
+
+/* --- Contact Section --- */
+.contact {
+
+  background-color: var(--bg-dark);
+  text-align: center; /* Center everything in the section */
+}
+
+.contact h2 {
+  font-size: 2em;
+  text-align: center;
+
+  color: var(--primary-color);
+  font-weight: 500;
+  text-shadow: 0 0 5px rgba(0, 188, 212, 0.5);
+}
+
+.contact-container {
+  max-width: 700px; /* Slightly narrower for a focused look */
+  margin: 0 auto;
+}
+
+.contact-card {
+  background-color: var(--card-bg);
+
+  border-radius: var(--border-radius);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+  border: 1px solid var(--primary-color);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.contact-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 0 30px rgba(0, 188, 212, 0.7); /* Stronger teal glow on hover */
+}
+
+.contact-card h3 {
+  font-size: 2em;
+  color: var(--primary-color);
+
+}
+
+.contact-card p {
+  color: var(--text-light);
+  font-size: 1.1em;
+  line-height: 1.6;
+
+}
+
+.contact-card ul {
+  list-style: none;
+  padding: 0;
+
+  text-align: left; /* Align list items to the left */
+  display: inline-block; /* Make ul respect max-width for centering */
+}
+
+.contact-card li {
+  display: flex; /* Use flexbox for icon and text alignment */
+  align-items: center;
+  color: var(--text-light);
+  font-size: 1.1em;
+
+}
+
+.contact-card li strong {
+    margin-right: 10px;
+    color: var(--primary-color); /* Emphasize labels with teal */
+}
+
+.contact-card li a {
+  color: var(--text-light);
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+.contact-card li a:hover {
+  color: var(--primary-color); /* Teal hover for links */
+  text-decoration: underline;
+}
+
+.contact-card .icon-glow {
+  color: var(--primary-color);
+  margin-right: 15px;
+  font-size: 1.4em;
+  /* Add a subtle glow to icons */
+  text-shadow: 0 0 8px rgba(0, 188, 212, 0.7); 
+}
+
+/* Social Links specific styling */
+.social-links {
+
+  display: flex;
+  justify-content: center;
+  gap: 30px; /* Space between social icons */
+}
+
+.social-links a {
+  color: var(--text-light);
+  font-size: 2em; /* Larger icons */
+  transition: color 0.3s, transform 0.3s;
+}
+
+.social-links a:hover {
+  color: var(--primary-color);
+  transform: scale(1.1); /* Slight enlarge on hover */
+  text-shadow: 0 0 15px rgba(0, 188, 212, 1); /* Intense glow on hover */
+}
+
+/* --- Responsive Adjustments --- */
+@media screen and (max-width: 600px) {
+  .contact-card {
+    padding: 30px 20px;
+  }
+  .contact-card h3 {
+    font-size: 1.8em;
+  }
+  .contact-card p, .contact-card li {
+    font-size: 1em;
+  }
+  .social-links {
+    gap: 20px;
+  }
+}
+/* --- High-Contrast Unified Teal Color Palette (Must be included at the top of styles.css) --- */
+:root {
+  --primary-color: #00bcd4; /* Neon Teal/Cyan - Primary Accent */
+  --secondary-color: #00bcd4; /* Unified Teal Accent */
+  --bg-dark: #121212; /* Deep Charcoal/Jet Black Background */
+  --text-light: #eceff1; /* Off-White/Light Gray Text */
+  --card-bg: #1e1e1e; /* Darker card background for depth */
+  --border-radius: 12px;
+}
+
+/* --- Education Section --- */
+.education {
+
+  background-color: var(--bg-dark); 
+}
+
+.education-container {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.education h2 {
+  font-size: 2.5em;
+  text-align: center;
+  margin-bottom: 60px;
+  color: var(--text-light); 
+  font-weight: 700;
+  /* Applying glow effect to the main header */
+  text-shadow: 0 0 5px rgba(0, 188, 212, 0.5);
+}
+
+/* --- Timeline Structure --- */
+.timeline {
+  position: relative;
+  /* Vertical Teal line down the center */
+  border-left: 3px solid var(--primary-color); 
+  padding-left: 20px;
+}
+
+.timeline-item {
+  position: relative;
+  margin-bottom: 50px;
+}
+
+/* The small teal dot on the line */
+.timeline-dot {
+  position: absolute;
+  left: -28px; /* Position it correctly over the vertical line */
+  top: 0;
+  height: 15px;
+  width: 15px;
+  background-color: var(--primary-color);
+  border-radius: 50%;
+  border: 4px solid var(--bg-dark); /* Creates a cutout effect against the dark background */
+  box-shadow: 0 0 10px rgba(0, 188, 212, 0.8);
+}
+
+/* --- Content Card Styling --- */
+.timeline-content {
+  background-color: var(--card-bg);
+  padding: 25px;
+  border-radius: var(--border-radius);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+  transition: transform 0.3s, box-shadow 0.3s;
+  border-right: 4px solid var(--secondary-color);
+}
+
+.timeline-content:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 0 20px rgba(0, 188, 212, 0.6);
+}
+
+.timeline-logo {
+  width: 60px;
+  height: 60px;
+  object-fit: cover;
+  border-radius: 50%;
+  float: right; /* Position logo on the right side of the card */
+  margin-left: 15px;
+  border: 3px solid var(--primary-color);
+  flex-shrink: 0; 
+}
+
+.timeline-content h3 {
+  font-size: 1.5em;
+  color: var(--text-light);
+  margin-bottom: 5px;
+  line-height: 1.3;
+}
+
+.timeline-content .location {
+  font-size: 1em;
+  color: #b0bec5; /* Light gray for subtle details */
+  font-weight: 500;
+  margin-bottom: 10px;
+}
+
+.timeline-content .dates {
+  font-weight: bold;
+  color: var(--primary-color);
+  font-size: 0.9em;
+  margin-top: 10px;
+}
+
+/* --- Responsive Adjustments --- */
+@media screen and (max-width: 600px) {
+  .education h2 {
+    font-size: 2em;
+    margin-bottom: 40px;
+  }
+  .timeline {
+    padding-left: 10px;
+  }
+  .timeline-dot {
+    left: -18px;
+  }
+  .timeline-content {
+    padding: 20px;
+    text-align: left;
+  }
+  .timeline-logo {
+    width: 50px;
+    height: 50px;
+    float: none; /* Stack logo above text on small screens */
+    margin: 0 0 10px 0;
+    display: block;
+  }
+  .timeline-content h3 {
+    font-size: 1.3em;
+  }
+}
+/* Ensure the :root variables are defined in your styles.css */
+/* :root {
+  --primary-color: #00bcd4; 
+  --secondary-color: #00bcd4; 
+  --bg-dark: #121212; 
+  --text-light: #eceff1; 
+  --card-bg: #1e1e1e; 
+  --border-radius: 12px;
+}
+*/
+
+.skills {
+  /* BACKGROUND: Light color -> Dark charcoal */
+  background-color: var(--bg-dark); 
+
+  text-align: center;
+  /* Use a modern, general sans-serif font */
+  font-family: 'Poppins', sans-serif; 
+}
+
+.skills h2 {
+  font-size: 2.5em; /* Original size: 36px, Adjusted for consistent theme */
+  font-weight: 700;
+  /* COLOR: Dark Blue -> Neon Teal with Glow */
+  color: var(--primary-color); 
+  text-shadow: 0 0 5px rgba(0, 188, 212, 0.5);
+  margin-bottom: 50px; /* Original size: 40px, Adjusted for consistent theme */
+}
+
+.skills-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  /* Keeping flex layout for structure consistency */
+  display: flex; 
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 30px; /* Adjusted gap to match visual theme */
+}
+
+.skills-category {
+  /* BACKGROUND: White -> Dark gray card */
+  background-color: var(--card-bg);
+  padding: 30px;
+  border-radius: 12px;
+  /* BOX SHADOW: Soft dark shadow -> Dark shadow with subtle Teal glow */
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+  /* Keeping width structure */
+  width: calc(33% - 20px); 
+  transition: transform 0.3s, box-shadow 0.3s;
+  /* Adding theme border for consistency */
+  border-top: 5px solid var(--primary-color);
+}
+
+.skills-category:hover {
+  transform: translateY(-8px); /* Keeping original lift distance */
+  /* Intense shadow on hover with Teal glow */
+  box-shadow: 0 0 25px rgba(0, 188, 212, 0.4);
+}
+
+.skills-category h3 {
+  font-size: 1.6em; /* Original size: 28px, Adjusted for consistent theme */
+  font-weight: 600;
+  /* COLOR: Dark Gray -> Neon Teal */
+  color: var(--primary-color);
+  margin-bottom: 20px;
+  /* BORDER BOTTOM: Red -> Lighter Teal */
+  border-bottom: 2px solid rgba(0, 188, 212, 0.4);
+  display: inline-block;
+  padding-bottom: 5px;
+}
+
+.skills-category ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.skills-category ul li {
+  font-size: 1.1em; /* Original size: 18px, Adjusted for consistent theme */
+  /* COLOR: Gray -> Light Text */
+  color: var(--text-light);
+  margin-bottom: 12px;
+  line-height: 1.5;
+  /* Adding theme-consistent divider */
+  border-bottom: 1px dashed rgba(255, 255, 255, 0.08);
+  padding-bottom: 8px;
+}
+
+.skills-category ul li:last-child {
+    border-bottom: none;
+}
+
+
+.skills-category ul li:before {
+  /* Changing bullet content for theme consistency */
+  content: "»"; 
+  /* COLOR: Green -> Neon Teal */
+  color: var(--primary-color);
+  margin-right: 10px;
+  font-weight: bold;
+}
+
+/* --- Responsive Adjustments (Keeping existing structure) --- */
+@media (max-width: 768px) {
+  .skills-container {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .skills-category {
+    width: 80%;
+  }
+
+  .skills-category h3 {
+    font-size: 24px;
+  }
+
+  .skills-category ul li {
+    font-size: 16px;
+  }
+}
+/* --- Assuming the base .navbar and .nav-link styles are already present --- */
+
+/* --- Responsive Layout (Mobile First Approach) --- */
+
+/* 1. Hamburger Icon Setup (Visible only on mobile) */
+.hamburger {
+  display: none; /* Hidden by default on desktop */
+  cursor: pointer;
+  padding: 10px;
+  position: absolute;
+  right: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 1001; /* Ensure it is above the links */
+}
+
+
+
+/* 3. Media Query for Mobile (Screen width less than 900px) */
+@media screen and (max-width: 900px) {
+  /* Show the hamburger menu icon */
+  .hamburger {
+    display: block; 
+  }
+
+  /* Force the nav links into a column layout, occupying the whole screen */
+  .nav-links {
+    position: absolute;
+    top: 0; /* Align with the top of the viewport */
+    left: 0;
+    width: 100%;
+    height: 100vh; /* Takes up the full height of the viewport */
+    flex-direction: column;
+    background-color: var(--bg-dark); /* Dark background for the menu overlay */
+    padding-top: 80px; /* Space for the header/hamburger at the top */
+    /* HIDE THE LINKS by default off-screen (critical step) */
+    transform: translateX(100%); 
+    transition: transform 0.5s ease-in-out;
+    z-index: 1000;
+    align-items: center;
+    justify-content: flex-start;
+  }
+  
+  /* Style for the individual links within the mobile menu */
+  .nav-links .nav-link {
+    font-size: 1.5em;
+    padding: 15px 0;
+    color: var(--text-light);
+    width: 80%; /* Give links a defined width */
+    text-align: center;
+    border-bottom: 1px solid rgba(0, 188, 212, 0.2);
+  }
+  
+  /* State when the menu is active (Toggled by JS) */
+  .nav-links.active {
+    transform: translateX(0); /* SLIDE MENU INTO VIEW */
+  }
+}/* Example to adjust for fixed navbar */
+.education, .projects, .experience, .skills, .contact {
+    padding-top: 80px; /* Adjust this value based on your actual navbar height */
+    padding-bottom: 80px;
+    /* Other background and text colors already defined by your theme */
+}
+/* Base class: All animated elements start hidden */
+.hidden {
+  opacity: 0;
+  /* Ensure transitions don't interfere with the initial hidden state */
+  transition: none; 
+}
+
+/* Animation trigger classes */
+.animate-fadein {
+  animation: fadeIn 1.2s ease-out forwards;
+}
+
+.animate-slideup {
+  animation: fadeInUp 0.8s ease-out forwards;
+}
+
+/* Example: Project cards should be hidden by default */
+.project, .skills-category, .timeline-item, .contact, .bubble {
+    opacity: 0;
+}
+/* --- Social Links Container (if not already defined) --- */
+.social-links {
+    margin-top: 30px;
+    display: flex; /* Use flexbox to arrange icons side-by-side */
+    justify-content: center; /* Center them horizontally */
+    gap: 25px; /* Space between icons */
+    flex-wrap: wrap; /* Allow wrapping on smaller screens */
+}
+
+/* --- General Social Icon Link Styling --- */
+.social-links .social-icon-link {
+    display: flex; /* Makes icon and text align */
+    align-items: center; /* Vertically center icon and text */
+    text-decoration: none; /* Remove underline from links */
+    color: var(--text-light); /* Default text color */
+    transition: color 0.3s ease, transform 0.3s ease;
+    font-size: 1.1em; /* Adjust text size */
+    padding: 8px 12px; /* Add some padding around the label */
+    border-radius: 8px; /* Slightly rounded corners */
+    border: 1px solid rgba(0, 188, 212, 0.3); /* Subtle teal border */
+    background-color: var(--card-bg); /* Darker background for the label */
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3); /* Soft shadow */
+}
+
+.social-links .social-icon-link:hover {
+    color: var(--primary-color); /* Teal text on hover */
+    transform: translateY(-3px); /* Slight lift effect */
+    border-color: var(--primary-color); /* Teal border on hover */
+    box-shadow: 0 0 15px rgba(0, 188, 212, 0.5); /* Enhanced glow */
+}
+
+/* --- Styling for the Icons within the links --- */
+.social-links .social-icon-link i {
+    margin-right: 10px; /* Space between icon and text */
+    /* icon-glow class should already define the glow effect */
+}
+
+/* --- Styling for the text label within the links --- */
+.social-links .social-icon-link span {
+    white-space: nowrap; /* Prevent text from wrapping */
+    font-weight: 500;
+}
+
+/* --- Specific Styling for Archived GitHub (Optional: Add a subtle visual cue) --- */
+.social-links .archived-github {
+    opacity: 0.8; /* Slightly dim the archived link */
+    font-style: italic; /* Make the text slightly italic */
+    border-color: rgba(255, 255, 255, 0.1); /* Lighter, less prominent border */
+}
+
+.social-links .archived-github:hover {
+    opacity: 1; /* Restore full opacity on hover */
+    font-style: normal; /* Remove italic on hover */
+    box-shadow: 0 0 15px rgba(0, 188, 212, 0.3); /* Slightly less intense glow for archived */
+}
+
+/* --- Responsive Adjustments for social links (if needed) --- */
+@media (max-width: 480px) {
+    .social-links {
+        flex-direction: column; /* Stack vertically on very small screens */
+        align-items: center;
+        gap: 15px; /* Adjust gap for vertical stacking */
+    }
+    .social-links .social-icon-link {
+        width: 80%; /* Make them take up more width */
+        justify-content: center; /* Center content within the link */
+    }
+    .social-links .social-icon-link i {
+        margin-right: 8px;
+    }
+}
+/* --- Projects Section --- */
+.projects {
+    padding: 80px 20px;
+    background-color: var(--bg-dark);
+    text-align: center;
+}
+
+.projects h2 {
+    font-size: 2.5em;
+    text-align: center;
+    margin-bottom: 50px;
+    color: var(--primary-color);
+    font-weight: 700;
+    text-shadow: 0 0 5px rgba(0, 188, 212, 0.5);
+}
+
+/* --- Project Grid --- */
+.project-grid {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    /* Two columns on desktop, responsive to one on smaller screens */
+    grid-template-columns: repeat(auto-fit, minmax(450px, 1fr)); 
+    gap: 40px; /* Increased gap for more breathing room */
+    align-items: stretch; /* Ensure cards of different content heights align */
+}
+
+/* --- Individual Project Card --- */
+.project {
+    background-color: var(--card-bg);
+    border-radius: var(--border-radius);
+    overflow: hidden; /* Important for image corners */
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.5), 0 0 15px rgba(0, 188, 212, 0.2);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: flex; /* Flex container for image and details */
+    flex-direction: column; /* Stack image and details vertically */
+    height: 100%; /* Ensure full height for align-items: stretch */
+}
+
+.project:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 0 25px rgba(0, 188, 212, 0.6);
+}
+
+/* --- Project Image Wrapper with Overlay --- */
+.project-image-wrapper {
+    position: relative;
+    width: 100%;
+    height: 250px; /* Fixed height for consistent image size */
+    overflow: hidden;
+    cursor: pointer;
+    border-bottom: 3px solid var(--primary-color); /* Teal separator */
+}
+
+.project-image-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Cover the area, cropping if necessary */
+    display: block;
+    transition: transform 0.4s ease;
+}
+
+.project:hover .project-image-wrapper img {
+    transform: scale(1.05); /* Slight zoom on image hover */
+}
+
+.image-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 188, 212, 0.4); /* Teal overlay */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0; /* Hidden by default */
+    transition: opacity 0.3s ease;
+}
+
+.project:hover .image-overlay {
+    opacity: 1; /* Show overlay on project hover */
+}
+
+.image-overlay i {
+    color: var(--text-light);
+    font-size: 3em;
+    text-shadow: 0 0 10px rgba(0, 188, 212, 0.8);
+}
+
+/* --- Project Details (Text content) --- */
+.project-details {
+    padding: 25px;
+    text-align: left;
+    display: flex; /* Use flexbox for internal layout */
+    flex-direction: column;
+    flex-grow: 1; /* Allow details to grow and push button to bottom */
+}
+
+.project-details h3 {
+    font-size: 1.8em;
+    color: var(--primary-color);
+    margin-bottom: 15px;
+    border-bottom: 2px solid rgba(0, 188, 212, 0.3);
+    padding-bottom: 10px;
+}
+
+.project-details p {
+    color: var(--text-light);
+    font-size: 1em;
+    line-height: 1.6;
+    margin-bottom: 20px;
+    flex-grow: 1; /* Allow paragraph to push other elements down */
+}
+
+/* --- Technologies Badges Container --- */
+.technologies {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px; /* Space between badges */
+    margin-bottom: 20px;
+}
+
+/* --- Individual Technology Badge --- */
+.tech-badge {
+    background-color: rgba(0, 188, 212, 0.15); /* Light teal background */
+    color: var(--primary-color);
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 0.85em;
+    font-weight: 600;
+    border: 1px solid var(--primary-color);
+    box-shadow: 0 0 5px rgba(0, 188, 212, 0.3);
+}
+
+/* --- Confidential Project Tag --- */
+.confidential-tag {
+    display: inline-block;
+    background-color: #333; /* Darker background */
+    color: #f0f0f0;
+    padding: 8px 15px;
+    border-radius: 5px;
+    font-size: 0.9em;
+    margin-top: auto; /* Push to the bottom */
+    align-self: flex-start; /* Align with other content */
+    border: 1px solid #555;
+}
+
+
+/* --- View Repository Button (using the existing .btn class) --- */
+.view-project { /* Using .btn for general button styling, .view-project for specifics */
+    margin-top: 25px; /* Space above the button */
+    padding: 12px 25px;
+    font-size: 1.1em;
+    font-weight: 600;
+    text-align: center;
+    text-decoration: none;
+    background-color: var(--primary-color); /* Teal background */
+    color: var(--bg-dark); /* Dark text for contrast */
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0, 188, 212, 0.4);
+    display: inline-flex; /* Use flex to align icon and text */
+    align-items: center;
+    justify-content: center;
+    gap: 8px; /* Space between text and icon */
+    margin-top: auto; /* Crucial: Pushes button to the bottom of the flex container */
+}
+
+.view-project:hover {
+    background-color: #00e5ff; /* Lighter teal on hover */
+    transform: translateY(-3px);
+    box-shadow: 0 0 20px rgba(0, 188, 212, 0.8);
+}
+
+
+/* --- Responsive Adjustments for Projects --- */
+@media screen and (max-width: 992px) {
+    .project-grid {
+        grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); /* Adjust for slightly smaller screens */
+        gap: 30px;
+    }
+    .project-image-wrapper {
+        height: 220px;
+    }
+}
+
+@media screen and (max-width: 768px) {
+    .project-grid {
+        grid-template-columns: 1fr; /* Single column on tablets/mobile */
+        gap: 30px;
+    }
+    .project-image-wrapper {
+        height: 200px; /* Further reduce image height */
+    }
+    .project-details {
+        padding: 20px;
+    }
+    .project-details h3 {
+        font-size: 1.5em;
+    }
+    .view-project {
+        font-size: 1em;
+        padding: 10px 20px;
+    }
+}
+
+@media screen and (max-width: 480px) {
+    .project-image-wrapper {
+        height: 180px; /* Smallest image height */
+    }
+    .project-details h3 {
+        font-size: 1.3em;
+    }
+    .technologies {
+        gap: 6px;
+    }
+    .tech-badge {
+        font-size: 0.8em;
+        padding: 5px 10px;
+    }
+}

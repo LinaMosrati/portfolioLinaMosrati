@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="styles.css">
+  <title>Projects</title>
+</head>
+<body>
+   <nav class="navbar">
+    <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+      <div class="bar"></div>
+      <div class="bar"></div>
+      <div class="bar"></div>
+    </div>
+
+    <div class="nav-links" id="nav-links">
+      <a href="index.html" class="nav-link">Home</a>
+      <a href="about.html" class="nav-link">Education</a>
+      <a href="projects.html" class="nav-link">Projects</a>
+      <a href="experience.html" class="nav-link">Experience</a>
+      <a href="skills.html" class="nav-link">Skills</a>
+      <a href="contact.html" class="nav-link">Contact</a>
+    </div>
+  </nav>
+  <section class="projects">
+   
+    
+    <div class="project-grid">
+      
+      <div class="project">
+        
+        <div class="project-details">
+          <h3>AI-Powered SaaS for Ticket Management </h3>
+            <div class="technologies">
+            <div class="tech-badge">ReactJs</div>
+            <div class="tech-badge">Node.js</div>
+            <div class="tech-badge">Express.js</div>
+            <div class="tech-badge">MySQL</div>
+            <div class="tech-badge">DevOps</div>
+            <div class="tech-badge">Machine Learning</div>
+          </div>
+          <p>Developing a solution to optimize ticket assignment, enhance quality, automate notifications, and track performance.  better routing and DevOps integration.</p>
+          <b>🔒 Status: Confidential Project</b>
+          
+          <div class="image-gallery">
+            <div class="thumbnail">
+              <img src="assets/src/home.png" alt="AI SaaS Dashboard Preview" class="gallery-thumbnail" onclick="openZoom('assets/src/home.png')">
+            </div>
+          </div>
+          
+        
+          
+        </div>
+      </div>
+      
+      <div class="project">
+        <div class="project-details">
+          <h3>Training Management System</h3>
+            <div class="technologies">
+            <div class="tech-badge">Angular</div>
+            <div class="tech-badge">Node.js</div>
+            <div class="tech-badge">Express.js</div>
+            <div class="tech-badge">MySQL</div>
+          </div>
+          <p>A platform designed for efficient scheduling, resource management, and tracking of training sessions within a financial institution (Bank).</p>
+          
+          <div class="image-gallery">
+            <div class="thumbnail">
+              <img src="assets/src/train.jpeg" alt="Training System UI" class="gallery-thumbnail" onclick="openZoom('assets/src/train.jpeg')">
+            </div>
+          </div>
+          
+        
+
+          <a href="https://github.com/LinaMesrati/PlateformeFormations_AmenBank" target="_blank" class="view-project">View Repository</a>
+        </div>
+      </div>
+
+      <div class="project">
+        <div class="project-details">
+          <h3>Online Book Sale Library (SymBook)</h3>
+           <div class="technologies">
+            <div class="tech-badge">Symfony</div>
+            <div class="tech-badge">PHP</div>
+            <div class="tech-badge">MySQL</div>
+            <div class="tech-badge">HTML/CSS</div>
+          </div>
+          <p>A platform designed to connect book enthusiasts by enabling the seamless buying and selling of used and new books.</p>
+
+          <div class="image-gallery">
+            <div class="thumbnail">
+              <img src="assets/src/book.jpeg" alt="SymBook Homepage" class="gallery-thumbnail" onclick="openZoom('assets/src/book.jpeg')">
+            </div>
+          </div>
+          
+         
+          <a href="https://github.com/LinaMesrati/Symbook" target="_blank" class="view-project">View Repository</a>
+        </div>
+      </div>
+
+      <div class="project">
+        <div class="project-details">
+          <h3>Course Management in Education (Study Stack)</h3>
+          <div class="technologies">
+            <div class="tech-badge">Angular</div>
+            <div class="tech-badge">Node.js</div>
+            <div class="tech-badge">Express.js</div>
+            <div class="tech-badge">MySQL</div>
+          </div>
+          <p>A unified platform for educational communication, course management, material sharing, and student-teacher interaction.</p>
+          
+          <div class="image-gallery">
+            <div class="thumbnail">
+              <img src="assets/src/s1.png" alt="Study Stack Interface" class="gallery-thumbnail" onclick="openZoom('assets/src/s1.png')">
+            </div>
+          </div>
+          
+          
+          <a href="https://github.com/LinaMesrati/StudyStack" target="_blank" class="view-project">View Repository</a>
+        </div>
+      </div>
+      
+    </div>
+  </section>
+
+  <div class="modal" id="modal" onclick="closeZoom()">
+    <div class="modal-content">
+      <span class="close" onclick="closeZoom()">×</span>
+      <img id="modal-image" class="modal-image" src="" alt="Zoomed Image">
+    </div>
+  </div>
+
+  <script>
+    function toggleMenu() {
+        const navLinks = document.getElementById("nav-links");
+        navLinks.classList.toggle("active");
+    }
+
+
+    // Include your existing JavaScript functions here:
+    function openZoom(imageSrc) {
+      const modal = document.getElementById("modal");
+      const modalImage = document.getElementById("modal-image");
+      modalImage.src = imageSrc;
+      modal.style.display = "block";
+    }
+
+    function closeZoom() {
+      const modal = document.getElementById("modal");
+      modal.style.display = "none";
+    }
+  </script>
+</body>
+</html>
