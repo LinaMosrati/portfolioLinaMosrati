@@ -445,12 +445,29 @@
       transform: translateY(0);
     }
 
-    /* Projects Section */
+   /* Projects Section - Horizontal Scroll Carousel */
     .project-stack {
       display: flex;
-      flex-direction: column;
       gap: 2rem;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      padding-bottom: 1.5rem;
+      scrollbar-width: thin;
+      scrollbar-color: var(--accent) var(--surface);
       perspective: 1000px;
+    }
+
+    /* Custom Scrollbar for modern feel */
+    .project-stack::-webkit-scrollbar {
+      height: 6px;
+    }
+    .project-stack::-webkit-scrollbar-track {
+      background: var(--surface);
+      border-radius: 10px;
+    }
+    .project-stack::-webkit-scrollbar-thumb {
+      background: var(--accent);
+      border-radius: 10px;
     }
 
     .project-row {
@@ -458,16 +475,20 @@
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
       padding: 1.75rem;
-      display: grid;
-      grid-template-columns: 320px 1fr;
-      gap: 2.25rem;
-      align-items: center;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
       backdrop-filter: blur(15px);
       transition: border-color 0.4s var(--ease), box-shadow 0.4s var(--ease), transform 0.2s ease-out;
       transform-style: preserve-3d;
       position: relative;
+      
+      /* Carousel Card Dimensions */
+      min-width: 360px;
+      max-width: 400px;
+      flex: 0 0 auto;
+      scroll-snap-align: start;
     }
-
     .project-row:hover {
       border-color: var(--border-hover);
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6), 0 0 30px var(--accent-glow);
@@ -770,6 +791,36 @@
       grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
       gap: 1.35rem;
     }
+/* Certifications Horizontal Scroll Carousel */
+    .certs-stack {
+      display: flex;
+      gap: 2rem;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      padding-bottom: 1.5rem;
+      scrollbar-width: thin;
+      scrollbar-color: var(--accent) var(--surface);
+      perspective: 1000px;
+    }
+
+    .certs-stack::-webkit-scrollbar {
+      height: 6px;
+    }
+    .certs-stack::-webkit-scrollbar-track {
+      background: var(--surface);
+      border-radius: 10px;
+    }
+    .certs-stack::-webkit-scrollbar-thumb {
+      background: var(--accent);
+      border-radius: 10px;
+    }
+
+    .certs-stack .cert-card {
+      min-width: 280px;
+      max-width: 320px;
+      flex: 0 0 auto;
+      scroll-snap-align: start;
+    }
 
     .cert-card {
       background: rgba(18, 20, 26, 0.75);
@@ -786,7 +837,7 @@
 
     .cert-card:hover {
       border-color: var(--border-hover);
-      transform: translateY(-5px);
+      transform: translateY(-50px);
       box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5), 0 0 25px var(--accent-glow);
     }
 
@@ -855,6 +906,24 @@
       font-size: 0.78rem;
       color: var(--text-faint);
       margin-top: auto;
+    }
+    .cert-category-group {
+      margin-bottom: 2.5rem;
+    }
+
+    .category-title {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .category-title i {
+      color: var(--accent);
+      font-size: 0.95rem;
     }
 
     /* Skills Grid */
@@ -1341,6 +1410,12 @@
       <div class="section-head reveal">
         <span class="section-tag"><i class="fas fa-sparkles"></i> Featured Work</span>
         <h2 class="section-heading">Recent Projects</h2>
+        <!-- Subtle right scroll hint badge -->
+      <div class="reveal" style="display: flex; justify-content: flex-end; margin-bottom: -10px; padding-right: 10px;">
+        <span style="display: inline-flex; align-items: center; gap: 6px; font-size: 0.8rem; color: var(--text-muted); opacity: 0.75; font-weight: 400; animation: pulseHint 2s infinite ease-in-out;">
+          Scroll for more <i class="fas fa-arrow-right" style="color: var(--accent); font-size: 1.25rem;"></i>
+        </span>
+      </div>
       </div>
 
       <div class="project-stack">
@@ -1382,6 +1457,7 @@
 
           <div class="project-info">
             <h3>CoCraftSpace — AI Collaborative Platform</h3>
+             <span style="font-size: 0.8rem; color: var(--accent);"><i class="fas fa-lock"></i> Confidential Project</span>
             <p>A collaborative ecosystem bridging designers and makers featuring role-based dashboards, automated profile completion, and an intelligent recommendation engine powered by vector search and local LLMs.</p>
             <div class="tags">
               <span class="tag">Next.js</span>
@@ -1390,10 +1466,47 @@
               <span class="tag">Keycloak</span>
               <span class="tag">Docker</span>
             </div>
-            <span style="font-size: 0.8rem; color: var(--accent);"><i class="fas fa-lock"></i> Confidential Project</span>
+           
           </div>
         </article>
+     <!-- ElectroSitty -->
+        <article class="project-row reveal tilt-card">
+          <div class="project-album" data-album="electrositty">
+            <div class="album-viewport" onclick="openAlbumZoom('electrositty')">
+              <div class="album-slides">
+                <img src="assets/electro/im1.png" alt="ElectroSitty Landing Page & Hero" class="active">
+                <img src="assets/electro/im2.png" alt="ElectroSitty Equipment Packs">
+                <img src="assets/electro/im3.png" alt="ElectroSitty Rental Catalog">
+              </div>
+              <div class="album-badge"><i class="far fa-images"></i> <span class="badge-count">1/3</span></div>
+            </div>
+            <div class="album-controls">
+              <button class="album-arrow prev" onclick="shiftAlbum('electrositty', -1, event)" aria-label="Previous image"><i class="fas fa-chevron-left"></i></button>
+              <div class="album-dots">
+                <span class="dot active" onclick="jumpAlbum('electrositty', 0, event)"></span>
+                <span class="dot" onclick="jumpAlbum('electrositty', 1, event)"></span>
+                <span class="dot" onclick="jumpAlbum('electrositty', 2, event)"></span>
+              </div>
+              <button class="album-arrow next" onclick="shiftAlbum('electrositty', 1, event)" aria-label="Next image"><i class="fas fa-chevron-right"></i></button>
+            </div>
+          </div>
 
+          <div class="project-info">
+            <h3>ElectroSitty — Commercial Event Equipment Platform</h3>
+              <a href="https://electrositty-tn.vercel.app/" target="_blank" class="project-link-subtle">
+            <span style="font-size: 0.8rem; color: var(--accent);"><i class="fas fa-external-link-alt"> &nbsp;</i> View Live Site</span>
+            </a>
+            <p>A digital platform and visual identity for a trusted event equipment rental business operating since 1983. Engineered with a sleek dark-themed UI, striking yellow and blue accents, custom promotional video assets, and streamlined booking workflows .</p>
+            <div class="tags">
+              <span class="tag">UI/UX Design</span>
+              <span class="tag">Visual Branding</span>
+              <span class="tag">Frontend Development</span>
+              <span class="tag">Digital Marketing</span>
+            </div>
+           
+            
+          </div>
+        </article>
         <!-- AI SaaS Ticket Management -->
         <article class="project-row reveal tilt-card">
           <div class="project-album" data-album="saas">
@@ -1436,6 +1549,7 @@
 
           <div class="project-info">
             <h3>AI SaaS Ticket Management</h3>
+             <span style="font-size: 0.8rem; color: var(--accent);"><i class="fas fa-lock"></i> Confidential Project</span>
             <p>An intelligent platform optimizing support workflows, developer qualification routing, and ticket triaging with automated alerts.</p>
             <div class="tags">
               <span class="tag">React</span>
@@ -1444,7 +1558,7 @@
               <span class="tag">MySQL</span>
               <span class="tag">ML Dispatch</span>
             </div>
-            <span style="font-size: 0.8rem; color: var(--accent);"><i class="fas fa-lock"></i> Confidential Project</span>
+           
           </div>
         </article>
 
@@ -1480,6 +1594,7 @@
 
           <div class="project-info">
             <h3>OmniClub — Fitness Management System</h3>
+             <span style="font-size: 0.8rem; color: var(--accent);"><i class="fas fa-lock"></i> Confidential Project</span>
             <p>A desktop management application built for fitness centers to streamline member registrations, schedule and reserve training sessions, track subscriptions, and visualize gym attendance and revenue statistics.</p>
             <div class="tags">
               <span class="tag">Java</span>
@@ -1488,7 +1603,7 @@
               <span class="tag">JDBC</span>
               <span class="tag">OOP Architecture</span>
             </div>
-            <span style="font-size: 0.8rem; color: var(--accent);"><i class="fas fa-lock"></i> Confidential Project</span>
+           
           </div>
         </article>
 
@@ -1498,10 +1613,8 @@
             <div class="album-viewport" onclick="openAlbumZoom('amen')">
               <div class="album-slides">
                 <img src="assets/src/train.jpeg" alt="Training Management UI" class="active">
-                <img src="assets/amen/1728228872740.jpg" alt="Training Calendar Overview">
-                <img src="assets/amen/1728228872806.jpg" alt="Training Calendar Overview">
-                <img src="assets/amen/1728228872866.jpg" alt="Training Calendar Overview">
-                <img src="assets/amen/1728228872927.jpg" alt="Training Calendar Overview">
+
+
               </div>
               <div class="album-badge"><i class="far fa-images"></i> <span class="badge-count">1/5</span></div>
             </div>
@@ -1537,15 +1650,8 @@
             <div class="album-viewport" onclick="openAlbumZoom('book')">
               <div class="album-slides">
                 <img src="assets/src/book.jpeg" alt="SymBook Homepage" class="active">
-                <img src="assets/book/1728299985659.jpg" alt="Bookstore Modules">
-                <img src="assets/book/1728299985822.jpg" alt="Bookstore Modules">
-                <img src="assets/book/1728299985943.jpg" alt="Bookstore Modules">
-                <img src="assets/book/1728299986140.jpg" alt="Bookstore Modules">
-                <img src="assets/book/1728299986200.jpg" alt="Bookstore Modules">
-                <img src="assets/book/1728299986265.jpg" alt="Bookstore Modules">
-                <img src="assets/book/1728299986289.jpg" alt="Bookstore Modules">
-                <img src="assets/book/1728299986404.jpg" alt="Bookstore Modules">
-                <img src="assets/book/1728299986525.jpg" alt="Bookstore Modules">
+             
+               
               </div>
               <div class="album-badge"><i class="far fa-images"></i> <span class="badge-count">1/10</span></div>
             </div>
@@ -1670,256 +1776,304 @@
       </div>
 
       <!-- Experience Pills -->
+     <!-- Experience Pills -->
       <div class="milestones-row reveal">
         <div class="milestone-pill" onclick="openModal('parking')">
           <img src="assets/src/iset.jpeg" alt="Smart Parking">
           <h4>Smart Parking</h4>
           <p>Mar – May 2023</p>
+          <span style="font-size: 0.7rem; color: var(--accent); opacity: 0.8; display: block; margin-top: 4px;">Click for more details</span>
         </div>
         <div class="milestone-pill" onclick="openModal('ieee')">
           <img src="assets/src/ieee.jpeg" alt="IEEE Hackathon">
           <h4>IEEE Xtreme 17.0</h4>
           <p>Oct 2023</p>
+          <span style="font-size: 0.7rem; color: var(--accent); opacity: 0.8; display: block; margin-top: 4px;">Click for more details</span>
         </div>
         <div class="milestone-pill" onclick="openModal('amen')">
           <img src="assets/src/amen.png" alt="AMEN BANK">
           <h4>AMEN BANK</h4>
           <p>Jan – Feb 2024</p>
+          <span style="font-size: 0.7rem; color: var(--accent); opacity: 0.8; display: block; margin-top: 4px;">Click for more details</span>
         </div>
         <div class="milestone-pill" onclick="openModal('erasmus')">
           <img src="assets/src/estcb.png" alt="Erasmus Program">
           <h4>Erasmus+</h4>
           <p>Sep 24 – Jan 25</p>
+          <span style="font-size: 0.7rem; color: var(--accent); opacity: 0.8; display: block; margin-top: 4px;">Click for more details</span>
         </div>
         <div class="milestone-pill" onclick="openModal('zeteam')">
           <img src="assets/src/zeteam.png" alt="ZETEAM">
           <h4>ZETEAM</h4>
           <p>Jan – Jun 2025</p>
+          <span style="font-size: 0.7rem; color: var(--accent); opacity: 0.8; display: block; margin-top: 4px;">Click for more details</span>
         </div>
       </div>
     </section>
 
     <!-- Certifications Section -->
-    <section id="certifications" class="section-wrap">
-      <div class="section-head reveal">
-        <span class="section-tag"><i class="fas fa-award"></i> Credentials</span>
-        <h2 class="section-heading">Certifications & Memberships</h2>
-      </div>
+<section id="certifications" class="section-wrap">
+     <div class="section-head reveal">
+       <span class="section-tag"><i class="fas fa-award"></i> Credentials</span>
+       <h2 class="section-heading">Certifications & Memberships</h2>
+     </div>
 
-      <div class="certs-grid reveal">
+     <!-- CATEGORY 1: Technical & Development -->
+     <div class="cert-category-group reveal">
+       <div class="reveal" style="display: flex; justify-content: flex-end; margin-bottom: -10px; padding-right: 10px;">
+        <span style="display: inline-flex; align-items: center; gap: 6px; font-size: 0.8rem; color: var(--text-muted); opacity: 0.75; font-weight: 400; animation: pulseHint 2s infinite ease-in-out;">
+          Scroll for more <i class="fas fa-arrow-right" style="color: var(--accent); font-size: 1.25rem;"></i>
+        </span>
+      </div>
+       <h3 class="category-title"><i class="fas fa-code"></i> Technical & Development</h3>
+       
+       <div class="certs-stack">
+          <!-- Cisco CCNA -->
+          <div class="cert-card" onclick="openCertZoom('assets/certifs/ccna.png')">
+            <div class="cert-thumb-wrap">
+              <img src="assets/certifs/ccna.png" alt="CCNA" decoding="async">
+              <div class="cert-overlay"><i class="fas fa-expand"></i></div>
+            </div>
+            <div class="cert-info">
+              <span class="cert-badge">Cisco Academy</span>
+              <h4 class="cert-title">CCNA Networks</h4>
+              <span class="cert-date">Apr 2026</span>
+            </div>
+          </div>
+
+          <!-- Cisco Python Essentials -->
+          <div class="cert-card" onclick="openCertZoom('assets/certifs/pyth.png')">
+            <div class="cert-thumb-wrap">
+              <img src="assets/certifs/pyth.png" alt="Python Essentials 1" decoding="async">
+              <div class="cert-overlay"><i class="fas fa-expand"></i></div>
+            </div>
+            <div class="cert-info">
+              <span class="cert-badge">Cisco & Python Inst.</span>
+              <h4 class="cert-title">Python Essentials 1</h4>
+              <span class="cert-date">Nov 2023</span>
+            </div>
+          </div>
+
+          <!-- LinkedIn Learning -->
+          <div class="cert-card" onclick="openCertZoom('assets/certifs/linke.png')">
+            <div class="cert-thumb-wrap">
+              <img src="assets/certifs/linke.png" alt="Programming Foundations" decoding="async">
+              <div class="cert-overlay"><i class="fas fa-expand"></i></div>
+            </div>
+            <div class="cert-info">
+              <span class="cert-badge">LinkedIn Learning</span>
+              <h4 class="cert-title">Programming Basics</h4>
+              <span class="cert-date">Jan 2023</span>
+            </div>
+          </div>
+
+          <!-- Cursa HTML & CSS -->
+          <div class="cert-card" onclick="openCertZoom('assets/certifs/html.png')">
+            <div class="cert-thumb-wrap">
+              <img src="assets/certifs/html.png" alt="HTML et CSS" decoding="async">
+              <div class="cert-overlay"><i class="fas fa-expand"></i></div>
+            </div>
+            <div class="cert-info">
+              <span class="cert-badge">Cursa</span>
+              <h4 class="cert-title">HTML & CSS Complete</h4>
+              <span class="cert-date">Jan 2023</span>
+            </div>
+          </div>
+       </div>
+     </div>
+
+     <!-- CATEGORY 2: IEEE & Leadership -->
+     <div class="cert-category-group reveal">
+       <div class="reveal" style="display: flex; justify-content: flex-end; margin-bottom: -10px; padding-right: 10px;">
+        <span style="display: inline-flex; align-items: center; gap: 6px; font-size: 0.8rem; color: var(--text-muted); opacity: 0.75; font-weight: 400; animation: pulseHint 2s infinite ease-in-out;">
+          Scroll for more <i class="fas fa-arrow-right" style="color: var(--accent); font-size: 1.25rem;"></i>
+        </span>
+      </div>
+       <h3 class="category-title"><i class="fas fa-users"></i> IEEE & Leadership</h3>
+       <div class="certs-stack">
+
+          <!-- IEEEXtreme -->
+          <div class="cert-card" onclick="openCertZoom('assets/Club_IEEE/IeeeXtreme.png')">
+            <div class="cert-thumb-wrap">
+              <img src="assets/Club_IEEE/IeeeXtreme.png" alt="IEEEXtreme 17.0" decoding="async">
+              <div class="cert-overlay"><i class="fas fa-expand"></i></div>
+            </div>
+            <div class="cert-info">
+              <span class="cert-badge">IEEE</span>
+              <h4 class="cert-title">IEEEXtreme 17.0</h4>
+              <span class="cert-date">Oct 2023</span>
+            </div>
+          </div>
+          <!-- IEEE Communications Society -->
+          <div class="cert-card" onclick="openCertZoom('assets/certifs/ieeesociety.png')">
+            <div class="cert-thumb-wrap">
+              <img src="assets/certifs/ieeesociety.png" alt="IEEE ComSoc" decoding="async">
+              <div class="cert-overlay"><i class="fas fa-expand"></i></div>
+            </div>
+            <div class="cert-info">
+              <span class="cert-badge">IEEE ComSoc</span>
+              <h4 class="cert-title">ComSoc Member</h4>
+              <span class="cert-date">2024</span>
+            </div>
+          </div>
+
+          <!-- IEEE Computer Society -->
+          <div class="cert-card" onclick="openCertZoom('assets/certifs/ieeecomp.png')">
+            <div class="cert-thumb-wrap">
+              <img src="assets/certifs/ieeecomp.png" alt="IEEE Computer Society" decoding="async">
+              <div class="cert-overlay"><i class="fas fa-expand"></i></div>
+            </div>
+            <div class="cert-info">
+              <span class="cert-badge">IEEE Computer Soc.</span>
+              <h4 class="cert-title">Computer Soc. Member</h4>
+              <span class="cert-date">2024</span>
+            </div>
+          </div>
+
+          <!-- IEEE Membership -->
+          <div class="cert-card" onclick="openCertZoom('assets/certifs/ieemember.png')">
+            <div class="cert-thumb-wrap">
+              <img src="assets/certifs/ieemember.png" alt="IEEE" decoding="async">
+              <div class="cert-overlay"><i class="fas fa-expand"></i></div>
+            </div>
+            <div class="cert-info">
+              <span class="cert-badge">IEEE</span>
+              <h4 class="cert-title">Student Member</h4>
+              <span class="cert-date">2024</span>
+            </div>
+          </div>
+
+          <!-- IEEE Women in Engineering -->
+          <div class="cert-card" onclick="openCertZoom('assets/certifs/ieeewomen.png')">
+            <div class="cert-thumb-wrap">
+              <img src="assets/certifs/ieeewomen.png" alt="IEEE WIE" decoding="async">
+              <div class="cert-overlay"><i class="fas fa-expand"></i></div>
+            </div>
+            <div class="cert-info">
+              <span class="cert-badge">IEEE WIE</span>
+              <h4 class="cert-title">WIE Member</h4>
+              <span class="cert-date">2024</span>
+            </div>
+          </div>
+
         
-        <!-- Cisco CCNA -->
-        <div class="cert-card" onclick="openCertZoom('assets/certifs/ccna.png')">
-          <div class="cert-thumb-wrap">
-            <img src="assets/certifs/ccna.png" alt="CCNA: Introduction to Networks" decoding="async">
-            <div class="cert-overlay"><i class="fas fa-expand"></i></div>
-          </div>
-          <div class="cert-info">
-            <span class="cert-badge">Cisco Academy</span>
-            <h4 class="cert-title">CCNA: Présentation des Réseaux[cite: 1]</h4>
-            <span class="cert-date">Apr 2026[cite: 1]</span>
-          </div>
-        </div>
 
-        <!-- Cisco Python Essentials -->
-        <div class="cert-card" onclick="openCertZoom('assets/certifs/pyth.png')">
-          <div class="cert-thumb-wrap">
-            <img src="assets/certifs/pyth.png" alt="Python Essentials 1" decoding="async">
-            <div class="cert-overlay"><i class="fas fa-expand"></i></div>
-          </div>
-          <div class="cert-info">
-            <span class="cert-badge">Cisco & Python Institute</span>
-            <h4 class="cert-title">Python Essentials 1[cite: 3]</h4>
-            <span class="cert-date">Nov 2023[cite: 3]</span>
-          </div>
-        </div>
+         
+       </div>
+     </div>
 
-        <!-- LinkedIn Learning -->
-        <div class="cert-card" onclick="openCertZoom('assets/certifs/linke.png')">
-          <div class="cert-thumb-wrap">
-            <img src="assets/certifs/linke.png" alt="Programming Foundations: Fundamentals" decoding="async">
-            <div class="cert-overlay"><i class="fas fa-expand"></i></div>
-          </div>
-          <div class="cert-info">
-            <span class="cert-badge">LinkedIn Learning</span>
-            <h4 class="cert-title">Programming Foundations: Fundamentals[cite: 2]</h4>
-            <span class="cert-date">Jan 2023[cite: 2]</span>
-          </div>
-        </div>
-
-        <!-- Cursa HTML & CSS -->
-        <div class="cert-card" onclick="openCertZoom('assets/certifs/html.png')">
-          <div class="cert-thumb-wrap">
-            <img src="assets/certifs/html.png" alt="HTML et CSS Complet" decoding="async">
-            <div class="cert-overlay"><i class="fas fa-expand"></i></div>
-          </div>
-          <div class="cert-info">
-            <span class="cert-badge">Cursa</span>
-            <h4 class="cert-title">HTML et CSS Complet[cite: 4]</h4>
-            <span class="cert-date">Jan 2023[cite: 4]</span>
-          </div>
-        </div>
-
-        <!-- Eco-C Soft Skills -->
-        <div class="cert-card" onclick="openCertZoom('assets/Formations/WhatsApp Image 2026-08-19 at 3.10.48 PM.jpeg')">
-          <div class="cert-thumb-wrap">
-            <img src="assets/Formations/WhatsApp Image 2026-08-19 at 3.10.48 PM.jpeg" alt="Eco-C Techniques de Communication" decoding="async">
-            <div class="cert-overlay"><i class="fas fa-expand"></i></div>
-          </div>
-          <div class="cert-info">
-            <span class="cert-badge">Centre 4C & ISET Rades</span>
-            <h4 class="cert-title">Techniques de Communication (Eco-C)</h4>
-            <span class="cert-date">Mar 2025</span>
-          </div>
-        </div>
-
-        <!-- British Council EnglishScore -->
-        <div class="cert-card" onclick="openCertZoom('assets/certifs/britsh.png')">
-          <div class="cert-thumb-wrap">
-            <img src="assets/certifs/britsh.png" alt="British Council EnglishScore B2" decoding="async">
-            <div class="cert-overlay"><i class="fas fa-expand"></i></div>
-          </div>
-          <div class="cert-info">
-            <span class="cert-badge">British Council</span>
-            <h4 class="cert-title">Core Skills Test — CEFR B2[cite: 5]</h4>
-            <span class="cert-date">Feb 2023[cite: 5]</span>
-          </div>
-        </div>
-
-        <!-- Saylor Academy -->
-        <div class="cert-card" onclick="openCertZoom('assets/certifs/saylor.png')">
-          <div class="cert-thumb-wrap">
-            <img src="assets/certifs/saylor.png" alt="Saylor ESL003" decoding="async">
-            <div class="cert-overlay"><i class="fas fa-expand"></i></div>
-          </div>
-          <div class="cert-info">
-            <span class="cert-badge">Saylor Academy</span>
-            <h4 class="cert-title">ESL003: Upper-Intermediate English[cite: 6]</h4>
-            <span class="cert-date">Mar 2024[cite: 6]</span>
-          </div>
-        </div>
-
-        <!-- ISET Organizing Committee (2025-2026) -->
-        <div class="cert-card" onclick="openCertZoom('assets/Formations/WhatsApp Image 2026-08-19 at 3.10.55 PM.jpeg')">
-          <div class="cert-thumb-wrap">
-            <img src="assets/Formations/WhatsApp Image 2026-08-19 at 3.10.55 PM.jpeg" alt="Comité d'organisation ISET Rades" decoding="async">
-            <div class="cert-overlay"><i class="fas fa-expand"></i></div>
-          </div>
-          <div class="cert-info">
-            <span class="cert-badge">ISET Rades</span>
-            <h4 class="cert-title">Comité d'Organisation Remise des Diplômes</h4>
-            <span class="cert-date">Jun 2026</span>
-          </div>
-        </div>
-
-        <!-- ISET Organizing Committee (2024-2025) -->
-        <div class="cert-card" onclick="openCertZoom('assets/Formations/WhatsApp Image 2026-08-19 at 3.10.56 PM.jpeg')">
-          <div class="cert-thumb-wrap">
-            <img src="assets/Formations/WhatsApp Image 2026-08-19 at 3.10.56 PM.jpeg" alt="Comité d'organisation ISET Rades" decoding="async">
-            <div class="cert-overlay"><i class="fas fa-expand"></i></div>
-          </div>
-          <div class="cert-info">
-            <span class="cert-badge">ISET Rades</span>
-            <h4 class="cert-title">Comité d'Organisation Remise des Diplômes</h4>
-            <span class="cert-date">Oct 2025</span>
-          </div>
-        </div>
-
-        <!-- IEEE Communications Society -->
-        <div class="cert-card" onclick="openCertZoom('assets/certifs/ieeesociety.png')">
-          <div class="cert-thumb-wrap">
-            <img src="assets/certifs/ieeesociety.png" alt="IEEE Communications Society" decoding="async">
-            <div class="cert-overlay"><i class="fas fa-expand"></i></div>
-          </div>
-          <div class="cert-info">
-            <span class="cert-badge">IEEE ComSoc</span>
-            <h4 class="cert-title">IEEE Communications Society Member[cite: 7]</h4>
-            <span class="cert-date">2024[cite: 7]</span>
-          </div>
-        </div>
-
-        <!-- IEEE Computer Society -->
-        <div class="cert-card" onclick="openCertZoom('assets/certifs/ieeecomp.png')">
-          <div class="cert-thumb-wrap">
-            <img src="assets/certifs/ieeecomp.png" alt="IEEE Computer Society" decoding="async">
-            <div class="cert-overlay"><i class="fas fa-expand"></i></div>
-          </div>
-          <div class="cert-info">
-            <span class="cert-badge">IEEE Computer Society</span>
-            <h4 class="cert-title">IEEE Computer Society Member</h4>
-            <span class="cert-date">2024</span>
-          </div>
-        </div>
-
-        <!-- IEEE Membership -->
-        <div class="cert-card" onclick="openCertZoom('assets/certifs/ieemember.png')">
-          <div class="cert-thumb-wrap">
-            <img src="assets/certifs/ieemember.png" alt="IEEE Student Membership" decoding="async">
-            <div class="cert-overlay"><i class="fas fa-expand"></i></div>
-          </div>
-          <div class="cert-info">
-            <span class="cert-badge">IEEE</span>
-            <h4 class="cert-title">IEEE Student Membership</h4>
-            <span class="cert-date">2024</span>
-          </div>
-        </div>
-
-        <!-- IEEE Women in Engineering -->
-        <div class="cert-card" onclick="openCertZoom('assets/certifs/ieeewomen.png')">
-          <div class="cert-thumb-wrap">
-            <img src="assets/certifs/ieeewomen.png" alt="IEEE Women in Engineering" decoding="async">
-            <div class="cert-overlay"><i class="fas fa-expand"></i></div>
-          </div>
-          <div class="cert-info">
-            <span class="cert-badge">IEEE WIE</span>
-            <h4 class="cert-title">IEEE Women in Engineering Member</h4>
-            <span class="cert-date">2024</span>
-          </div>
-        </div>
-
-        <!-- IEEEXtreme -->
-        <div class="cert-card" onclick="openCertZoom('assets/Club_IEEE/IeeeXtreme.png')">
-          <div class="cert-thumb-wrap">
-            <img src="assets/Club_IEEE/IeeeXtreme.png" alt="IEEEXtreme 17.0" decoding="async">
-            <div class="cert-overlay"><i class="fas fa-expand"></i></div>
-          </div>
-          <div class="cert-info">
-            <span class="cert-badge">IEEE</span>
-            <h4 class="cert-title">IEEEXtreme 17.0 Programming Competition</h4>
-            <span class="cert-date">Oct 2023</span>
-          </div>
-        </div>
-
-        <!-- Crisis Management -->
-        <div class="cert-card" onclick="openCertZoom('assets/certifs/crisis.png')">
-          <div class="cert-thumb-wrap">
-            <img src="assets/certifs/crisis.png" alt="Crisis Management" decoding="async">
-            <div class="cert-overlay"><i class="fas fa-expand"></i></div>
-          </div>
-          <div class="cert-info">
-            <span class="cert-badge">Training</span>
-            <h4 class="cert-title">Crisis Management & Resolution</h4>
-            <span class="cert-date">Verified</span>
-          </div>
-        </div>
-
-        <!-- First Aid for Adults -->
-        <div class="cert-card" onclick="openCertZoom('assets/certifs/firstaid.png')">
-          <div class="cert-thumb-wrap">
-            <img src="assets/certifs/firstaid.png" alt="First Aid for Adults" decoding="async">
-            <div class="cert-overlay"><i class="fas fa-expand"></i></div>
-          </div>
-          <div class="cert-info">
-            <span class="cert-badge">Health & Safety</span>
-            <h4 class="cert-title">First Aid for Adults</h4>
-            <span class="cert-date">Certified</span>
-          </div>
-        </div>
-
+     <!-- CATEGORY 3: Languages -->
+     <div class="cert-category-group reveal">
+       <div class="reveal" style="display: flex; justify-content: flex-end; margin-bottom: -10px; padding-right: 10px;">
+        <span style="display: inline-flex; align-items: center; gap: 6px; font-size: 0.8rem; color: var(--text-muted); opacity: 0.75; font-weight: 400; animation: pulseHint 2s infinite ease-in-out;">
+          Scroll for more <i class="fas fa-arrow-right" style="color: var(--accent); font-size: 1.25rem;"></i>
+        </span>
       </div>
-    </section>
+       <h3 class="category-title"><i class="fas fa-language"></i> Languages</h3>
+       <div class="certs-stack">
+          <!-- British Council EnglishScore -->
+          <div class="cert-card" onclick="openCertZoom('assets/certifs/britsh.png')">
+            <div class="cert-thumb-wrap">
+              <img src="assets/certifs/britsh.png" alt="EnglishScore B2" decoding="async">
+              <div class="cert-overlay"><i class="fas fa-expand"></i></div>
+            </div>
+            <div class="cert-info">
+              <span class="cert-badge">British Council</span>
+              <h4 class="cert-title">English CEFR B2</h4>
+              <span class="cert-date">Feb 2023</span>
+            </div>
+          </div>
 
-    <!-- Skills -->
+          <!-- Saylor Academy -->
+          <div class="cert-card" onclick="openCertZoom('assets/certifs/saylor.png')">
+            <div class="cert-thumb-wrap">
+              <img src="assets/certifs/saylor.png" alt="Saylor ESL003" decoding="async">
+              <div class="cert-overlay"><i class="fas fa-expand"></i></div>
+            </div>
+            <div class="cert-info">
+              <span class="cert-badge">Saylor Academy</span>
+              <h4 class="cert-title">Upper-Int. English</h4>
+              <span class="cert-date">Mar 2024</span>
+            </div>
+          </div>
+       </div>
+     </div>
+
+     <!-- CATEGORY 4: Soft Skills & Safety -->
+     <div class="cert-category-group reveal">
+       <div class="reveal" style="display: flex; justify-content: flex-end; margin-bottom: -10px; padding-right: 10px;">
+        <span style="display: inline-flex; align-items: center; gap: 6px; font-size: 0.8rem; color: var(--text-muted); opacity: 0.75; font-weight: 400; animation: pulseHint 2s infinite ease-in-out;">
+          Scroll for more <i class="fas fa-arrow-right" style="color: var(--accent); font-size: 1.25rem;"></i>
+        </span>
+      </div>
+       <h3 class="category-title"><i class="fas fa-heart"></i> Soft Skills & Safety</h3>
+       <div class="certs-stack">
+          <!-- Eco-C Soft Skills -->
+          <div class="cert-card" onclick="openCertZoom('assets/Formations/WhatsApp Image 2026-08-19 at 3.10.48 PM.jpeg')">
+            <div class="cert-thumb-wrap">
+              <img src="assets/Formations/WhatsApp Image 2026-08-19 at 3.10.48 PM.jpeg" alt="Eco-C" decoding="async">
+              <div class="cert-overlay"><i class="fas fa-expand"></i></div>
+            </div>
+            <div class="cert-info">
+              <span class="cert-badge">4C & ISET Rades</span>
+              <h4 class="cert-title">Communication (Eco-C)</h4>
+              <span class="cert-date">Mar 2025</span>
+            </div>
+          </div>
+           <!-- ISET Organizing Committee (2025-2026) -->
+          <div class="cert-card" onclick="openCertZoom('assets/Formations/WhatsApp Image 2026-08-19 at 3.10.55 PM.jpeg')">
+            <div class="cert-thumb-wrap">
+              <img src="assets/Formations/WhatsApp Image 2026-08-19 at 3.10.55 PM.jpeg" alt="ISET Rades" decoding="async">
+              <div class="cert-overlay"><i class="fas fa-expand"></i></div>
+            </div>
+            <div class="cert-info">
+              <span class="cert-badge">ISET Rades</span>
+              <h4 class="cert-title">Graduation Committee 25-26</h4>
+              <span class="cert-date">Jun 2026</span>
+            </div>
+          </div>
+
+          <!-- ISET Organizing Committee (2024-2025) -->
+          <div class="cert-card" onclick="openCertZoom('assets/Formations/WhatsApp Image 2026-08-19 at 3.10.56 PM.jpeg')">
+            <div class="cert-thumb-wrap">
+              <img src="assets/Formations/WhatsApp Image 2026-08-19 at 3.10.56 PM.jpeg" alt="ISET Rades" decoding="async">
+              <div class="cert-overlay"><i class="fas fa-expand"></i></div>
+            </div>
+            <div class="cert-info">
+              <span class="cert-badge">ISET Rades</span>
+              <h4 class="cert-title">Graduation Committee 24-25</h4>
+              <span class="cert-date">Oct 2025</span>
+            </div>
+          </div>
+          <!-- Crisis Management -->
+          <div class="cert-card" onclick="openCertZoom('assets/certifs/crisis.png')">
+            <div class="cert-thumb-wrap">
+              <img src="assets/certifs/crisis.png" alt="Crisis Management" decoding="async">
+              <div class="cert-overlay"><i class="fas fa-expand"></i></div>
+            </div>
+            <div class="cert-info">
+              <span class="cert-badge">Training</span>
+              <h4 class="cert-title">Crisis Management</h4>
+              <span class="cert-date">Verified</span>
+            </div>
+          </div>
+
+          <!-- First Aid for Adults -->
+          <div class="cert-card" onclick="openCertZoom('assets/certifs/firstaid.png')">
+            <div class="cert-thumb-wrap">
+              <img src="assets/certifs/firstaid.png" alt="First Aid" decoding="async">
+              <div class="cert-overlay"><i class="fas fa-expand"></i></div>
+            </div>
+            <div class="cert-info">
+              <span class="cert-badge">Health & Safety</span>
+              <h4 class="cert-title">First Aid for Adults</h4>
+              <span class="cert-date">Certified</span>
+            </div>
+          </div>
+       </div>
+     </div>
+   </section>
+   <!-- Skills -->
     <section id="skills" class="section-wrap">
       <div class="section-head reveal">
         <span class="section-tag">Capabilities</span>
@@ -1987,7 +2141,6 @@
         </div>
       </div>
     </section>
-
     <!-- Contact -->
     <section id="contact" class="section-wrap reveal">
       <div class="contact-pane">

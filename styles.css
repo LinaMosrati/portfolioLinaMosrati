@@ -2952,3 +2952,118 @@ body {
         padding: 5px 10px;
     }
 }
+/* --- Projects Section --- */
+.projects {
+    padding: 60px 20px;
+    background-color: var(--bg-dark);
+    text-align: center;
+}
+
+.projects h2 {
+    font-size: 2.5em;
+    text-align: center;
+    margin-bottom: 40px;
+    color: var(--primary-color);
+    font-weight: 700;
+    text-shadow: 0 0 5px rgba(0, 188, 212, 0.5);
+}
+
+/* --- Project Grid (Side-by-Side Layout) --- */
+.project-grid {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    /* Creates a 2-column layout on desktop, automatically collapsing on smaller screens */
+    grid-template-columns: repeat(2, 1fr); 
+    gap: 30px;
+    align-items: stretch; /* Keeps cards in the same row equal in height */
+}
+
+/* --- Individual Project Card --- */
+.project {
+    background-color: var(--card-bg);
+    border-radius: var(--border-radius);
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.5), 0 0 15px rgba(0, 188, 212, 0.2);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.project:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0 25px rgba(0, 188, 212, 0.6);
+}
+
+/* --- Project Details Layout --- */
+.project-details {
+    padding: 20px;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1; /* Pushes buttons and badges to align nicely */
+}
+
+.project-details h3 {
+    font-size: 1.4em;
+    color: var(--primary-color);
+    margin-bottom: 10px;
+}
+
+.project-details p {
+    color: var(--text-light);
+    font-size: 0.95em;
+    line-height: 1.5;
+    margin-bottom: 15px;
+    flex-grow: 1;
+}
+
+/* --- Technologies Badges --- */
+.technologies {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 15px;
+}
+
+.tech-badge {
+    background-color: rgba(0, 188, 212, 0.15);
+    color: var(--primary-color);
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 0.8em;
+    font-weight: 600;
+    border: 1px solid var(--primary-color);
+}
+
+/* --- Responsive Adjustments (Mobile & Tablet) --- */
+@media screen and (max-width: 900px) {
+    .project-grid {
+        grid-template-columns: 1fr; /* Switch to single column stack on smaller screens */
+        max-width: 600px;
+    }
+}
+/* --- FORCE SIDE-BY-SIDE GRID LAYOUT --- */
+.project-grid {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important; /* Forces exactly 2 columns side-by-side */
+    gap: 30px !important;
+    max-width: 1200px !important;
+    margin: 0 auto !important;
+}
+
+/* Ensure individual cards don't force themselves full-width */
+.project-grid .project {
+    width: 100% !important;
+    max-width: none !important;
+    display: flex !important;
+    flex-direction: column !important;
+}
+
+/* Responsive check: Stack to 1 column only on mobile devices */
+@media screen and (max-width: 768px) {
+    .project-grid {
+        grid-template-columns: 1fr !important;
+    }
+}
