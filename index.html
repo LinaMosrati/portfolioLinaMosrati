@@ -1411,11 +1411,56 @@
         <span class="section-tag"><i class="fas fa-sparkles"></i> Featured Work</span>
         <h2 class="section-heading">Recent Projects</h2>
         <!-- Subtle right scroll hint badge -->
-      <div class="reveal" style="display: flex; justify-content: flex-end; margin-bottom: -10px; padding-right: 10px;">
-        <span style="display: inline-flex; align-items: center; gap: 6px; font-size: 0.8rem; color: var(--text-muted); opacity: 0.75; font-weight: 400; animation: pulseHint 2s infinite ease-in-out;">
-          Scroll for more <i class="fas fa-arrow-right" style="color: var(--accent); font-size: 1.25rem;"></i>
-        </span>
-      </div>
+   <div class="reveal" style="display: flex; justify-content: flex-end; margin-bottom: -10px; padding-right: 10px;">
+  <span class="scroll-hint-dynamic">
+    Scroll for more <i class="fas fa-arrow-right"></i>
+  </span>
+</div>
+
+<style>
+@keyframes slideRight {
+  0%, 100% {
+    transform: translateX(0);
+    opacity: 0.6;
+  }
+  50% {
+    transform: translateX(6px);
+    opacity: 1;
+  }
+}
+
+@keyframes pulseGlow {
+  0%, 100% {
+    opacity: 0.8;
+  }
+  50% {
+    opacity: 1;
+    text-shadow: 0 0 8px rgba(var(--accent-rgb), 0.4);
+  }
+}
+
+.scroll-hint-dynamic {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1rem;
+  color: var(--text-muted);
+  font-weight: 500;
+  cursor: pointer;
+  animation: pulseGlow 2.5s infinite ease-in-out;
+  transition: color 0.3s ease;
+}
+
+.scroll-hint-dynamic i {
+  color: var(--accent);
+  font-size: 1.15rem;
+  animation: slideRight 1.5s infinite ease-in-out;
+}
+
+.scroll-hint-dynamic:hover {
+  color: var(--accent);
+}
+</style>
       </div>
 
       <div class="project-stack">
