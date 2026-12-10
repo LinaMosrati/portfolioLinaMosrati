@@ -65,6 +65,12 @@
   transition: opacity 0.8s var(--ease), transform 0.9s var(--ease);
 }
 .reveal.active { transform: none; }
+/* 3D-tilted elements can look wider than the screen: never let them widen the page */
+html { overflow-x: clip; }
+@media (max-width: 768px) {
+  .reveal { transform: translate3d(0, 30px, 0); }
+  .reveal.active { transform: none; }
+}
 
 /* ---- Tilt + glare ---- */
 .fx-tilt {
@@ -190,4 +196,75 @@
 @media (prefers-reduced-motion: reduce) {
   .reveal { transform: none !important; transition: opacity 0.4s ease !important; }
   .hero-image-wrap::before, .globe-core, .globe-core::before, .globe-core::after { animation: none !important; }
+}
+
+/* ---- Projects carousel controls ---- */
+.carousel-shell { position: relative; }
+/* soft fade on the edges tells the eye "there is more" */
+.carousel-shell::before, .carousel-shell::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 1.5rem;
+  width: 48px;
+  pointer-events: none;
+  z-index: 3;
+  transition: opacity 0.3s ease;
+}
+.carousel-shell::before { left: 0; background: linear-gradient(90deg, var(--bg), transparent); }
+.carousel-shell::after { right: 0; background: linear-gradient(-90deg, var(--bg), transparent); }
+.carousel-shell.at-start::before, .carousel-shell.at-end::after { opacity: 0; }
+
+.carousel-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.25rem;
+  margin-top: 0.75rem;
+}
+.carousel-info { display: flex; flex-direction: column; align-items: center; gap: 0.5rem; min-width: 150px; }
+.carousel-count { font-size: 0.85rem; color: var(--text-muted); letter-spacing: 0.08em; }
+.carousel-count b { color: var(--accent); font-weight: 700; }
+.carousel-dots { display: flex; gap: 6px; }
+.carousel-dot {
+  width: 7px; height: 7px; padding: 0;
+  border: none; border-radius: 10px;
+  background: rgba(255, 255, 255, 0.18);
+  cursor: pointer;
+  transition: width 0.35s var(--ease), background 0.35s var(--ease);
+}
+.carousel-dot.active { width: 22px; background: var(--accent); }
+.carousel-btn {
+  width: 46px; height: 46px;
+  display: grid; place-items: center;
+  border-radius: 50%;
+  border: 1px solid rgba(232, 168, 124, 0.35);
+  background: rgba(18, 20, 26, 0.85);
+  color: var(--accent);
+  font-size: 1rem;
+  cursor: pointer;
+  backdrop-filter: blur(10px);
+  transition: background 0.3s, color 0.3s, opacity 0.3s, transform 0.3s var(--ease);
+}
+.carousel-btn:hover:not(:disabled) { background: var(--accent); color: var(--bg); transform: scale(1.06); }
+.carousel-btn:disabled { opacity: 0.3; cursor: default; }
+.carousel-swipe { display: none; font-size: 0.78rem; color: var(--text-faint); }
+.carousel-swipe i { color: var(--accent); margin-right: 4px; display: inline-block; animation: fxSwipe 1.6s ease-in-out infinite; }
+.carousel-bar.used .carousel-swipe { opacity: 0; transition: opacity 0.4s; }
+@keyframes fxSwipe { 0%, 100% { transform: translateX(6px) rotate(-10deg); } 50% { transform: translateX(-6px) rotate(-10deg); } }
+
+@media (max-width: 768px) {
+  /* narrower cards so the next one peeks in from the right */
+  .project-stack { gap: 1rem; scroll-padding-inline: 0; }
+  .project-row {
+    min-width: 0 !important;
+    max-width: none !important;
+    flex: 0 0 84% !important;
+    scroll-snap-align: center !important;
+    padding: 1.25rem !important;
+  }
+  .project-stack::after { content: ''; flex: 0 0 1px; } /* lets the last card center */
+  .scroll-hint-dynamic { display: none !important; }    /* replaced by the bar below */
+  .carousel-swipe { display: inline-block; }
+  .carousel-btn { width: 42px; height: 42px; }
 }

@@ -37,7 +37,8 @@ function initScene() {
   }
   document.body.prepend(canvas);
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, isSmall ? 1.5 : 1.75));
-  renderer.setSize(window.innerWidth, window.innerHeight);
+  // keep CSS size at 100vw/100vh (updateStyle=false) so the canvas can never widen the page
+  renderer.setSize(window.innerWidth, window.innerHeight, false);
   renderer.setClearColor(0x000000, 0);
 
   const scene = new THREE.Scene();
@@ -238,7 +239,7 @@ function initScene() {
   window.addEventListener('resize', () => {
     camera.aspect = window.innerWidth / window.innerHeight;
     camera.updateProjectionMatrix();
-    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setSize(window.innerWidth, window.innerHeight, false);
   });
 
   /* ---- Loop ---- */
@@ -483,6 +484,94 @@ function initHeroTitle() {
 }
 
 /* ------------------------------------------------------------------------ */
+/* 5. Projects carousel: arrows, counter, dots, swipe hint                  */
+/* ------------------------------------------------------------------------ */
+function initProjectCarousel() {
+  const stack = document.querySelector('.project-stack');
+  if (!stack) return;
+  const cards = [...stack.querySelectorAll('.project-row')];
+  if (cards.length < 2) return;
+
+  const shell = document.createElement('div');
+  shell.className = 'carousel-shell';
+  stack.parentNode.insertBefore(shell, stack);
+  shell.appendChild(stack);
+
+  const bar = document.createElement('div');
+  bar.className = 'carousel-bar';
+  bar.innerHTML = `
+    <button type="button" class="carousel-btn" data-dir="-1" aria-label="Previous project"><i class="fas fa-arrow-left"></i></button>
+    <div class="carousel-info">
+      <span class="carousel-count" aria-live="polite"><b>1</b> / ${cards.length}</span>
+      <div class="carousel-dots">${cards.map((_, i) => `<button type="button" class="carousel-dot" aria-label="Go to project ${i + 1}"></button>`).join('')}</div>
+      <span class="carousel-swipe"><i class="fas fa-hand-point-up"></i> Swipe to see more projects</span>
+    </div>
+    <button type="button" class="carousel-btn" data-dir="1" aria-label="Next project"><i class="fas fa-arrow-right"></i></button>`;
+  shell.after(bar);
+
+  const count = bar.querySelector('.carousel-count b');
+  const dots = [...bar.querySelectorAll('.carousel-dot')];
+  const [prevBtn, nextBtn] = bar.querySelectorAll('.carousel-btn');
+  let current = 0;
+
+  const goTo = (i) => {
+    i = Math.max(0, Math.min(cards.length - 1, i));
+    const card = cards[i];
+    const left = card.offsetLeft - stack.offsetLeft - (stack.clientWidth - card.offsetWidth) / 2 * (window.innerWidth <= 768 ? 1 : 0);
+    stack.scrollTo({ left, behavior: reduceMotion ? 'auto' : 'smooth' });
+  };
+
+  const update = () => {
+    const center = stack.scrollLeft + stack.clientWidth / 2;
+    let best = 0, bestDist = Infinity;
+    cards.forEach((c, i) => {
+      const mid = c.offsetLeft - stack.offsetLeft + c.offsetWidth / 2;
+      const d = Math.abs(mid - center);
+      if (d < bestDist) { bestDist = d; best = i; }
+    });
+    // at the extremes, snap the indicator to first / last
+    if (stack.scrollLeft < 8) best = 0;
+    if (stack.scrollLeft + stack.clientWidth >= stack.scrollWidth - 8) best = cards.length - 1;
+    current = best;
+    count.textContent = best + 1;
+    dots.forEach((d, i) => d.classList.toggle('active', i === best));
+    prevBtn.disabled = stack.scrollLeft < 8;
+    nextBtn.disabled = stack.scrollLeft + stack.clientWidth >= stack.scrollWidth - 8;
+    shell.classList.toggle('at-start', prevBtn.disabled);
+    shell.classList.toggle('at-end', nextBtn.disabled);
+  };
+
+  prevBtn.addEventListener('click', () => goTo(current - 1));
+  nextBtn.addEventListener('click', () => goTo(current + 1));
+  dots.forEach((d, i) => d.addEventListener('click', () => goTo(i)));
+  let ticking = false, nudging = false;
+  stack.addEventListener('scroll', () => {
+    if (!ticking) { ticking = true; requestAnimationFrame(() => { update(); ticking = false; }); }
+    if (!nudging) bar.classList.add('used');
+    cards.forEach((c) => c.classList.add('active')); // reveal cards that slide in sideways
+  }, { passive: true });
+  window.addEventListener('resize', update);
+  update();
+
+  // one-time "peek" nudge on touch screens the first time the carousel shows up
+  if (!reduceMotion && window.matchMedia('(max-width: 768px)').matches) {
+    const io = new IntersectionObserver(([en], obs) => {
+      if (!en.isIntersecting) return;
+      obs.disconnect();
+      setTimeout(() => {
+        if (bar.classList.contains('used')) return;
+        nudging = true;
+        stack.style.scrollSnapType = 'none';
+        stack.scrollTo({ left: 110, behavior: 'smooth' });
+        setTimeout(() => stack.scrollTo({ left: 0, behavior: 'smooth' }), 650);
+        setTimeout(() => { stack.style.scrollSnapType = ''; nudging = false; }, 1400);
+      }, 600);
+    }, { threshold: 0.5 });
+    io.observe(stack);
+  }
+}
+
+/* ------------------------------------------------------------------------ */
 /* Boot                                                                     */
 /* ------------------------------------------------------------------------ */
 let webglOK = false;
@@ -493,6 +582,7 @@ if (webglOK) {
 }
 initHeroTitle();
 initSkillsGlobe();
+initProjectCarousel();
 initTilt();
 initMagnetic();
 initCursorGlow();
