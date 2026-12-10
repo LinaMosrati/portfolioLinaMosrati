@@ -1330,6 +1330,11 @@
       }
     }
   </style>
+  <!-- 3D layer -->
+  <link rel="stylesheet" href="fx3d.css">
+  <script type="importmap">
+    { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js" } }
+  </script>
 </head>
 <body>
 
@@ -2244,7 +2249,9 @@
       document.getElementById('scroll-progress').style.width = scrolled + '%';
     }, { passive: true });
 
-    /* 2. Interactive Constellation Canvas */
+    /* 2. Interactive Constellation Canvas
+          (fallback only: fx3d.js replaces it with a WebGL scene when available) */
+    function startConstellation() {
     const canvas = document.getElementById('bg-canvas');
     const ctx = canvas.getContext('2d');
     let width, height, particles = [];
@@ -2317,6 +2324,8 @@
       requestAnimationFrame(animateParticles);
     }
     animateParticles();
+    }
+    setTimeout(() => { if (!window.__fx3dReady) startConstellation(); }, 2500);
 
     /* 3. Typewriter Effect */
     const words = ["thoughtful", "intelligent", "high-performance", "scalable"];
@@ -2375,20 +2384,7 @@
 
     reveals.forEach(el => observer.observe(el));
 
-    /* 5. 3D Tilt Card Effect (Desktop Only) */
-    if (window.matchMedia("(min-width: 992px)").matches) {
-      document.querySelectorAll('.tilt-card').forEach(card => {
-        card.addEventListener('mousemove', (e) => {
-          const rect = card.getBoundingClientRect();
-          const x = e.clientX - rect.left - rect.width / 2;
-          const y = e.clientY - rect.top - rect.height / 2;
-          card.style.transform = `perspective(1000px) rotateX(${-y * 0.03}deg) rotateY(${x * 0.03}deg) translateY(-4px)`;
-        });
-        card.addEventListener('mouseleave', () => {
-          card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0px)';
-        });
-      });
-    }
+    /* 5. 3D tilt now lives in fx3d.js */
 
     /* 6. Instant Lightbox & Albums Logic */
     const albumState = {};
@@ -2507,5 +2503,6 @@
       if (e.key === 'ArrowRight') shiftLightbox(1);
     });
   </script>
+  <script type="module" src="fx3d.js"></script>
 </body>
 </html>

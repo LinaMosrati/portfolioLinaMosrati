@@ -1,0 +1,193 @@
+/* ==========================================================================
+   fx3d.css — styles for the 3D layer (see fx3d.js)
+   ========================================================================== */
+
+/* ---- WebGL background ---- */
+#webgl-bg {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0;
+  animation: fxFadeIn 1.6s 0.15s ease forwards;
+}
+.webgl-on #bg-canvas { display: none; }
+/* the photo now floats inside the 3D orb: soften the old flat glow */
+.webgl-on .hero-image-wrap {
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.55), 0 0 60px rgba(232, 168, 124, 0.25);
+}
+
+@keyframes fxFadeIn { to { opacity: 1; } }
+
+/* ---- Hero photo: rotating conic ring + depth ---- */
+.hero-image-wrap { perspective: 900px; }
+.hero-image-wrap::before {
+  content: '';
+  position: absolute;
+  inset: -14px;
+  border-radius: 50%;
+  background: conic-gradient(from 0deg, transparent 0 20%, rgba(232, 168, 124, 0.9) 35%, transparent 50% 70%, rgba(255, 255, 255, 0.6) 85%, transparent);
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 1px));
+          mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 1px));
+  animation: fxSpin 7s linear infinite;
+  pointer-events: none;
+}
+.hero-image-inner { position: relative; transform-style: preserve-3d; will-change: transform; }
+@keyframes fxSpin { to { transform: rotate(360deg); } }
+
+/* ---- Hero title: 3D letter entrance ---- */
+.fx-word { display: inline-block; white-space: nowrap; }
+.fx-title-ready { perspective: 700px; }
+.fx-title-ready .fx-char {
+  display: inline-block;
+  opacity: 0;
+  transform-origin: 50% 100% -20px;
+  transform: rotateX(-95deg) translateY(18px);
+  animation: fxCharIn 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+@keyframes fxCharIn { to { opacity: 1; transform: none; } }
+
+/* ---- Section headings: subtle extruded depth ---- */
+.section-heading {
+  text-shadow:
+    0 1px 0 rgba(232, 168, 124, 0.18),
+    0 2px 0 rgba(232, 168, 124, 0.12),
+    0 3px 0 rgba(232, 168, 124, 0.08),
+    0 12px 28px rgba(0, 0, 0, 0.55);
+}
+
+/* ---- 3D scroll reveal ---- */
+.reveal {
+  transform: perspective(1000px) translate3d(0, 40px, -60px) rotateX(10deg);
+  transform-origin: 50% 0%;
+  transition: opacity 0.8s var(--ease), transform 0.9s var(--ease);
+}
+.reveal.active { transform: none; }
+
+/* ---- Tilt + glare ---- */
+.fx-tilt {
+  position: relative;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+.fx-tilt.fx-hover { transition: box-shadow 0.4s var(--ease), border-color 0.4s var(--ease) !important; }
+.fx-tilt.fx-hover:not(.hero-image-inner) { box-shadow: 0 30px 60px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(232, 168, 124, 0.25); }
+.fx-glare {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  mix-blend-mode: screen;
+  z-index: 5;
+}
+.fx-hover > .fx-glare { opacity: 1; }
+/* lift inner content toward the viewer while tilting */
+.fx-tilt.fx-hover .skill-box-header,
+.fx-tilt.fx-hover .stat-number,
+.fx-tilt.fx-hover h3 { transform: translateZ(30px); }
+.skill-box-header, .stat-number, .fx-tilt h3 { transition: transform 0.5s var(--ease); }
+
+/* ---- Magnetic buttons ---- */
+.fx-magnetic { transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), background 0.3s, box-shadow 0.3s, color 0.3s !important; }
+
+/* ---- Cursor glow ---- */
+.fx-cursor-glow {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 420px;
+  height: 420px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(232, 168, 124, 0.10), rgba(232, 168, 124, 0.03) 40%, transparent 70%);
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  mix-blend-mode: screen;
+}
+.fx-cursor-glow.on { opacity: 1; }
+
+/* ---- Skills globe ---- */
+.globe-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 0 auto 2.5rem;
+}
+.globe-stage {
+  position: relative;
+  width: min(460px, 86vw);
+  aspect-ratio: 1;
+  perspective: 900px;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+}
+.globe-stage.grabbing { cursor: grabbing; }
+.globe {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+}
+.globe-core {
+  position: absolute;
+  inset: 22%;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.10), transparent 40%),
+    radial-gradient(circle, rgba(232, 168, 124, 0.16), rgba(232, 168, 124, 0.03) 60%, transparent 72%);
+  box-shadow: inset 0 0 60px rgba(232, 168, 124, 0.12);
+  border: 1px solid rgba(232, 168, 124, 0.12);
+  animation: fxPulse 5s ease-in-out infinite;
+}
+.globe-core::before, .globe-core::after {
+  content: '';
+  position: absolute;
+  inset: -18%;
+  border-radius: 50%;
+  border: 1px dashed rgba(232, 168, 124, 0.18);
+  animation: fxSpin 30s linear infinite;
+}
+.globe-core::after { inset: -34%; border-style: solid; border-color: rgba(255, 255, 255, 0.05); animation-duration: 50s; animation-direction: reverse; }
+@keyframes fxPulse { 50% { transform: scale(1.05); box-shadow: inset 0 0 80px rgba(232, 168, 124, 0.2); } }
+
+.globe-tag {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  padding: 0.35rem 0.85rem;
+  border-radius: 100px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--text);
+  background: rgba(18, 20, 26, 0.82);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(6px);
+  will-change: transform, opacity;
+  transition: color 0.2s, border-color 0.2s;
+}
+.globe-tag.hot { color: var(--accent); border-color: rgba(232, 168, 124, 0.35); box-shadow: 0 0 18px rgba(232, 168, 124, 0.15); }
+.globe-tag:hover { color: #fff; border-color: var(--accent); }
+.globe-hint {
+  margin-top: 0.5rem;
+  font-size: 0.8rem;
+  color: var(--text-faint);
+  letter-spacing: 0.04em;
+}
+.globe-hint i { color: var(--accent); margin-right: 6px; }
+
+@media (max-width: 768px) {
+  .globe-tag { font-size: 0.72rem; padding: 0.28rem 0.65rem; }
+  .fx-cursor-glow { display: none; }
+}
+
+/* ---- Accessibility: respect reduced motion ---- */
+@media (prefers-reduced-motion: reduce) {
+  .reveal { transform: none !important; transition: opacity 0.4s ease !important; }
+  .hero-image-wrap::before, .globe-core, .globe-core::before, .globe-core::after { animation: none !important; }
+}
