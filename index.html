@@ -785,145 +785,416 @@
       color: var(--text-muted);
     }
 
-    /* Certifications Grid */
-    .certs-grid {
+    /* ================= Credentials (Certifications) ================= */
+    .cred-intro {
+      color: var(--text-muted);
+      max-width: 560px;
+      margin-top: 0.6rem;
+      font-size: 0.98rem;
+    }
+
+    .cred-stats {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-      gap: 1.35rem;
-    }
-/* Certifications Horizontal Scroll Carousel */
-    .certs-stack {
-      display: flex;
-      gap: 2rem;
-      overflow-x: auto;
-      scroll-snap-type: x mandatory;
-      padding-bottom: 1.5rem;
-      scrollbar-width: thin;
-      scrollbar-color: var(--accent) var(--surface);
-      perspective: 1000px;
-    }
-
-    .certs-stack::-webkit-scrollbar {
-      height: 6px;
-    }
-    .certs-stack::-webkit-scrollbar-track {
-      background: var(--surface);
-      border-radius: 10px;
-    }
-    .certs-stack::-webkit-scrollbar-thumb {
-      background: var(--accent);
-      border-radius: 10px;
-    }
-
-    .certs-stack .cert-card {
-      min-width: 280px;
-      max-width: 320px;
-      flex: 0 0 auto;
-      scroll-snap-align: start;
-    }
-
-    .cert-card {
-      background: rgba(18, 20, 26, 0.75);
+      grid-template-columns: repeat(4, 1fr);
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
+      background: rgba(18, 20, 26, 0.6);
       backdrop-filter: blur(12px);
-      cursor: pointer;
-      transition: transform 0.25s var(--ease), border-color 0.25s var(--ease), box-shadow 0.25s var(--ease);
-      touch-action: manipulation;
+      margin-bottom: 2rem;
+      overflow: hidden;
+    }
+    .cred-stat {
+      padding: 1.15rem 1.4rem;
+      border-right: 1px solid var(--border);
+    }
+    .cred-stat:last-child { border-right: none; }
+    .cred-stat strong {
+      display: block;
+      font-size: 1.7rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+    }
+    .cred-stat strong em {
+      font-style: normal;
+      color: var(--accent);
+    }
+    .cred-stat span {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
     }
 
-    .cert-card:hover {
-      border-color: var(--border-hover);
-      transform: translateY(-50px);
-      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5), 0 0 25px var(--accent-glow);
-    }
-
-    .cert-thumb-wrap {
-      width: 100%;
-      height: 165px;
+    /* Featured credential */
+    .cred-featured {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 2.25rem;
+      align-items: center;
+      padding: 1.75rem;
+      border: 1px solid var(--border-hover);
+      border-radius: var(--radius-lg);
+      background:
+        radial-gradient(120% 140% at 100% 0%, rgba(232, 168, 124, 0.10), transparent 55%),
+        rgba(18, 20, 26, 0.75);
+      backdrop-filter: blur(12px);
+      margin-bottom: 2.5rem;
       position: relative;
       overflow: hidden;
-      background: #0b0c10;
-      border-bottom: 1px solid var(--border);
     }
+    .cred-featured-media {
+      cursor: zoom-in;
+      border: none;
+      padding: 0;
+      background: none;
+      display: block;
+      width: 100%;
+    }
+    .cred-featured .cred-mat { aspect-ratio: 1.5; padding: 14px; }
+    .cred-featured-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.9rem;
+    }
+    .cred-featured-label::before {
+      content: "";
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 4px var(--accent-soft);
+    }
+    .cred-featured h3 {
+      font-size: clamp(1.4rem, 2.4vw, 1.85rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      margin-bottom: 0.5rem;
+    }
+    .cred-featured-issuer {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 1.1rem;
+    }
+    .cred-featured-issuer b { color: var(--text); font-weight: 600; }
+    .cred-featured p.cred-desc {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      margin-bottom: 1.2rem;
+    }
+    .cred-tags { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 1.5rem; }
+    .cred-tag {
+      font-size: 0.75rem;
+      padding: 0.3rem 0.7rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      background: rgba(255, 255, 255, 0.02);
+    }
+    .cred-actions { display: flex; flex-wrap: wrap; gap: 0.65rem; }
+    .cred-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 0.62rem 1.1rem;
+      border-radius: 999px;
+      font: 600 0.85rem var(--font-main);
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text);
+      transition: all 0.25s var(--ease);
+    }
+    .cred-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .cred-btn.primary { background: var(--accent); border-color: var(--accent); color: #14110e; }
+    .cred-btn.primary:hover { background: #f0bb95; color: #14110e; }
 
-    .cert-thumb-wrap img {
+    /* Paper "mat" frame used for every certificate preview */
+    .cred-mat {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1.42;
+      background: linear-gradient(160deg, #f7f5f1, #e9e5de);
+      border-radius: 14px;
+      padding: 10px;
+      overflow: hidden;
+      box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.06);
+    }
+    .cred-mat img {
       width: 100%;
       height: 100%;
-      object-fit: cover;
-      transition: transform 0.4s var(--ease);
+      object-fit: contain;
+      display: block;
+      border-radius: 4px;
+      filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.18));
+      transition: transform 0.5s var(--ease);
     }
 
-    .cert-card:hover .cert-thumb-wrap img {
-      transform: scale(1.06);
+    /* Filters */
+    .cred-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
     }
+    .cred-filters {
+      display: flex;
+      gap: 0.4rem;
+      padding: 0.3rem;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: rgba(18, 20, 26, 0.6);
+      overflow-x: auto;
+      scrollbar-width: none;
+      max-width: 100%;
+    }
+    .cred-filters::-webkit-scrollbar { display: none; }
+    .cred-filter {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 0.5rem 0.95rem;
+      border-radius: 999px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font: 500 0.85rem var(--font-main);
+      cursor: pointer;
+      transition: all 0.25s var(--ease);
+      white-space: nowrap;
+    }
+    .cred-filter:hover { color: var(--text); }
+    .cred-filter .count {
+      font-size: 0.7rem;
+      min-width: 20px;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      text-align: center;
+    }
+    .cred-filter.active { background: var(--accent); color: #14110e; font-weight: 600; }
+    .cred-filter.active .count { background: rgba(0, 0, 0, 0.15); }
+    .cred-hint { font-size: 0.8rem; color: var(--text-faint); }
 
-    .cert-overlay {
+    /* Grid */
+    .cred-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
+      gap: 1.25rem;
+    }
+    .cred-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      text-align: left;
+      padding: 0.75rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: rgba(18, 20, 26, 0.75);
+      backdrop-filter: blur(12px);
+      color: inherit;
+      font: inherit;
+      cursor: pointer;
+      transition: transform 0.35s var(--ease), border-color 0.35s var(--ease), box-shadow 0.35s var(--ease), opacity 0.35s var(--ease);
+      animation: credIn 0.5s var(--ease) both;
+    }
+    .cred-card:hover,
+    .cred-card:focus-visible {
+      transform: translateY(-6px);
+      border-color: var(--border-hover);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45), 0 0 24px var(--accent-glow);
+      outline: none;
+    }
+    .cred-card:hover .cred-mat img { transform: scale(1.04); }
+    .cred-type {
       position: absolute;
+      top: 1.2rem;
+      left: 1.2rem;
+      z-index: 2;
+      font-size: 0.66rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.25rem 0.6rem;
+      border-radius: 999px;
+      background: rgba(9, 10, 13, 0.82);
+      color: var(--accent);
+      backdrop-filter: blur(6px);
+    }
+    .cred-zoom {
+      position: absolute;
+      top: 1.2rem;
+      right: 1.2rem;
+      z-index: 2;
+      width: 32px; height: 32px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: rgba(9, 10, 13, 0.82);
+      color: var(--accent);
+      font-size: 0.8rem;
+      opacity: 0;
+      transform: scale(0.8);
+      transition: all 0.3s var(--ease);
+    }
+    .cred-card:hover .cred-zoom { opacity: 1; transform: none; }
+    .cred-body { padding: 1rem 0.5rem 0.35rem; display: flex; flex-direction: column; flex: 1; }
+    .cred-issuer {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 0.45rem;
+    }
+    .cred-mono {
+      width: 24px; height: 24px;
+      flex: 0 0 24px;
+      border-radius: 7px;
+      display: grid;
+      place-items: center;
+      font-size: 0.68rem;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .cred-card h4 {
+      font-size: 1rem;
+      font-weight: 600;
+      line-height: 1.35;
+      margin-bottom: 0.9rem;
+      color: var(--text);
+    }
+    .cred-meta {
+      margin-top: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 0.75rem;
+      border-top: 1px dashed var(--border);
+      font-size: 0.78rem;
+      color: var(--text-faint);
+    }
+    .cred-meta .verified { color: #8fd19e; display: inline-flex; align-items: center; gap: 5px; }
+
+    @keyframes credIn {
+      from { opacity: 0; transform: translateY(14px) scale(0.98); }
+      to { opacity: 1; transform: none; }
+    }
+
+    /* Lightbox */
+    .cred-lightbox {
+      position: fixed;
       inset: 0;
-      background: rgba(9, 10, 13, 0.45);
+      z-index: 10001;
       display: flex;
       align-items: center;
       justify-content: center;
+      padding: 2rem;
+      background: rgba(5, 6, 8, 0.88);
+      backdrop-filter: blur(10px);
       opacity: 0;
-      transition: opacity 0.2s var(--ease);
-      color: var(--accent);
-      font-size: 1.3rem;
+      visibility: hidden;
+      transition: opacity 0.3s var(--ease), visibility 0.3s;
     }
-
-    .cert-card:hover .cert-overlay {
-      opacity: 1;
+    .cred-lightbox.open { opacity: 1; visibility: visible; }
+    .cred-lb-panel {
+      width: min(1100px, 100%);
+      max-height: 100%;
+      display: grid;
+      grid-template-columns: 1fr 300px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      background: var(--surface);
+      overflow: hidden;
+      transform: scale(0.97);
+      transition: transform 0.35s var(--ease);
     }
-
-    .cert-info {
-      padding: 1.1rem 1.25rem;
-      display: flex;
-      flex-direction: column;
-      flex-grow: 1;
-    }
-
-    .cert-badge {
-      font-size: 0.72rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--accent);
-      margin-bottom: 0.35rem;
-    }
-
-    .cert-title {
-      font-size: 0.95rem;
-      font-weight: 600;
-      line-height: 1.35;
-      color: var(--text);
-      margin-bottom: 0.35rem;
-    }
-
-    .cert-date {
-      font-size: 0.78rem;
-      color: var(--text-faint);
-      margin-top: auto;
-    }
-    .cert-category-group {
-      margin-bottom: 2.5rem;
-    }
-
-    .category-title {
-      font-size: 1.1rem;
-      font-weight: 600;
-      color: var(--text);
-      margin-bottom: 1rem;
+    .cred-lightbox.open .cred-lb-panel { transform: none; }
+    .cred-lb-media {
+      background: linear-gradient(160deg, #f7f5f1, #e5e1d9);
       display: flex;
       align-items: center;
-      gap: 8px;
+      justify-content: center;
+      padding: 1.5rem;
+      min-height: 320px;
     }
+    .cred-lb-media img {
+      max-width: 100%;
+      max-height: calc(100vh - 8rem);
+      object-fit: contain;
+      filter: drop-shadow(0 10px 25px rgba(0, 0, 0, 0.25));
+    }
+    .cred-lb-info {
+      padding: 1.75rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      border-left: 1px solid var(--border);
+    }
+    .cred-lb-info .cred-issuer { margin-bottom: 0.2rem; }
+    .cred-lb-info h3 { font-size: 1.3rem; line-height: 1.3; letter-spacing: -0.01em; }
+    .cred-lb-date { color: var(--text-muted); font-size: 0.88rem; margin-bottom: 0.6rem; }
+    .cred-lb-info .cred-desc { color: var(--text-muted); font-size: 0.88rem; margin-bottom: 0.8rem; }
+    .cred-lb-nav {
+      margin-top: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+      color: var(--text-faint);
+      font-size: 0.8rem;
+    }
+    .cred-lb-nav button, .cred-lb-close {
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.2s var(--ease);
+    }
+    .cred-lb-nav button:hover, .cred-lb-close:hover { border-color: var(--accent); color: var(--accent); }
+    .cred-lb-close { position: absolute; top: 1.25rem; right: 1.25rem; background: var(--surface); }
 
-    .category-title i {
-      color: var(--accent);
-      font-size: 0.95rem;
+    @media (max-width: 900px) {
+      .cred-featured { grid-template-columns: 1fr; gap: 1.5rem; padding: 1.25rem; }
+      .cred-lb-panel { grid-template-columns: 1fr; overflow-y: auto; }
+      .cred-lb-info { border-left: none; border-top: 1px solid var(--border); }
+      .cred-lb-media img { max-height: 55vh; }
+    }
+    @media (max-width: 640px) {
+      .cred-stats { grid-template-columns: repeat(2, 1fr); }
+      .cred-stat:nth-child(2) { border-right: none; }
+      .cred-stat:nth-child(-n+2) { border-bottom: 1px solid var(--border); }
+      .cred-hint { display: none; }
+      .cred-lightbox { padding: 0.75rem; }
+      .cred-grid { grid-template-columns: 1fr; gap: 0.75rem; }
+      .cred-card { flex-direction: row; align-items: center; gap: 0.85rem; padding: 0.6rem; }
+      .cred-card .cred-mat { width: 118px; flex: 0 0 118px; padding: 5px; border-radius: 10px; }
+      .cred-card .cred-type, .cred-card .cred-zoom { display: none; }
+      .cred-body { padding: 0.2rem 0.3rem 0.2rem 0; }
+      .cred-card h4 { font-size: 0.92rem; margin-bottom: 0.45rem; }
+      .cred-issuer { font-size: 0.68rem; margin-bottom: 0.3rem; }
+      .cred-mono { display: none; }
+      .cred-meta { padding-top: 0.45rem; font-size: 0.72rem; }
+      .cred-card:hover, .cred-card:focus-visible { transform: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .cred-card { animation: none; }
     }
 
     /* Skills Grid */
@@ -1862,267 +2133,281 @@
     </section>
 
     <!-- Certifications Section -->
-<section id="certifications" class="section-wrap">
-     <div class="section-head reveal">
-       <span class="section-tag"><i class="fas fa-award"></i> Credentials</span>
-       <h2 class="section-heading">Certifications & Memberships</h2>
-     </div>
-
-     <!-- CATEGORY 1: Technical & Development -->
-     <div class="cert-category-group reveal">
-       <div class="reveal" style="display: flex; justify-content: flex-end; margin-bottom: -10px; padding-right: 10px;">
-        <span style="display: inline-flex; align-items: center; gap: 6px; font-size: 0.8rem; color: var(--text-muted); opacity: 0.75; font-weight: 400; animation: pulseHint 2s infinite ease-in-out;">
-          Scroll for more <i class="fas fa-arrow-right" style="color: var(--accent); font-size: 1.25rem;"></i>
-        </span>
+    <section id="certifications" class="section-wrap">
+      <div class="section-head reveal">
+        <span class="section-tag"><i class="fas fa-award"></i> Credentials</span>
+        <h2 class="section-heading">Certifications & Memberships</h2>
+        <p class="cred-intro">Verified courses, professional memberships and awards collected along the way — from networking and programming to languages and leadership.</p>
       </div>
-       <h3 class="category-title"><i class="fas fa-code"></i> Technical & Development</h3>
-       
-       <div class="certs-stack">
-          <!-- Cisco CCNA -->
-          <div class="cert-card" onclick="openCertZoom('assets/certifs/ccna.png')">
-            <div class="cert-thumb-wrap">
-              <img src="assets/certifs/ccna.png" alt="CCNA" decoding="async">
-              <div class="cert-overlay"><i class="fas fa-expand"></i></div>
-            </div>
-            <div class="cert-info">
-              <span class="cert-badge">Cisco Academy</span>
-              <h4 class="cert-title">CCNA Networks</h4>
-              <span class="cert-date">Apr 2026</span>
-            </div>
-          </div>
 
-          <!-- Cisco Python Essentials -->
-          <div class="cert-card" onclick="openCertZoom('assets/certifs/pyth.png')">
-            <div class="cert-thumb-wrap">
-              <img src="assets/certifs/pyth.png" alt="Python Essentials 1" decoding="async">
-              <div class="cert-overlay"><i class="fas fa-expand"></i></div>
-            </div>
-            <div class="cert-info">
-              <span class="cert-badge">Cisco & Python Inst.</span>
-              <h4 class="cert-title">Python Essentials 1</h4>
-              <span class="cert-date">Nov 2023</span>
-            </div>
-          </div>
-
-          <!-- LinkedIn Learning -->
-          <div class="cert-card" onclick="openCertZoom('assets/certifs/linke.png')">
-            <div class="cert-thumb-wrap">
-              <img src="assets/certifs/linke.png" alt="Programming Foundations" decoding="async">
-              <div class="cert-overlay"><i class="fas fa-expand"></i></div>
-            </div>
-            <div class="cert-info">
-              <span class="cert-badge">LinkedIn Learning</span>
-              <h4 class="cert-title">Programming Basics</h4>
-              <span class="cert-date">Jan 2023</span>
-            </div>
-          </div>
-
-          <!-- Cursa HTML & CSS -->
-          <div class="cert-card" onclick="openCertZoom('assets/certifs/html.png')">
-            <div class="cert-thumb-wrap">
-              <img src="assets/certifs/html.png" alt="HTML et CSS" decoding="async">
-              <div class="cert-overlay"><i class="fas fa-expand"></i></div>
-            </div>
-            <div class="cert-info">
-              <span class="cert-badge">Cursa</span>
-              <h4 class="cert-title">HTML & CSS Complete</h4>
-              <span class="cert-date">Jan 2023</span>
-            </div>
-          </div>
-       </div>
-     </div>
-
-     <!-- CATEGORY 2: IEEE & Leadership -->
-     <div class="cert-category-group reveal">
-       <div class="reveal" style="display: flex; justify-content: flex-end; margin-bottom: -10px; padding-right: 10px;">
-        <span style="display: inline-flex; align-items: center; gap: 6px; font-size: 0.8rem; color: var(--text-muted); opacity: 0.75; font-weight: 400; animation: pulseHint 2s infinite ease-in-out;">
-          Scroll for more <i class="fas fa-arrow-right" style="color: var(--accent); font-size: 1.25rem;"></i>
-        </span>
+      <div class="cred-stats reveal">
+        <div class="cred-stat"><strong id="cred-stat-total">16</strong><span>Credentials</span></div>
+        <div class="cred-stat"><strong id="cred-stat-issuers">8</strong><span>Issuing bodies</span></div>
+        <div class="cred-stat"><strong><em>5</em>×</strong><span>IEEE affiliations</span></div>
+        <div class="cred-stat"><strong id="cred-stat-since">2023</strong><span>Learning since</span></div>
       </div>
-       <h3 class="category-title"><i class="fas fa-users"></i> IEEE & Leadership</h3>
-       <div class="certs-stack">
 
-          <!-- IEEEXtreme -->
-          <div class="cert-card" onclick="openCertZoom('assets/Club_IEEE/IeeeXtreme.png')">
-            <div class="cert-thumb-wrap">
-              <img src="assets/Club_IEEE/IeeeXtreme.png" alt="IEEEXtreme 17.0" decoding="async">
-              <div class="cert-overlay"><i class="fas fa-expand"></i></div>
-            </div>
-            <div class="cert-info">
-              <span class="cert-badge">IEEE</span>
-              <h4 class="cert-title">IEEEXtreme 17.0</h4>
-              <span class="cert-date">Oct 2023</span>
-            </div>
-          </div>
-          <!-- IEEE Communications Society -->
-          <div class="cert-card" onclick="openCertZoom('assets/certifs/ieeesociety.png')">
-            <div class="cert-thumb-wrap">
-              <img src="assets/certifs/ieeesociety.png" alt="IEEE ComSoc" decoding="async">
-              <div class="cert-overlay"><i class="fas fa-expand"></i></div>
-            </div>
-            <div class="cert-info">
-              <span class="cert-badge">IEEE ComSoc</span>
-              <h4 class="cert-title">ComSoc Member</h4>
-              <span class="cert-date">2024</span>
-            </div>
-          </div>
+      <!-- Spotlight: filled from CREDENTIALS (the entry with featured: true) -->
+      <article class="cred-featured reveal" id="cred-featured" aria-label="Featured credential"></article>
 
-          <!-- IEEE Computer Society -->
-          <div class="cert-card" onclick="openCertZoom('assets/certifs/ieeecomp.png')">
-            <div class="cert-thumb-wrap">
-              <img src="assets/certifs/ieeecomp.png" alt="IEEE Computer Society" decoding="async">
-              <div class="cert-overlay"><i class="fas fa-expand"></i></div>
-            </div>
-            <div class="cert-info">
-              <span class="cert-badge">IEEE Computer Soc.</span>
-              <h4 class="cert-title">Computer Soc. Member</h4>
-              <span class="cert-date">2024</span>
-            </div>
-          </div>
-
-          <!-- IEEE Membership -->
-          <div class="cert-card" onclick="openCertZoom('assets/certifs/ieemember.png')">
-            <div class="cert-thumb-wrap">
-              <img src="assets/certifs/ieemember.png" alt="IEEE" decoding="async">
-              <div class="cert-overlay"><i class="fas fa-expand"></i></div>
-            </div>
-            <div class="cert-info">
-              <span class="cert-badge">IEEE</span>
-              <h4 class="cert-title">Student Member</h4>
-              <span class="cert-date">2024</span>
-            </div>
-          </div>
-
-          <!-- IEEE Women in Engineering -->
-          <div class="cert-card" onclick="openCertZoom('assets/certifs/ieeewomen.png')">
-            <div class="cert-thumb-wrap">
-              <img src="assets/certifs/ieeewomen.png" alt="IEEE WIE" decoding="async">
-              <div class="cert-overlay"><i class="fas fa-expand"></i></div>
-            </div>
-            <div class="cert-info">
-              <span class="cert-badge">IEEE WIE</span>
-              <h4 class="cert-title">WIE Member</h4>
-              <span class="cert-date">2024</span>
-            </div>
-          </div>
-
-        
-
-         
-       </div>
-     </div>
-
-     <!-- CATEGORY 3: Languages -->
-     <div class="cert-category-group reveal">
-       <div class="reveal" style="display: flex; justify-content: flex-end; margin-bottom: -10px; padding-right: 10px;">
-        <span style="display: inline-flex; align-items: center; gap: 6px; font-size: 0.8rem; color: var(--text-muted); opacity: 0.75; font-weight: 400; animation: pulseHint 2s infinite ease-in-out;">
-          Scroll for more <i class="fas fa-arrow-right" style="color: var(--accent); font-size: 1.25rem;"></i>
-        </span>
+      <div class="cred-toolbar reveal">
+        <div class="cred-filters" id="cred-filters" role="tablist" aria-label="Filter credentials"></div>
+        <span class="cred-hint"><i class="fas fa-magnifying-glass-plus"></i> Click any certificate to view it full size</span>
       </div>
-       <h3 class="category-title"><i class="fas fa-language"></i> Languages</h3>
-       <div class="certs-stack">
-          <!-- British Council EnglishScore -->
-          <div class="cert-card" onclick="openCertZoom('assets/certifs/britsh.png')">
-            <div class="cert-thumb-wrap">
-              <img src="assets/certifs/britsh.png" alt="EnglishScore B2" decoding="async">
-              <div class="cert-overlay"><i class="fas fa-expand"></i></div>
-            </div>
-            <div class="cert-info">
-              <span class="cert-badge">British Council</span>
-              <h4 class="cert-title">English CEFR B2</h4>
-              <span class="cert-date">Feb 2023</span>
-            </div>
-          </div>
 
-          <!-- Saylor Academy -->
-          <div class="cert-card" onclick="openCertZoom('assets/certifs/saylor.png')">
-            <div class="cert-thumb-wrap">
-              <img src="assets/certifs/saylor.png" alt="Saylor ESL003" decoding="async">
-              <div class="cert-overlay"><i class="fas fa-expand"></i></div>
-            </div>
-            <div class="cert-info">
-              <span class="cert-badge">Saylor Academy</span>
-              <h4 class="cert-title">Upper-Int. English</h4>
-              <span class="cert-date">Mar 2024</span>
-            </div>
-          </div>
-       </div>
-     </div>
+      <div class="cred-grid" id="cred-grid"></div>
+    </section>
 
-     <!-- CATEGORY 4: Soft Skills & Safety -->
-     <div class="cert-category-group reveal">
-       <div class="reveal" style="display: flex; justify-content: flex-end; margin-bottom: -10px; padding-right: 10px;">
-        <span style="display: inline-flex; align-items: center; gap: 6px; font-size: 0.8rem; color: var(--text-muted); opacity: 0.75; font-weight: 400; animation: pulseHint 2s infinite ease-in-out;">
-          Scroll for more <i class="fas fa-arrow-right" style="color: var(--accent); font-size: 1.25rem;"></i>
-        </span>
+    <!-- Credential viewer -->
+    <div class="cred-lightbox" id="cred-lightbox" role="dialog" aria-modal="true" aria-label="Certificate viewer">
+      <button class="cred-lb-close" type="button" aria-label="Close" data-cred-close><i class="fas fa-xmark"></i></button>
+      <div class="cred-lb-panel">
+        <div class="cred-lb-media"><img id="cred-lb-img" alt=""></div>
+        <div class="cred-lb-info">
+          <div class="cred-issuer" id="cred-lb-issuer"></div>
+          <h3 id="cred-lb-title"></h3>
+          <div class="cred-lb-date" id="cred-lb-date"></div>
+          <p class="cred-desc" id="cred-lb-desc"></p>
+          <div class="cred-tags" id="cred-lb-tags"></div>
+          <div class="cred-actions" id="cred-lb-actions"></div>
+          <div class="cred-lb-nav">
+            <button type="button" aria-label="Previous" data-cred-step="-1"><i class="fas fa-arrow-left"></i></button>
+            <span id="cred-lb-count"></span>
+            <button type="button" aria-label="Next" data-cred-step="1"><i class="fas fa-arrow-right"></i></button>
+          </div>
+        </div>
       </div>
-       <h3 class="category-title"><i class="fas fa-heart"></i> Soft Skills & Safety</h3>
-       <div class="certs-stack">
-          <!-- Eco-C Soft Skills -->
-          <div class="cert-card" onclick="openCertZoom('assets/Formations/WhatsApp Image 2026-08-19 at 3.10.48 PM.jpeg')">
-            <div class="cert-thumb-wrap">
-              <img src="assets/Formations/WhatsApp Image 2026-08-19 at 3.10.48 PM.jpeg" alt="Eco-C" decoding="async">
-              <div class="cert-overlay"><i class="fas fa-expand"></i></div>
-            </div>
-            <div class="cert-info">
-              <span class="cert-badge">4C & ISET Rades</span>
-              <h4 class="cert-title">Communication (Eco-C)</h4>
-              <span class="cert-date">Mar 2025</span>
-            </div>
-          </div>
-           <!-- ISET Organizing Committee (2025-2026) -->
-          <div class="cert-card" onclick="openCertZoom('assets/Formations/WhatsApp Image 2026-08-19 at 3.10.55 PM.jpeg')">
-            <div class="cert-thumb-wrap">
-              <img src="assets/Formations/WhatsApp Image 2026-08-19 at 3.10.55 PM.jpeg" alt="ISET Rades" decoding="async">
-              <div class="cert-overlay"><i class="fas fa-expand"></i></div>
-            </div>
-            <div class="cert-info">
-              <span class="cert-badge">ISET Rades</span>
-              <h4 class="cert-title">Graduation Committee 25-26</h4>
-              <span class="cert-date">Jun 2026</span>
-            </div>
-          </div>
+    </div>
 
-          <!-- ISET Organizing Committee (2024-2025) -->
-          <div class="cert-card" onclick="openCertZoom('assets/Formations/WhatsApp Image 2026-08-19 at 3.10.56 PM.jpeg')">
-            <div class="cert-thumb-wrap">
-              <img src="assets/Formations/WhatsApp Image 2026-08-19 at 3.10.56 PM.jpeg" alt="ISET Rades" decoding="async">
-              <div class="cert-overlay"><i class="fas fa-expand"></i></div>
-            </div>
-            <div class="cert-info">
-              <span class="cert-badge">ISET Rades</span>
-              <h4 class="cert-title">Graduation Committee 24-25</h4>
-              <span class="cert-date">Oct 2025</span>
-            </div>
-          </div>
-          <!-- Crisis Management -->
-          <div class="cert-card" onclick="openCertZoom('assets/certifs/crisis.png')">
-            <div class="cert-thumb-wrap">
-              <img src="assets/certifs/crisis.png" alt="Crisis Management" decoding="async">
-              <div class="cert-overlay"><i class="fas fa-expand"></i></div>
-            </div>
-            <div class="cert-info">
-              <span class="cert-badge">Training</span>
-              <h4 class="cert-title">Crisis Management</h4>
-              <span class="cert-date">Verified</span>
-            </div>
-          </div>
+    <script>
+    /* ===== Credentials data — add a new certificate by adding one object here ===== */
+    const CREDENTIALS = [
+      { cat: 'tech', type: 'Certificate', featured: true,
+        title: 'CCNA: Introduction to Networks', issuer: 'Cisco Networking Academy', via: 'ISAMM', icon: 'fa-network-wired',
+        date: '2026-04', img: 'assets/certifs/ccna.png',
+        pdf: 'assets/Formations/CCNA-_Introduction_to_Networks_certificate_lina-mesrati-gmail-com_f602b204-6969-43f1-9ff1-6cb61f7d29c2.pdf',
+        desc: 'First course of the Cisco CCNA track: how networks are built, addressed and secured, with hands-on Packet Tracer labs.',
+        tags: ['Networking', 'IPv4 / IPv6', 'Ethernet', 'Packet Tracer'] },
+      { cat: 'tech', type: 'Certificate',
+        title: 'Python Essentials 1', issuer: 'Cisco & Python Institute', icon: 'fa-brands fa-python',
+        date: '2023-11', img: 'assets/certifs/pyth.png',
+        pdf: 'assets/Formations/Python_Essentials_1_certificate_lina-mesrati-gmail-com_1778fa0f-4188-447c-a5eb-a486032091ab.pdf',
+        desc: 'Core Python programming: data types, control flow, functions and data collections.',
+        tags: ['Python', 'Programming'] },
+      { cat: 'tech', type: 'Certificate',
+        title: 'Programming Foundations: Fundamentals', issuer: 'LinkedIn Learning', icon: 'fa-brands fa-linkedin-in',
+        date: '2023-01', img: 'assets/certifs/linke.png',
+        pdf: 'assets/Formations/Programming Foundations Fundamentals.pdf',
+        desc: 'Fundamental programming concepts that apply across languages.',
+        tags: ['Programming'] },
+      { cat: 'tech', type: 'Certificate',
+        title: 'HTML & CSS Complete', issuer: 'Cursa', icon: 'fa-code',
+        date: '2023-01', img: 'assets/certifs/html.png', pdf: 'assets/Formations/HTML_CSS.pdf',
+        desc: 'Complete HTML & CSS course (11 h 25 min) on building and styling web pages.',
+        tags: ['HTML', 'CSS', 'Web'] },
 
-          <!-- First Aid for Adults -->
-          <div class="cert-card" onclick="openCertZoom('assets/certifs/firstaid.png')">
-            <div class="cert-thumb-wrap">
-              <img src="assets/certifs/firstaid.png" alt="First Aid" decoding="async">
-              <div class="cert-overlay"><i class="fas fa-expand"></i></div>
+      { cat: 'ieee', type: 'Award',
+        title: 'IEEEXtreme 17.0 Programming Competition', issuer: 'IEEE', icon: 'fa-trophy',
+        date: '2023-10', img: 'assets/Club_IEEE/IeeeXtreme.png',
+        desc: '24-hour global competitive programming challenge, solved as a team under real-time constraints.',
+        tags: ['Algorithms', 'Teamwork'] },
+      { cat: 'ieee', type: 'Membership',
+        title: 'IEEE Student Member', issuer: 'IEEE', icon: 'fa-id-badge',
+        date: '2024', img: 'assets/certifs/ieemember.png', pdf: 'assets/Club_IEEE/Ieee_MemberShip.pdf' },
+      { cat: 'ieee', type: 'Membership',
+        title: 'Communications Society Member', issuer: 'IEEE ComSoc', icon: 'fa-tower-broadcast',
+        date: '2024', img: 'assets/certifs/ieeesociety.png', pdf: 'assets/Club_IEEE/Ieee_ComnunicationsSociety.pdf' },
+      { cat: 'ieee', type: 'Membership',
+        title: 'Computer Society Member', issuer: 'IEEE Computer Society', icon: 'fa-microchip',
+        date: '2024', img: 'assets/certifs/ieeecomp.png', pdf: 'assets/Club_IEEE/Ieee_ComputerSociety.pdf' },
+      { cat: 'ieee', type: 'Membership',
+        title: 'Women in Engineering Member', issuer: 'IEEE WIE', icon: 'fa-venus',
+        date: '2024', img: 'assets/certifs/ieeewomen.png', pdf: 'assets/Club_IEEE/Ieee_WomenEngineering.pdf' },
+
+      { cat: 'lang', type: 'Certificate',
+        title: 'English — CEFR B2 (Upper Intermediate)', issuer: 'British Council · EnglishScore', icon: 'fa-language',
+        date: '2023-02', img: 'assets/certifs/britsh.png', pdf: 'assets/English/BritshCouncil.pdf',
+        desc: 'EnglishScore Core Skills test covering grammar, vocabulary, reading and listening.',
+        tags: ['English', 'B2'] },
+      { cat: 'lang', type: 'Certificate',
+        title: 'ESL003: Upper-Intermediate English', issuer: 'Saylor Academy', icon: 'fa-book-open',
+        date: '2024-03', img: 'assets/certifs/saylor.png', pdf: 'assets/English/SaylorAcademyAwards.pdf',
+        tags: ['English'] },
+
+      { cat: 'soft', type: 'Training',
+        title: 'Communication Skills (Eco-C)', issuer: '4C & ISET Radès', icon: 'fa-comments',
+        date: '2025-03', img: 'assets/Formations/WhatsApp Image 2026-08-19 at 3.10.48 PM.jpeg',
+        tags: ['Communication'] },
+      { cat: 'soft', type: 'Recognition',
+        title: 'Graduation Organizing Committee 2025–26', issuer: 'ISET Radès', icon: 'fa-graduation-cap',
+        date: '2026-06', img: 'assets/Formations/WhatsApp Image 2026-08-19 at 3.10.55 PM.jpeg',
+        tags: ['Event organization', 'Leadership'] },
+      { cat: 'soft', type: 'Recognition',
+        title: 'Graduation Organizing Committee 2024–25', issuer: 'ISET Radès', icon: 'fa-graduation-cap',
+        date: '2025-10', img: 'assets/Formations/WhatsApp Image 2026-08-19 at 3.10.56 PM.jpeg',
+        tags: ['Event organization', 'Leadership'] },
+      { cat: 'soft', type: 'Certificate',
+        title: 'Crisis Management', issuer: 'IFRC Learning Platform', icon: 'fa-shield-heart',
+        date: '2023-03', img: 'assets/certifs/crisis.png', pdf: 'assets/Club_CroissantRouge/CrisisManagement.pdf',
+        tags: ['Red Crescent', 'Volunteering'] },
+      { cat: 'soft', type: 'Certificate',
+        title: 'First Aid for Adults', issuer: 'IFRC Learning Platform', icon: 'fa-kit-medical',
+        date: '2023-03', img: 'assets/certifs/firstaid.png', pdf: 'assets/Club_CroissantRouge/FirstAidoForAdults.pdf',
+        tags: ['Red Crescent', 'Health & Safety'] }
+    ];
+
+    const CRED_CATS = [
+      { id: 'all',  label: 'All',                    icon: 'fa-layer-group' },
+      { id: 'tech', label: 'Technical',              icon: 'fa-code' },
+      { id: 'ieee', label: 'IEEE & Leadership',      icon: 'fa-users' },
+      { id: 'lang', label: 'Languages',              icon: 'fa-language' },
+      { id: 'soft', label: 'Soft Skills & Safety',   icon: 'fa-heart' }
+    ];
+
+    (function initCredentials() {
+      const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+      const fmtDate = d => { const [y, m] = d.split('-'); return m ? `${MONTHS[+m - 1]} ${y}` : y; };
+      const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+      const iconCls = i => i.startsWith('fa-brands') ? i : `fas ${i}`;
+      const issuerHTML = c => `<span class="cred-mono"><i class="${iconCls(c.icon)}"></i></span>${esc(c.issuer)}${c.via ? ' · ' + esc(c.via) : ''}`;
+
+      // Order follows the CREDENTIALS array (grouped by category)
+      const items = CREDENTIALS.slice();
+      const grid = document.getElementById('cred-grid');
+      const filters = document.getElementById('cred-filters');
+      let visible = items;
+
+      // Stats
+      document.getElementById('cred-stat-total').textContent = items.length;
+      document.getElementById('cred-stat-issuers').textContent =
+        new Set(items.map(c => c.issuer.split(/[ ·]/)[0])).size;
+      document.getElementById('cred-stat-since').textContent =
+        Math.min(...items.map(c => +c.date.slice(0, 4)));
+
+      // Featured
+      const feat = items.find(c => c.featured);
+      if (feat) {
+        document.getElementById('cred-featured').innerHTML = `
+          <button class="cred-featured-media" type="button" data-cred-open="${esc(feat.img)}" aria-label="View ${esc(feat.title)}">
+            <div class="cred-mat"><img src="${encodeURI(feat.img)}" alt="${esc(feat.title)} certificate" loading="lazy" decoding="async"></div>
+          </button>
+          <div>
+            <div class="cred-featured-label">Latest credential · ${fmtDate(feat.date)}</div>
+            <h3>${esc(feat.title)}</h3>
+            <div class="cred-featured-issuer">Issued by <b>${esc(feat.issuer)}</b>${feat.via ? ' through ' + esc(feat.via) : ''}</div>
+            ${feat.desc ? `<p class="cred-desc">${esc(feat.desc)}</p>` : ''}
+            <div class="cred-tags">${(feat.tags || []).map(t => `<span class="cred-tag">${esc(t)}</span>`).join('')}</div>
+            <div class="cred-actions">
+              <button class="cred-btn primary" type="button" data-cred-open="${esc(feat.img)}"><i class="fas fa-expand"></i> View certificate</button>
+              ${feat.pdf ? `<a class="cred-btn" href="${encodeURI(feat.pdf)}" target="_blank" rel="noopener"><i class="fas fa-file-pdf"></i> Original PDF</a>` : ''}
             </div>
-            <div class="cert-info">
-              <span class="cert-badge">Health & Safety</span>
-              <h4 class="cert-title">First Aid for Adults</h4>
-              <span class="cert-date">Certified</span>
+          </div>`;
+      }
+
+      // Filters
+      filters.innerHTML = CRED_CATS.map(cat => {
+        const n = cat.id === 'all' ? items.length : items.filter(c => c.cat === cat.id).length;
+        return `<button class="cred-filter${cat.id === 'all' ? ' active' : ''}" type="button" role="tab"
+                  aria-selected="${cat.id === 'all'}" data-cat="${cat.id}">
+                  <i class="fas ${cat.icon}"></i>${cat.label}<span class="count">${n}</span></button>`;
+      }).join('');
+
+      function renderGrid(cat) {
+        visible = cat === 'all' ? items : items.filter(c => c.cat === cat);
+        grid.innerHTML = visible.map((c, i) => `
+          <button class="cred-card" type="button" data-cred-open="${esc(c.img)}" style="animation-delay:${i * 45}ms"
+                  aria-label="View ${esc(c.title)} certificate">
+            <span class="cred-type">${esc(c.type)}</span>
+            <span class="cred-zoom"><i class="fas fa-expand"></i></span>
+            <div class="cred-mat"><img src="${encodeURI(c.img)}" alt="" loading="lazy" decoding="async"></div>
+            <div class="cred-body">
+              <div class="cred-issuer">${issuerHTML(c)}</div>
+              <h4>${esc(c.title)}</h4>
+              <div class="cred-meta">
+                <span><i class="far fa-calendar"></i> ${fmtDate(c.date)}</span>
+                ${c.pdf ? '<span class="verified"><i class="fas fa-file-pdf"></i> PDF available</span>' : ''}
+              </div>
             </div>
-          </div>
-       </div>
-     </div>
-   </section>
+          </button>`).join('');
+      }
+
+      filters.addEventListener('click', e => {
+        const btn = e.target.closest('.cred-filter');
+        if (!btn) return;
+        filters.querySelectorAll('.cred-filter').forEach(b => {
+          const on = b === btn;
+          b.classList.toggle('active', on);
+          b.setAttribute('aria-selected', on);
+        });
+        renderGrid(btn.dataset.cat);
+      });
+
+      // Lightbox
+      const lb = document.getElementById('cred-lightbox');
+      const $ = id => document.getElementById(id);
+      let list = items, idx = 0, lastFocus = null;
+
+      function show(i) {
+        idx = (i + list.length) % list.length;
+        const c = list[idx];
+        $('cred-lb-img').src = encodeURI(c.img);
+        $('cred-lb-img').alt = `${c.title} certificate`;
+        $('cred-lb-issuer').innerHTML = issuerHTML(c);
+        $('cred-lb-title').textContent = c.title;
+        $('cred-lb-date').innerHTML = `<i class="far fa-calendar"></i> ${fmtDate(c.date)} · ${esc(c.type)}`;
+        $('cred-lb-desc').textContent = c.desc || '';
+        $('cred-lb-desc').style.display = c.desc ? '' : 'none';
+        $('cred-lb-tags').innerHTML = (c.tags || []).map(t => `<span class="cred-tag">${esc(t)}</span>`).join('');
+        $('cred-lb-tags').style.display = (c.tags || []).length ? '' : 'none';
+        $('cred-lb-actions').innerHTML = c.pdf
+          ? `<a class="cred-btn primary" href="${encodeURI(c.pdf)}" target="_blank" rel="noopener"><i class="fas fa-file-pdf"></i> Open original PDF</a>`
+          : '';
+        $('cred-lb-count').textContent = `${idx + 1} / ${list.length}`;
+      }
+
+      function open(img, fromGrid) {
+        list = fromGrid ? visible : items;
+        const i = list.findIndex(c => c.img === img);
+        lastFocus = document.activeElement;
+        show(i < 0 ? 0 : i);
+        lb.classList.add('open');
+        document.body.style.overflow = 'hidden';
+        lb.querySelector('.cred-lb-close').focus();
+      }
+      function close() {
+        lb.classList.remove('open');
+        document.body.style.overflow = '';
+        if (lastFocus) lastFocus.focus();
+      }
+
+      document.getElementById('certifications').addEventListener('click', e => {
+        const t = e.target.closest('[data-cred-open]');
+        if (t) open(t.dataset.credOpen, !!t.closest('#cred-grid'));
+      });
+      lb.addEventListener('click', e => {
+        if (e.target === lb || e.target.closest('[data-cred-close]')) return close();
+        const step = e.target.closest('[data-cred-step]');
+        if (step) show(idx + +step.dataset.credStep);
+      });
+      document.addEventListener('keydown', e => {
+        if (!lb.classList.contains('open')) return;
+        if (e.key === 'Escape') close();
+        if (e.key === 'ArrowRight') show(idx + 1);
+        if (e.key === 'ArrowLeft') show(idx - 1);
+      });
+      // Swipe on touch screens
+      let sx = null;
+      lb.addEventListener('touchstart', e => { sx = e.touches[0].clientX; }, { passive: true });
+      lb.addEventListener('touchend', e => {
+        if (sx === null) return;
+        const dx = e.changedTouches[0].clientX - sx;
+        if (Math.abs(dx) > 50) show(idx + (dx < 0 ? 1 : -1));
+        sx = null;
+      });
+
+      renderGrid('all');
+    })();
+    </script>
    <!-- Skills -->
     <section id="skills" class="section-wrap">
       <div class="section-head reveal">
